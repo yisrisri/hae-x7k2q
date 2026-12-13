@@ -36,6 +36,7 @@ button[aria-pressed=true]{background:var(--main);color:var(--bg);font-weight:700
 .katex-display{overflow-x:auto;overflow-y:hidden;margin:.4em 0;padding:2px 0}
 svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(--ink);font-size:13px}
 .gw{position:relative;max-width:360px;margin:6px auto}.gw svg{margin:0}.ax{position:absolute;white-space:nowrap;font-size:13px;line-height:1.2;transform:translate(-50%,-50%)}.gw text{font-family:KaTeX_Main,serif;font-size:15px}.lb{position:absolute;white-space:nowrap;font-size:12px;line-height:1.2;background:var(--card);border-radius:4px;padding:0 2px}.lb .katex-display{margin:0}
+.em{color:#d0342c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #full{width:100%;margin-bottom:10px}
 @font-face{font-family:Nalgae;src:url(nalgae.ttf)}
 .hw .s{font-family:Nalgae,system-ui,sans-serif;font-size:19px;line-height:1.9}
@@ -737,15 +738,15 @@ p:r`반지름이 $11$ 인 원 $O$, 지름 $\overline{AB}$ 와 현 $\overline{CD}
 $\overline{CP}=8,\ \overline{DP}=12$
 구하는 것: $\overline{OP},\ \overline{BP}$ 를 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식`,
 d:r`① $\overline{OP}=a$ 로 놓기 ② 두 현의 곱 $\overline{AP}\cdot \overline{BP}=\overline{CP}\cdot \overline{DP}$ ③ 합·곱으로 방정식`,
-s:r`$\overline{OP}=a$ 라 하면 $\overline{AP}=11+a,\ \overline{BP}=11-a$
+s:r`@F
+$\overline{OP}=a$ 라 하면 $\overline{AP}=11+a,\ \overline{BP}=11-a$
 $$\overline{AP}\cdot \overline{BP}=\overline{CP}\cdot \overline{DP}$$
 $$(11+a)(11-a)=8\times12$$
 $$121-a^2=96\ \Rightarrow\ a=5$$
 $\overline{OP}=5,\ \overline{BP}=6$
-@F
 $$\text{합}=11,\quad\text{곱}=30$$
 $$\therefore\ x^2-11x+30=0$$`,
-f:{pts:{A:[-11,0],B:[11,0],O:[0,0],P:[5,0],C:[8.2,7.33],D:[.2,-11],T:[0,11],U:[0,-11]},hid:["T","U"],circ:[["O",11]],lines:["AB","CD"],len:[["C","P","8"],["P","D","12"],["A","O","11"]]},
+f:{pts:{A:[-11,0],B:[11,0],O:[0,0],P:[5,0],C:[8.2,7.33],D:[.2,-11],T:[0,11],U:[0,-11]},hid:["T","U"],circ:[["O",11]],lines:["AB","CD"],len:[["C","P","8"],["P","D","12"],["A","O","11"],["O","P","a",1],["P","B","11-a",1]]},
 c:r`$\overline{AP}\cdot \overline{BP}=16\times6=96=8\times12$ ✓`,k:r`원 안에서 두 현이 만나면 (선분의 곱)이 같다.`,a:r`② $x^2-11x+30=0$`},
 360:{h:r`직각삼각형에서 높이의 제곱은 $\overline{AH}\times \overline{BH}$ 예요.`,
 p:r`선분 $\overline{AB}$ 가 지름인 반원 위의 점 $P$ 에서 $\overline{AB}$ 에 내린 수선의 발 $H$
@@ -759,7 +760,7 @@ $$\alpha+\beta=9$$
 $$\overline{PH}^2=\overline{AH}\cdot \overline{BH}\ \Rightarrow\ \alpha\beta=16$$
 $$\therefore\ x^2-9x+16=0$$`,
 f:{pts:{A:[0,0],B:[9,0],H:[2.44,0],P:[2.44,4],O:[4.5,0],T:[4.5,4.5]},hid:["T","O"],arc:[["O",4.5]],lines:["AB","PH","AP","PB"],right:["PHB","APB"],len:[["A","H","\\alpha"],["H","B","\\beta"],["P","H","4"]]},
-c:r`$D=81-64=17>0$ → 서로 다른 두 양의 실근 ✓`,k:r`직각삼각형 높이: $h^2=(\text{사영}_1)\times(\text{사영}_2)$`,a:r`$x^2-9x+16=0$`},
+c:r`$D=81-64=17>0$ → 서로 다른 두 양의 실근 ✓`,k:r`직각삼각형 높이: $\overline{PH}^2=\overline{AH}\cdot \overline{BH}$`,a:r`$x^2-9x+16=0$`},
 361:{h:r`직사각형 $PFCG$ 의 가로·세로를 $\alpha,\beta$ 로 나타내요.`,
 p:r`한 변이 $10$ 인 정사각형 $ABCD$ 내부의 점 $P$
 $\overline{AE}=\alpha,\ \overline{AH}=\beta$ 로 놓는다
@@ -776,7 +777,7 @@ $$100-60+\alpha\beta=46\ \Rightarrow\ \alpha\beta=6$$
 $$\therefore\ x^2-6x+6=0$$`,
 f:{pts:{A:[0,10],B:[0,0],C:[10,0],D:[10,10],E:[0,8.73],G:[10,8.73],H:[4.73,10],F:[4.73,0],P:[4.73,8.73]},fill:"PFCG",lines:["AB","BC","CD","DA","EG","HF"],len:[["A","E","\\alpha"],["A","H","\\beta"]]},
 c:r`$x=3\pm\sqrt3$ → $(10-\alpha)(10-\beta)=(7+\sqrt3)(7-\sqrt3)=46$ ✓`,k:r`둘레 → 합, 넓이 → 곱으로 바꾼다.`,a:r`② $x^2-6x+6=0$`},
-367:{h:r`그래프가 $x$축과 만나는 점의 $x$좌표가 이차방정식의 근이에요.`,
+367:{h:r`그래프가 $x$축과 만나는 점의 $x$좌표가 이차방정식의 **실근**이에요.`,
 p:r`$y=x^2+ax+b$ 의 그래프가 $x$축과 $x=-1,\ x=3$ 에서 만난다 (그림)
 구하는 것: $a+b$`,
 d:r`① 그래프에서 근 읽기 ② 근과 계수의 관계 ③ $a,b$`,
@@ -786,8 +787,8 @@ $$b=(-1)\cdot3=-3$$
 @G
 $$\therefore\ a+b=-5$$`,
 g:{h:"x",v:"y",x:[-3,5],c:[[x=>x*x-2*x-3,-1.8,3.8]],pt:[[-1,0,r`-1`],[3,0,r`3`]]},
-c:r`$y=x^2-2x-3=(x+1)(x-3)$ ✓`,k:r`그래프와 $x$축의 교점 ⟺ 이차방정식의 실근`,a:r`② $-5$`},
-368:{h:r`교점의 $x$좌표 $2,\ b$ 가 방정식의 두 근이에요.`,
+c:r`$y=x^2-2x-3=(x+1)(x-3)$ ✓`,k:r`그래프와 $x$축의 교점 ⟺ 이차방정식의 **실근**`,a:r`② $-5$`},
+368:{h:r`교점의 $x$좌표 $2,\ b$ 가 방정식의 두 **실근**이에요.`,
 p:r`$y=x^2-3ax+6$ 의 그래프와 $x$축의 교점의 $x$좌표가 $2,\ b$
 구하는 것: $3a+b$`,
 d:r`① 두 근 $2,b$ ② 곱으로 $b$ ③ 합으로 $a$`,
@@ -899,7 +900,7 @@ $$(2a-2)k+a^2-b=0$$
 $k$ 에 대한 항등식이므로 $a=1,\ b=1$
 $$\therefore\ a+b=2$$`,
 c:r`$a=b=1$: $y=(x-k-1)^2$ ✓`,k:r`“$k$ 에 관계없이” → 항등식`,a:r`$2$`},
-378:{h:r`교점의 $x$좌표가 $-1,\ 6$ 이면 연립한 방정식의 근이에요.`,
+378:{h:r`교점의 $x$좌표가 $-1,\ 6$ 이면 연립한 방정식의 **실근**이에요.`,
 p:r`$y=x^2+ax$ 와 $y=x+b$ 가 $x=-1,\ x=6$ 에서 만난다 (그림)
 구하는 것: $a+b$`,
 d:r`① 연립해서 $x^2+(a-1)x-b=0$ ② 근과 계수의 관계`,
@@ -911,7 +912,7 @@ $$-b=-6\ \Rightarrow\ b=6$$
 @G
 $$\therefore\ a+b=2$$`,
 g:{h:"x",v:"y",x:[-3,8],c:[[x=>x*x-4*x,-1.4,5.4],[x=>x+6,-2.5,7.5]],pt:[[-1,5,r`(-1,5)`],[6,12,r`(6,12)`]]},
-c:r`$y=x^2-4x$ 에 $x=6$: $12$, $y=x+6$ 에 $x=6$: $12$ ✓`,k:r`그래프의 교점의 $x$좌표 ⟺ 연립한 방정식의 근`,a:r`④ $2$`},
+c:r`$y=x^2-4x$ 에 $x=6$: $12$, $y=x+6$ 에 $x=6$: $12$ ✓`,k:r`그래프의 교점의 $x$좌표 ⟺ 연립한 방정식의 **실근**`,a:r`④ $2$`},
 379:{h:r`교점의 $x$좌표가 $1$ 이므로 $x=1$ 을 방정식에 넣어요.`,
 p:r`$y=x^2+2$ 와 $y=ax$ 가 만나는 점의 $x$좌표가 $1,\ b$
 구하는 것: $a,b$ (순서대로)`,
@@ -931,8 +932,8 @@ s:r`$2x^2+6x-1=ax-3$ 에서
 $$2x^2+(6-a)x+2=0$$
 $$x_1+x_2=-\dfrac{6-a}{2}=4$$
 $$a-6=8\ \Rightarrow\ a=14$$`,
-c:r`$a=14$: $2x^2-8x+2=0$, $D>0$ ✓ 합 $4$ ✓`,k:r`교점의 $x$좌표의 합 → 연립한 방정식의 근의 합`,a:r`$14$`},
-381:{h:r`교점의 $x$좌표의 곱이 연립 방정식의 두 근의 곱이에요.`,
+c:r`$a=14$: $2x^2-8x+2=0$, $D>0$ ✓ 합 $4$ ✓`,k:r`교점의 $x$좌표의 합 → 연립한 방정식의 **실근**의 합`,a:r`$14$`},
+381:{h:r`교점의 $x$좌표의 곱이 연립 방정식의 두 **실근**의 곱이에요.`,
 p:r`$y=2x^2-5x+a$ 와 $y=x+12$ 가 서로 다른 두 점에서 만나고 두 교점의 $x$좌표의 곱이 $-4$
 구하는 것: $a$`,
 d:r`① $2x^2-6x+a-12=0$ ② 곱 $=-4$`,
@@ -940,7 +941,7 @@ s:r`$2x^2-5x+a=x+12$ 에서
 $$2x^2-6x+a-12=0$$
 $$\alpha\beta=\dfrac{a-12}{2}=-4\ \Rightarrow\ a=4$$`,
 c:r`$a=4$: $D=36+64>0$ ✓`,k:r`판별식 $D>0$ 도 확인`,a:r`② $4$`},
-382:{h:r`직선과 이차함수를 연립하면 교점의 $x$좌표가 근이에요.`,
+382:{h:r`직선과 이차함수를 연립하면 교점의 $x$좌표가 **실근**이에요.`,
 p:r`(1) $y=x^2-6x+12$ 와 $y=ax+8$ 의 교점 $A(x_1,y_1),\ B(x_2,y_2)$, $x_1+x_2=12$
 (2) $y=x^2+4x+3$ 과 $y=2x+k$ 의 교점, $|x_2-x_1|=4$
 구하는 것: (1) $a$ (2) $k$`,
@@ -953,8 +954,8 @@ $$x_1+x_2=6+a=12\ \Rightarrow\ a=6$$
 $$x^2+2x+3-k=0$$
 $$(x_2-x_1)^2=(x_1+x_2)^2-4x_1x_2=4-4(3-k)=16$$
 $$4k=24\ \Rightarrow\ k=6$$`,
-c:r`(2) $k=6$: $x^2+2x-3=(x+3)(x-1)$ → 차 $4$ ✓`,k:r`교점의 $x$좌표 → 연립한 방정식의 근`,a:r`(1) ③ $6$ (2) ③ $6$`},
-383:{h:r`두 그래프의 교점의 $x$좌표 $1,\ 4$ 가 연립한 방정식의 근이에요.`,
+c:r`(2) $k=6$: $x^2+2x-3=(x+3)(x-1)$ → 차 $4$ ✓`,k:r`교점의 $x$좌표 → 연립한 방정식의 **실근**`,a:r`(1) ③ $6$ (2) ③ $6$`},
+383:{h:r`두 그래프의 교점의 $x$좌표 $1,\ 4$ 가 연립한 방정식의 **실근**이에요.`,
 p:r`$f(x)=x^2+ax+3,\ g(x)=2x+b$ 의 교점 $A,B$, $A$ 의 $x$좌표 $1$, $B$ 의 $x$좌표 $4$ (그림)
 구하는 것: $ab$`,
 d:r`① $f(x)=g(x)$ 정리 ② 두 근 $1,4$`,
@@ -1102,7 +1103,7 @@ $$-4m-8=0\ \Rightarrow\ m=-2$$
 $$m^2-12+4n=0\ \Rightarrow\ 4-12+4n=0\ \Rightarrow\ n=2$$
 $$\therefore\ mn=-4$$`,
 c:r`$y=-2x+2$ 에서 $D=0$ 이 모든 $k$ 에서 성립 ✓`,k:r`$k$ 항 계수 $=0$, 상수항 $=0$`,a:r`② $-4$`},
-396:{h:r`두 그래프의 교점의 $x$좌표 $2,4$ 가 $f(x)=g(x)$ 의 두 근이에요.`,
+396:{h:r`두 그래프의 교점의 $x$좌표 $2,4$ 가 $f(x)=g(x)$ 의 두 **실근**이에요.`,
 p:r`$f(x)=x^2-ax+2,\ g(x)=-x^2+3x+b$ 의 두 교점의 $x$좌표가 $2,\ 4$ (그림)
 구하는 것: $a+b$`,
 d:r`① $f(x)=g(x)$ 정리 ② 두 근 $2,4$ ③ $a,b$`,
@@ -1112,16 +1113,16 @@ $$2x^2-(a+3)x+2-b=0$$
 합: $\dfrac{a+3}{2}=6\ \Rightarrow\ a=9$
 곱: $\dfrac{2-b}{2}=8\ \Rightarrow\ b=-14$
 $$\therefore\ a+b=-5$$`,
-c:r`$f(2)=-12=g(2)$, $f(4)=-18=g(4)$ ✓`,k:r`두 이차함수의 교점 → $f(x)-g(x)=0$ 의 근`,a:r`④ $-5$`},
-397:{h:r`$f(x)-g(x)=0$ 의 근은 두 그래프가 만나는 점의 $x$좌표예요.`,
+c:r`$f(2)=-12=g(2)$, $f(4)=-18=g(4)$ ✓`,k:r`두 이차함수의 교점 → $f(x)-g(x)=0$ 의 **실근**`,a:r`④ $-5$`},
+397:{h:r`$f(x)-g(x)=0$ 의 **실근**은 두 그래프가 만나는 점의 $x$좌표예요.`,
 p:r`두 이차함수 $y=f(x),\ y=g(x)$ 의 그래프가 그림과 같다, $f(-4)=g(-4),\ f(3)=g(3)$
 구하는 것: $f(x)-g(x)=0$ 의 모든 근의 합`,
 d:r`① 교점의 $x$좌표 읽기 ② 합`,
-s:r`$f(x)-g(x)=0$ 의 근은 두 그래프의 교점의 $x$좌표
+s:r`$f(x)-g(x)=0$ 의 **실근**은 두 그래프의 교점의 $x$좌표
 $$f(-4)=g(-4),\quad f(3)=g(3)$$
 이므로 교점의 $x$좌표는 $-4,\ 3$
 $$\therefore\ \text{합}=-4+3=-1$$`,
-c:r`그림에서 두 그래프가 두 점에서 만난다 ✓`,k:r`$f(a)=g(a)$ 이면 $a$ 는 $f(x)-g(x)=0$ 의 근`,a:r`$-1$`},
+c:r`그림에서 두 그래프가 두 점에서 만난다 ✓`,k:r`$f(a)=g(a)$ 이면 $a$ 는 $f(x)-g(x)=0$ 의 **실근**`,a:r`$-1$`},
 398:{h:r`$y=|x^2-4|$ 의 그래프를 그리면 $x$축 아랫부분이 위로 접혀 올라가요.`,
 p:r`$|x^2-4|=k$ 가 서로 다른 네 개의 실근
 구하는 것: 정수 $k$ 의 개수`,
@@ -1133,7 +1134,7 @@ $$0<k<4$$
 정수 $k=1,\ 2,\ 3$
 $$\therefore\ 3\text{개}$$`,
 g:{h:"x",v:"y",x:[-3.5,3.5],c:[[x=>Math.abs(x*x-4),-3.3,3.3]],k:[2,r`y=k`],pt:[[-2,0,r`-2`],[2,0,r`2`]]},
-c:r`$k=4$ 이면 세 점, $k=0$ 이면 두 점이라 제외 ✓`,k:r`$|f(x)|=k$ 의 실근 개수 → $y=|f(x)|$ 와 $y=k$ 의 교점 개수`,a:r`$3$`},
+c:r`$k=4$ 이면 세 점, $k=0$ 이면 두 점이라 제외 ✓`,k:r`$|f(x)|=k$ 의 **실근** 개수 → $y=|f(x)|$ 와 $y=k$ 의 교점 개수`,a:r`$3$`},
 399:{h:r`$|x^2-4|=-x+k$ 로 바꾸고 직선 $y=-x+k$ 를 움직여 봐요.`,
 p:r`$|x^2-4|+x-k=0$ 이 서로 다른 세 실근
 구하는 것: 모든 실수 $k$ 의 곱`,
@@ -1427,7 +1428,7 @@ $$(a+1)(b-1)=-1$$
 $a,b$는 $0$이 아닌 정수이므로
 $$a=-2,\ b=2$$
 $$\therefore\ x^2-4=0$$`,
-c:r`$(-2)(2)-(-2)+2=0$`,k:r`정수 조건은 (일차식)×(일차식)=(정수)`,a:r`② $x^2-4=0$`},
+c:r`$(-2)(2)-(-2)+2=0$`,k:r`정수 조건의 부정방정식은 (일차식)×(일차식)=(정수) 꼴`,a:r`② $x^2-4=0$`},
 363:{h:r`두 근의 곱과 합의 부호를 확인해요.`,
 p:r`$b<0<a$
 구하는 것: 두 근의 부호와 절댓값`,
@@ -1446,7 +1447,16 @@ $$(|\alpha|+|\beta|)^2=\alpha^2+\beta^2+2|\alpha\beta|$$
 $$=\dfrac{16}9+\dfrac43+\dfrac43=\dfrac{40}9$$
 $$|\alpha|+|\beta|=\dfrac{2\sqrt{10}}3,\quad|\alpha\beta|=\dfrac23$$
 $$3x^2-2\sqrt{10}x+2=0$$
-$$\therefore\ a^2+b^2=40+4=44$$`,
+$$\therefore\ a^2+b^2=40+4=44$$
+[다른 풀이]
+$\alpha\beta<0$ 이므로 $\alpha>0,\ \beta<0$ 이라 하면
+$|\alpha|=\alpha,\ |\beta|=-\beta$
+$$|\alpha|+|\beta|=\alpha-\beta,\quad|\alpha\beta|=-\alpha\beta=\dfrac23$$
+$$(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta$$
+$$=\dfrac{16}9+\dfrac83=\dfrac{40}9$$
+$\alpha-\beta>0$ 이므로 $\alpha-\beta=\dfrac{2\sqrt{10}}3$
+$$3x^2-2\sqrt{10}x+2=0$$
+$$\therefore\ a^2+b^2=44$$`,
 c:r`$-\dfrac a3=\dfrac{2\sqrt{10}}3,\ \dfrac b3=\dfrac23$`,k:r`$|\alpha|^2=\alpha^2$`,a:r`④ $44$`},
 365:{h:r`"$k$의 값에 관계없이"는 $k$에 대한 항등식!`,
 p:r`$k$에 관계없이 중근 $\alpha$
@@ -1779,7 +1789,7 @@ for(const [k,r] of (g.circ||[]))o+=`<circle cx="${M[k][0]}" cy="${M[k][1]}" r="$
 for(const [k,r] of (g.arc||[]))o+=`<path d="M${M[k][0]-r*u} ${M[k][1]}A${r*u} ${r*u} 0 0 1 ${M[k][0]+r*u} ${M[k][1]}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
 for(const [a,b] of g.lines)o+=`<path d="M${M[a]}L${M[b]}" stroke="var(--ink)" stroke-width="1.8" fill="none"/>`;
 for(const [a,v,b] of (g.right||[])){const V=M[v],p=un(V,M[a]),q=un(V,M[b]);o+=`<path d="M${V[0]+p[0]*10} ${V[1]+p[1]*10}l${q[0]*10} ${q[1]*10}l${-p[0]*10} ${-p[1]*10}" fill="none" stroke="var(--ink)"/>`}
-for(const [a,b,t] of (g.len||[])){const A=M[a],B=M[b],d=un(A,B),m=[(A[0]+B[0])/2,(A[1]+B[1])/2];let n=[-d[1],d[0]];if(n[0]*(m[0]-cx)+n[1]*(m[1]-cy)<0||(a+b)=="CH")n=[-n[0],-n[1]];if((a+b)=="CH")n=[1,0];
+for(const [a,b,t,flip] of (g.len||[])){const A=M[a],B=M[b],d=un(A,B),m=[(A[0]+B[0])/2,(A[1]+B[1])/2];let n=[-d[1],d[0]];if(n[0]*(m[0]-cx)+n[1]*(m[1]-cy)<0||(a+b)=="CH")n=[-n[0],-n[1]];if((a+b)=="CH")n=[1,0];if(flip)n=[-n[0],-n[1]];
 o+=`<path d="M${A}Q${m[0]+n[0]*32} ${m[1]+n[1]*32} ${B}" fill="none" stroke="var(--main)" stroke-dasharray="4 3"/>`;
 L+=`<span class="lb" style="left:${(m[0]+n[0]*25)/3.6}%;top:${(m[1]+n[1]*25)/H*100}%;transform:translate(-50%,-50%)">${katex.renderToString(t,{throwOnError:false})}</span>`}
 for(const k in M){if((g.hid||[]).includes(k))continue;const d=un([cx,cy],M[k]);o+=`<circle cx="${M[k][0]}" cy="${M[k][1]}" r="2.5"/><text x="${M[k][0]+d[0]*13}" y="${M[k][1]+d[1]*13+5}" text-anchor="middle">${k}</text>`}
@@ -1809,7 +1819,7 @@ if(t==="{"||t==="("||t==="["||t==="\\{"||t==="\\left")d++;else if(t==="}"||t==="
 o.push(m.slice(last));return o.every(v=>/[=<>]|\\(le|ge|ne|neq|leq|geq)(?![a-z])/.test(v))?o:[m]}
 function br(text){return text.split(/(\$\$[^$]*\$\$|\$[^$]*\$)/).map((t,i)=>{if(!(i%2))return t.replace(/,[ \t]+/g,"\n").replace(/,$/,"\n");const q=t.startsWith("$$")?"$$":"$";return parts(t.slice(q.length,-q.length)).map(v=>q+v+q).join("\n")}).join("")}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
-let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
+let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/\*\*(.+?)\*\*/g,'<span class="em">$1</span>').replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
