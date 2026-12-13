@@ -1730,7 +1730,7 @@ for(const k in M){if((g.hid||[]).includes(k))continue;const d=un([cx,cy],M[k]);o
 return `<div class="gw">${o}</svg>${L}</div>`}
 const $=id=>document.getElementById(id);
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
-d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace("@G",g?graph(g):"").replace("@F",F?fig(F):"");
+d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/(?<![\n \t])[ \t]*→[ \t]*/g,"\n→ ")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace("@G",g?graph(g):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
