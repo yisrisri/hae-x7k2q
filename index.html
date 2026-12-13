@@ -1208,26 +1208,26 @@ $$y=t^2-6t+2=(t-3)^2-7$$
 $t=3$ 일 때 최솟값 $-7$, $t=6$ 일 때 최댓값 $2$
 $$\therefore\ -7\times2=-14$$`,
 c:r`$t=2$ 일 때 $-6$ ($t=6$ 의 $2$ 가 더 큼) ✓`,k:r`치환하면 반드시 새 문자의 범위를 구한다.`,a:r`⑤ $-14$`},
-414:{h:r`$2+2x-x^2$ 을 $A$ 로 놓고 $A$ 의 범위를 구해요.`,
+414:{h:r`$2+2x-x^2$ 을 $t$ 로 놓고 $t$ 의 범위를 구해요.`,
 p:r`$0\le x\le1$ 에서 $y=(2+2x-x^2)^2-2(2+2x-x^2)+3$
 구하는 것: 최댓값과 최솟값의 합`,
-d:r`① $A=2+2x-x^2$ ② $A$ 의 범위 ③ $A$ 에 대한 이차함수`,
-s:r`$A=-x^2+2x+2=-(x-1)^2+3$ 이므로 $0\le x\le1$ 에서
-$$2\le A\le3$$
-$$y=A^2-2A+3=(A-1)^2+2$$
-$A=2$ 일 때 최솟값 $3$, $A=3$ 일 때 최댓값 $6$
+d:r`① $t=2+2x-x^2$ ② $t$ 의 범위 ③ $t$ 에 대한 이차함수`,
+s:r`$t=-x^2+2x+2=-(x-1)^2+3$ 이므로 $0\le x\le1$ 에서
+$$2\le t\le3$$
+$$y=t^2-2t+3=(t-1)^2+2$$
+$t=2$ 일 때 최솟값 $3$, $t=3$ 일 때 최댓값 $6$
 $$\therefore\ 3+6=9$$`,
-c:r`$A=2$: $1+2=3$, $A=3$: $4+2=6$ ✓`,k:r`$x$ 의 범위 → $A$ 의 범위 → $y$ 의 최대·최소`,a:r`⑤ $9$`},
-415:{h:r`$2x^2-8x+5$ 를 $X$ 로 놓고 $X$ 의 범위를 구해요.`,
+c:r`$t=2$: $1+2=3$, $t=3$: $4+2=6$ ✓`,k:r`$x$ 의 범위 → $t$ 의 범위 → $y$ 의 최대·최소`,a:r`⑤ $9$`},
+415:{h:r`$2x^2-8x+5$ 를 $t$ 로 놓고 $t$ 의 범위를 구해요.`,
 p:r`$0\le x\le3$ 에서 $y=(2x^2-8x+5)^2-6(2x^2-8x+5)+2$
 구하는 것: 최댓값`,
-d:r`① $X=2x^2-8x+5$ ② $X$ 범위 ③ 최댓값`,
-s:r`$X=2(x-2)^2-3$ 이므로 $0\le x\le3$ 에서
-$$-3\le X\le5$$
-$$y=X^2-6X+2=(X-3)^2-7$$
-$X=-3$ 일 때 $36-7=29$, $X=5$ 일 때 $-3$
+d:r`① $t=2x^2-8x+5$ ② $t$ 범위 ③ 최댓값`,
+s:r`$t=2(x-2)^2-3$ 이므로 $0\le x\le3$ 에서
+$$-3\le t\le5$$
+$$y=t^2-6t+2=(t-3)^2-7$$
+$t=-3$ 일 때 $36-7=29$, $t=5$ 일 때 $-3$
 $$\therefore\ \text{최댓값 }29$$`,
-c:r`$X=-3$: $9+18+2=29$ ✓ (축 $X=3$ 에서 먼 끝점)`,k:r`위로 볼록이 아닌 아래로 볼록 → 축에서 먼 끝점이 최대`,a:r`③ $29$`},
+c:r`$t=-3$: $9+18+2=29$ ✓ (축 $t=3$ 에서 먼 끝점)`,k:r`치환하면 범위부터: $x$ 의 범위 → $t$ 의 범위 → $y$ 의 최대·최소`,a:r`③ $29$`},
 416:{h:r`구간 $[m,m+1]$ 과 축 $x=\dfrac32$ 의 위치로 경우를 나눠요.`,
 p:r`$m\le x\le m+1$ 에서 $y=-x^2+3x+m-1$ 의 최댓값이 $2$
 구하는 것: 모든 실수 $m$ 의 합`,
@@ -1235,11 +1235,17 @@ d:r`① 완전제곱식 ② 축이 구간의 오른쪽 / 안 / 왼쪽 ③ 각 �
 s:r`$$y=-\left(x-\dfrac32\right)^2+m+\dfrac54$$
 (ⅰ) $m+1<\dfrac32$ (축이 오른쪽): 최댓값 $f(m+1)=2$
 $$-m^2+2m+1=2\ \Rightarrow\ m=1$$ 이지만 $m<\dfrac12$ 아님 → 불가
+@G
 (ⅱ) $m\le\dfrac32\le m+1$ (축이 구간 안): 최댓값 $m+\dfrac54=2$
 $$m=\dfrac34\ \left(\dfrac12\le m\le\dfrac32\ \text{만족}\right)$$
+@G
 (ⅲ) $m>\dfrac32$ (축이 왼쪽): 최댓값 $f(m)=2$
 $$-m^2+4m-1=2\ \Rightarrow\ m=1\ \text{또는}\ 3$$ 중 $m=3$
+@G
 $$\therefore\ 3+\dfrac34=\dfrac{15}{4}$$`,
+g:[{h:"x",v:"y",x:[-1,4],c:[[x=>-((x-1.5)**2)+0.75,-0.5,0.5]],dash:x=>-((x-1.5)**2)+0.75,pt:[[.5,-.25,""],[1.5,.75,""],[-.5,0,"m"],[.5,0,"m+1"],[1.5,0,r`\dfrac32`]]},
+{h:"x",v:"y",x:[-.5,3.5],c:[[x=>-((x-1.5)**2)+2.25,1,2]],dash:x=>-((x-1.5)**2)+2.25,pt:[[1.5,2.25,""],[1,0,"m"],[1.5,0,r`\dfrac32`],[2,0,"m+1"]]},
+{h:"x",v:"y",x:[-.5,4.8],c:[[x=>-((x-1.5)**2)+4.25,3,4]],dash:x=>-((x-1.5)**2)+4.25,pt:[[1.5,4.25,""],[3,2,"(3,\\,2)"],[1.5,0,r`\dfrac32`],[3,0,"m"],[4,0,"m+1"]]}],
 c:r`$m=3$: $f(3)=-9+9+2=2$ ✓, $m=\dfrac34$: 꼭짓점 값 $2$ ✓`,k:r`움직이는 구간 → 축과의 위치로 경우를 나눈다.`,a:r`⑤ $\dfrac{15}{4}$`},
 417:{h:r`$x$ 와 $y$ 를 각각 완전제곱식으로 만들어요.`,
 p:r`$-x^2-3y^2+4x+6y+k$ 가 $x=a,\ y=b$ 일 때 최댓값 $4$
@@ -1254,9 +1260,11 @@ c:r`$(2,1)$ 대입: $-4-3+8+6-3=4$ ✓`,k:r`(실수)$^2\ge0$ 이므로 $-(\cdots
 p:r`두 실수 $x,y$ 에 대하여 $x^2+2y^2+4x-4y+21$
 구하는 것: 최솟값`,
 d:r`① $x$ 끼리, $y$ 끼리 완전제곱 ② 최솟값`,
-s:r`$$x^2+4x=(x+2)^2-4,\qquad2y^2-4y=2(y-1)^2-2$$
+s:r`$$x^2+4x=(x+2)^2-4$$
+$$2y^2-4y=2(y-1)^2-2$$
 $$\text{식}=(x+2)^2+2(y-1)^2+15$$
-$x=-2,\ y=1$ 일 때
+$x=-2$
+$y=1$ 일 때
 $$\therefore\ \text{최솟값 }15$$`,
 c:r`$(−2,1)$ 대입: $4+2-8-4+21=15$ ✓`,k:r`(실수)$^2\ge0$ → $0$ 일 때 최소`,a:r`$15$`},
 419:{h:r`점이 직선 위에 있으면 $b$ 를 $a$ 로 나타낼 수 있어요.`,
@@ -1278,7 +1286,7 @@ $$x^2+y^2-4y=(y-1)^2+y^2-4y=2y^2-6y+1$$
 $$=2\left(y-\dfrac32\right)^2-\dfrac72$$
 $y=\dfrac32$ 일 때
 $$\therefore\ \text{최솟값 }-\dfrac72$$`,
-c:r`$y=\dfrac32,\ x=\dfrac12$: $\dfrac14+\dfrac94-6=-\dfrac72$ ✓`,k:r`조건식 → 소거 → 이차함수의 최솟값`,a:r`$-\dfrac72$`},
+c:r`$y=\dfrac32,\ x=\dfrac12$: $\dfrac14+\dfrac94-6=-\dfrac72$ ✓`,k:r`조건식 → 한 문자로 정리 → 이차함수의 최솟값`,a:r`$-\dfrac72$`},
 426:{h:r`$B(t,0)$ 라 놓으면 가로 $2t$, 세로는 $y$좌표예요.`,
 p:r`직사각형 $ABCD$ 에서 $A,B$ 는 $x$축 위, $C,D$ 는 $y=-x^2+6$ 위의 점
 구하는 것: 둘레의 길이의 최댓값`,
@@ -1756,9 +1764,12 @@ const w=x=>{const e=line();draw(e,x);const v=wide(e);e.remove();return v};
 let parts=cut(a.textContent,REL).flatMap((p,i)=>w(p)>W-(i?0:40)?cut(p,ADD):[p]),cur="",rows=[];
 parts.forEach(p=>{if(cur&&w(cur+p)>W-(rows.length?0:40)){rows.push(cur);cur=p}else cur+=p});rows.push(cur);
 rows.forEach((x,i)=>{if(i)box.append(document.createElement("br"));const e=line();draw(e,x);const v=wide(e);if(v>W)e.style.fontSize=(W/v*.98)+"em"});old.remove()})}
+/* 화살표가 줄 끝에 혼자 남지 않게 뒤의 짧은 수식과 묶기 */
+function glue(d){const W=d.clientWidth;d.querySelectorAll(".katex").forEach(k=>{const m=k.previousSibling?k:k.parentElement,t=m.previousSibling;if(!t||t.nodeType!==3||!/→\u00a0$/.test(t.data)||k.getBoundingClientRect().width>W-60)return;
+const w=document.createElement("span");w.style.whiteSpace="nowrap";t.data=t.data.slice(0,-2);w.append("→\u00a0");m.before(w);w.append(m)})}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
-let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/(?<![\n \t])[ \t]*→[ \t]*/g,"\n→ ")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
-$("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
+let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
+$("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
 function show(n){const q=Q[n];cur=n;$("out").classList.toggle("hw",true);for(const b of $("nav").children)b.setAttribute("aria-pressed",b.textContent==n);const pb=place(n);setTimeout(()=>{try{pb.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50);
