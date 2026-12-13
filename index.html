@@ -1233,19 +1233,25 @@ p:r`$m\le x\le m+1$ 에서 $y=-x^2+3x+m-1$ 의 최댓값이 $2$
 구하는 것: 모든 실수 $m$ 의 합`,
 d:r`① 완전제곱식 ② 축이 구간의 오른쪽 / 안 / 왼쪽 ③ 각 경우 $m$`,
 s:r`$$y=-\left(x-\dfrac32\right)^2+m+\dfrac54$$
-(ⅰ) $m+1<\dfrac32$ (축이 오른쪽): 최댓값 $f(m+1)=2$
-$$-m^2+2m+1=2\ \Rightarrow\ m=1$$ 이지만 $m<\dfrac12$ 아님 → 불가
+(ⅰ) $m+1<\dfrac32$ (축이 오른쪽)
+최댓값 $f(m+1)=2$
+$$-m^2+2m+1=2$$
+$m=1$ 이지만 $m<\dfrac12$ 아님 → 불가
 @G
-(ⅱ) $m\le\dfrac32\le m+1$ (축이 구간 안): 최댓값 $m+\dfrac54=2$
+(ⅱ) $m\le\dfrac32\le m+1$ (축이 구간 안)
+최댓값 $m+\dfrac54=2$
 $$m=\dfrac34\ \left(\dfrac12\le m\le\dfrac32\ \text{만족}\right)$$
 @G
-(ⅲ) $m>\dfrac32$ (축이 왼쪽): 최댓값 $f(m)=2$
-$$-m^2+4m-1=2\ \Rightarrow\ m=1\ \text{또는}\ 3$$ 중 $m=3$
+(ⅲ) $m>\dfrac32$ (축이 왼쪽)
+최댓값 $f(m)=2$
+$$-m^2+4m-1=2$$
+$m=1$ 또는 $3$
+$m>\dfrac32$ 이므로 $m=3$
 @G
 $$\therefore\ 3+\dfrac34=\dfrac{15}{4}$$`,
-g:[{h:"x",v:"y",x:[-1,4],c:[[x=>-((x-1.5)**2)+0.75,-0.5,0.5]],dash:x=>-((x-1.5)**2)+0.75,pt:[[.5,-.25,""],[1.5,.75,""],[-.5,0,"m"],[.5,0,"m+1"],[1.5,0,r`\dfrac32`]]},
-{h:"x",v:"y",x:[-.5,3.5],c:[[x=>-((x-1.5)**2)+2.25,1,2]],dash:x=>-((x-1.5)**2)+2.25,pt:[[1.5,2.25,""],[1,0,"m"],[1.5,0,r`\dfrac32`],[2,0,"m+1"]]},
-{h:"x",v:"y",x:[-.5,4.8],c:[[x=>-((x-1.5)**2)+4.25,3,4]],dash:x=>-((x-1.5)**2)+4.25,pt:[[1.5,4.25,""],[3,2,"(3,\\,2)"],[1.5,0,r`\dfrac32`],[3,0,"m"],[4,0,"m+1"]]}],
+g:[{h:"x",v:"y",x:[-1.2,4],c:[[x=>-((x-1.5)**2)+0.75,-0.5,0.5]],dash:x=>-((x-1.5)**2)+0.75,xl:[[-0.5,"m",-3.25],[0.5,"m+1",-0.25],[1.5,r`\dfrac32`,0.75]],pt:[[0.5,-0.25,""]]},
+{h:"x",v:"y",x:[-.5,3.5],c:[[x=>-((x-1.5)**2)+2.25,1,2]],dash:x=>-((x-1.5)**2)+2.25,xl:[[1,"m",2.0],[2,"m+1",2.0],[1.5,r`\dfrac32`,2.25]],pt:[[1.5,2.25,""]]},
+{h:"x",v:"y",x:[-.5,4.8],c:[[x=>-((x-1.5)**2)+4.25,3,4]],dash:x=>-((x-1.5)**2)+4.25,xl:[[3,"m",2.0],[4,"m+1",-2.0],[1.5,r`\dfrac32`,4.25]],pt:[[3,2.0,""]]}],
 c:r`$m=3$: $f(3)=-9+9+2=2$ ✓, $m=\dfrac34$: 꼭짓점 값 $2$ ✓`,k:r`움직이는 구간 → 축과의 위치로 경우를 나눈다.`,a:r`⑤ $\dfrac{15}{4}$`},
 417:{h:r`$x$ 와 $y$ 를 각각 완전제곱식으로 만들어요.`,
 p:r`$-x^2-3y^2+4x+6y+k$ 가 $x=a,\ y=b$ 일 때 최댓값 $4$
@@ -1636,9 +1642,9 @@ $$k=-4\left(a-\dfrac94\right)^2+\dfrac{33}4$$
 @G
 $a=\dfrac94$에서 $M=\dfrac{33}4$
 $$\therefore\ 4M=33$$`,
-g:[{h:"x",v:"y",x:[-.5,4.8],c:[[x=>(x-1)**2+3,2,4]],dash:x=>(x-1)**2+3,pt:[[1,3,""],[2,4,""],[1,0,"2a"],[2,0,"2"],[4,0,"4"]]},
-{h:"x",v:"y",x:[-.5,5.6],c:[[x=>(x-3)**2+4,2,4]],dash:x=>(x-3)**2+4,pt:[[3,4,""],[2,0,"2"],[3,0,"2a"],[4,0,"4"]]},
-{h:"x",v:"y",x:[-.5,7],c:[[x=>(x-5)**2+3,2,4]],dash:x=>(x-5)**2+3,pt:[[5,3,""],[4,4,""],[2,0,"2"],[4,0,"4"],[5,0,"2a"]]},
+g:[{h:"x",v:"y",x:[-.5,4.8],c:[[x=>(x-1)**2+3,2,4]],dash:x=>(x-1)**2+3,xl:[[1,"2a",3],[2,"2",4],[4,"4",12]],pt:[[2,4,""]]},
+{h:"x",v:"y",x:[-.5,5.6],c:[[x=>(x-3)**2+4,2,4]],dash:x=>(x-3)**2+4,xl:[[3,"2a",4],[2,"2",5],[4,"4",5]],pt:[[3,4,""]]},
+{h:"x",v:"y",x:[-.5,7],c:[[x=>(x-5)**2+3,2,4]],dash:x=>(x-5)**2+3,xl:[[5,"2a",3],[2,"2",12],[4,"4",4]],pt:[[4,4,""]]},
 {h:"a",v:"k",x:[0,3.5],c:[[a=>2*a+4-4*(a-1)**2,0,1],[a=>2*a+4,1,2],[a=>2*a+4-4*(a-2)**2,2,3.5]],pt:[[1,6,"6"],[2,8,""],[2.25,8.25,r`\left(\dfrac94,\,\dfrac{33}4\right)`]]}],
 c:r`$a=\dfrac94,\ b=\dfrac{15}4$: $2a+b=\dfrac{33}4$`,k:r`축이 움직이면 범위를 기준으로 세 경우.`,a:r`$33$`},
 438:{h:r`$f(x)-(-ax+1)=0$의 두 근이 $-1,-2$예요.`,
@@ -1731,6 +1737,7 @@ const path=(p,st)=>`<path d="M${p.map(q=>X(q[0])+" "+Y(q[1])).join("L")}" fill="
 let L="",o=`<svg viewBox="0 0 360 250" role="img" aria-label="그래프"><path d="M358 ${Y(0)}l-11 -5v10zM${X(0)} 1l-5 11h10z" fill="var(--sub)"/><path d="M10 ${Y(0)}H350M${X(0)} 6V240" stroke="var(--sub)" fill="none"/>`;
 const ax=(x,y,t)=>L+=`<span class="ax" style="left:${x/3.6}%;top:${y/2.5}%">${katex.renderToString(t)}</span>`;ax(352,Y(0)-11,g.h);ax(X(0)+13,9,g.v);ax(X(0)+(g.or?10:-9),Y(0)+10,"\\mathrm{O}");if(g.dash){const p=[];for(let i=0;i<=80;i++){const x=xs[0]+(xs[1]-xs[0])*i/80,y=g.dash(x);p.push([x,y])}o+=path(p,'stroke="var(--sub)" stroke-dasharray="3 4"')}
 f.forEach(p=>o+=path(p,'stroke="var(--main)" stroke-width="3"'));if(g.k){o+=`<path d="M20 ${Y(g.k[0])}H340" stroke="#d9772b" stroke-width="2"/>`;ax(326,Y(g.k[0])-11,g.k[1])}
+for(const [x,t,y] of (g.xl||[])){const a=X(x),z=Y(0),up=y<0;o+=`<path d="M${a} ${z}V${Y(y)}" stroke="var(--sub)" stroke-dasharray="4 3"/><path d="M${a} ${z-4}v8" stroke="var(--ink)"/>`;L+=`<span class="lb" style="left:${a/3.6}%;top:${z/2.5}%;transform:translate(-50%,${up?"calc(-100% - 6px)":"6px"})">${katex.renderToString(t)}</span>`}
 g.pt.forEach(([x,y,t,open],i)=>{const a=X(x),b=Y(y),end=a>270?"end":a<90?"start":"middle";o+=`<path d="M${a} ${Y(0)}V${b}" stroke="var(--sub)" stroke-dasharray="4 3"/><circle cx="${a}" cy="${b}" r="4" stroke="var(--main)" stroke-width="2" fill="${open?"var(--card)":"var(--main)"}"/>`;if(t)L+=`<span class="lb" style="left:${a/3.6}%;top:${b/2.5}%;transform:translate(${x===0?"calc(-100% - 8px),-50%":(a>270?"-90%":a<90?"-10%":"-50%")+","+(y<=0?"8px":"calc(-100% - 6px)")})">${katex.renderToString(t,{throwOnError:false})}</span>`});
 return `<div class="gw">${o}</svg>${L}</div>`}
 function fig(g){const P=Object.values(g.pts),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y1=Math.max(...ys),u=Math.min(290/(Math.max(...xs)-x0),200/(y1-Math.min(...ys))),H=(y1-Math.min(...ys))*u+90;
@@ -1767,6 +1774,11 @@ rows.forEach((x,i)=>{if(i)box.append(document.createElement("br"));const e=line(
 /* 화살표가 줄 끝에 혼자 남지 않게 뒤의 짧은 수식과 묶기 */
 function glue(d){const W=d.clientWidth;d.querySelectorAll(".katex").forEach(k=>{const m=k.previousSibling?k:k.parentElement,t=m.previousSibling;if(!t||t.nodeType!==3||!/→\u00a0$/.test(t.data)||k.getBoundingClientRect().width>W-60)return;
 const w=document.createElement("span");w.style.whiteSpace="nowrap";t.data=t.data.slice(0,-2);w.append("→\u00a0");m.before(w);w.append(m)})}
+/* 콤마 뒤 줄바꿈 (좌표·괄호 안 콤마는 그대로) */
+function parts(m){if(/\\begin/.test(m))return[m];const o=[];let d=0,last=0;const tk=/\\left|\\right|,(?:\\qquad|\\quad|\\[ ;,]| )+|\\\{|\\\}|\\[a-zA-Z]+|\\[\s\S]|[\s\S]/g;let x;while((x=tk.exec(m))){const t=x[0];
+if(t==="{"||t==="("||t==="["||t==="\\{"||t==="\\left")d++;else if(t==="}"||t===")"||t==="]"||t==="\\}"||t==="\\right")d--;else if(t[0]===","&&t.length>1&&d<=0){o.push(m.slice(last,x.index));last=x.index+t.length}}
+o.push(m.slice(last));return o.every(v=>/[=<>]|\\(le|ge|ne|neq|leq|geq)(?![a-z])/.test(v))?o:[m]}
+function br(text){return text.split(/(\$\$[^$]*\$\$|\$[^$]*\$)/).map((t,i)=>{if(!(i%2))return t.replace(/,[ \t]+/g,"\n").replace(/,$/,"\n");const q=t.startsWith("$$")?"$$":"$";return parts(t.slice(q.length,-q.length)).map(v=>q+v+q).join("\n")}).join("")}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
 let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
@@ -1777,7 +1789,7 @@ $("out").textContent="";T0=Date.now();log("문제열기",n);
 const nx=(label,fn)=>{const b=document.createElement("button");b.id="full";b.textContent=label;b.onclick=()=>{b.remove();fn()};$("out").append(b)};
 nx("❓ 힌트 보기",()=>{log("힌트_"+Math.round((Date.now()-T0)/1000)+"초",n);box("❓ 힌트","#c99520",q.h);
 nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+Math.round((Date.now()-T0)/1000)+"초",n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*([①②③])/g,"\n$1").trim());
-nx("📖 전체 해설 보기",()=>{log("전체풀이_"+Math.round((Date.now()-T0)/1000)+"초",n);box("✏️ 이슬샘 풀이","#3f9a63",q.s,q.g,q.f);box("🔍 맞는지 확인!","#8a8f8e",q.c);box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",q.k);box("✅ 정답","#cc5a52",q.a);fb(n)})})})}
+nx("📖 전체 해설 보기",()=>{log("전체풀이_"+Math.round((Date.now()-T0)/1000)+"초",n);box("✏️ 이슬샘 풀이","#3f9a63",br(q.s),q.g,q.f);box("🔍 맞는지 확인!","#8a8f8e",br(q.c));box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",br(q.k));box("✅ 정답","#cc5a52",q.a);fb(n)})})})}
 for(const n in Q){const b=document.createElement("button");b.textContent=n;b.onclick=()=>{if(cur==n){cur=null;$("out").textContent="";b.setAttribute("aria-pressed",false)}else show(n)};$("nav").insertBefore(b,$("out"))}
 document.fonts.load("19px Nalgae","가").finally(()=>{try{me=JSON.parse(localStorage.getItem("iseul_me")||"null")}catch(e){me=null}me&&me.n&&ROSTER[me.c]?start():gate()});
 </script></body></html>
