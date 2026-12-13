@@ -776,7 +776,7 @@ c:r`$a=\dfrac53$: $x^2-5x+6=(x-2)(x-3)$ ✓`,k:r`$3a$ 는 그대로 합에서 �
 p:r`(1) $y=3x^2-ax+b$ 가 $x$축과 $-1,\ 2$ 에서 만난다
 (2) $y=x^2+ax+a$ 가 $x$축과 두 점에서 만나고 두 점 사이의 거리가 $5$
 구하는 것: (1) $ab$ (2) 실수 $a$ 의 모든 값의 합`,
-d:r`① 근과 계수의 관계 ② (2) $(\alpha-\beta)^2=25$`,
+d:r`(1) ① 근과 계수의 관계 (2) ① $(\alpha-\beta)^2=25$`,
 s:r`(1) $3x^2-ax+b=0$ 의 두 근이 $-1,\ 2$
 $$\dfrac a3=1\ \Rightarrow\ a=3,\qquad\dfrac b3=-2\ \Rightarrow\ b=-6$$
 $$ab=-18$$
@@ -1788,7 +1788,7 @@ function show(n){const q=Q[n];cur=n;$("out").classList.toggle("hw",true);for(con
 $("out").textContent="";T0=Date.now();log("문제열기",n);
 const nx=(label,fn)=>{const b=document.createElement("button");b.id="full";b.textContent=label;b.onclick=()=>{b.remove();fn()};$("out").append(b)};
 nx("❓ 힌트 보기",()=>{log("힌트_"+Math.round((Date.now()-T0)/1000)+"초",n);box("❓ 힌트","#c99520",q.h);
-nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+Math.round((Date.now()-T0)/1000)+"초",n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*([①②③])/g,"\n$1").trim());
+nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+Math.round((Date.now()-T0)/1000)+"초",n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*(\(\d\))\s*(?=①)/g,"\n$1\n").replace(/\s*([①②③])/g,"\n$1").trim());
 nx("📖 전체 해설 보기",()=>{log("전체풀이_"+Math.round((Date.now()-T0)/1000)+"초",n);box("✏️ 이슬샘 풀이","#3f9a63",br(q.s),q.g,q.f);box("🔍 맞는지 확인!","#8a8f8e",br(q.c));box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",br(q.k));box("✅ 정답","#cc5a52",q.a);fb(n)})})})}
 for(const n in Q){const b=document.createElement("button");b.textContent=n;b.onclick=()=>{if(cur==n){cur=null;$("out").textContent="";b.setAttribute("aria-pressed",false)}else show(n)};$("nav").insertBefore(b,$("out"))}
 document.fonts.load("19px Nalgae","가").finally(()=>{try{me=JSON.parse(localStorage.getItem("iseul_me")||"null")}catch(e){me=null}me&&me.n&&ROSTER[me.c]?start():gate()});
