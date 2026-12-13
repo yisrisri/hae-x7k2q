@@ -47,7 +47,7 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 .hw .lb .katex,.hw .ax .katex{font-size:1.21em}
 </style></head><body><main>
 <header><img class="ch" src="iseul-character.png" alt="이슬샘"><span class="tag">학림수학</span><h1>수학은 이슬샘~!</h1><div class="sub">A반 공수1교재 해설집</div><span class="chip">이차방정식과 이차함수</span></header>
-<section id="gate" hidden></section><div id="app" hidden><div id="who"></div><p class="guide"><b>①</b> 문제 번호 선택 → <b>②</b> 힌트 먼저! → <b>③</b> 스스로 풀기 → <b>④</b> 전체 풀이로 확인</p>
+<section id="gate" hidden></section><div id="app" hidden><div id="who"></div><p class="guide"><b>①</b> 문제 번호 선택 → <b>②</b> 힌트 보기 → <b>③</b> 이렇게 풀자 → <b>④</b> 스스로 풀고 전체 해설로 확인</p>
 <div id="nav"></div><div id="out"></div>
 <footer>학림수학 김이슬T · 010-3399-3825</footer></div><iframe name="hf" hidden></iframe>
 </main>
@@ -417,9 +417,11 @@ function box(title,color,text,g,F){const d=document.createElement("div");d.class
 d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace("@G",g?graph(g):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}
 function show(n){const q=Q[n];$("out").classList.toggle("hw",true);for(const b of $("nav").children)b.setAttribute("aria-pressed",b.textContent==n);
-$("out").textContent="";T0=Date.now();log("문제열기",n);box("❓ 힌트","#c99520",q.h);
-const b=document.createElement("button");b.id="full";b.textContent="전체 풀이 보기";$("out").append(b);
-b.onclick=()=>{b.remove();log("전체풀이_"+Math.round((Date.now()-T0)/1000)+"초",n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*([①②③])/g,"\n$1").trim());box("✏️ 이슬샘 풀이","#3f9a63",q.s,q.g,q.f);box("🔍 맞는지 확인!","#8a8f8e",q.c);box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",q.k);box("✅ 정답","#cc5a52",q.a);fb(n)}}
+$("out").textContent="";T0=Date.now();log("문제열기",n);
+const nx=(label,fn)=>{const b=document.createElement("button");b.id="full";b.textContent=label;b.onclick=()=>{b.remove();fn()};$("out").append(b)};
+nx("❓ 힌트 보기",()=>{log("힌트_"+Math.round((Date.now()-T0)/1000)+"초",n);box("❓ 힌트","#c99520",q.h);
+nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+Math.round((Date.now()-T0)/1000)+"초",n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*([①②③])/g,"\n$1").trim());
+nx("📖 전체 해설 보기",()=>{log("전체풀이_"+Math.round((Date.now()-T0)/1000)+"초",n);box("✏️ 이슬샘 풀이","#3f9a63",q.s,q.g,q.f);box("🔍 맞는지 확인!","#8a8f8e",q.c);box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",q.k);box("✅ 정답","#cc5a52",q.a);fb(n)})})})}
 for(const n in Q){const b=document.createElement("button");b.textContent=n;b.onclick=()=>show(n);$("nav").append(b)}
 document.fonts.load("19px Nalgae","가").finally(()=>{try{me=JSON.parse(localStorage.getItem("iseul_me")||"null")}catch(e){me=null}me&&me.n&&ROSTER[me.c]?start():gate()});
 </script></body></html>
