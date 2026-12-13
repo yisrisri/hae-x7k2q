@@ -58,6 +58,700 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 const r=String.raw;
 // h:힌트 p:문제읽기 d:설계 s:풀이 g:그래프 c:검산 k:POINT a:답
 const Q={
+//ADD-START
+299:{h:r`근이라는 건 방정식에 대입하면 등식이 성립한다는 뜻이에요.`,
+p:r`(1) $2x^2+mx-10=0$ 의 한 근이 $2$
+(2) $3x^2+4x+k=0$ 의 한 근이 $-1$
+구하는 것: (1) $m$ (2) 다른 한 근`,
+d:r`① 주어진 근을 대입 ② 미지수 구하기 ③ (2)는 인수분해로 다른 근`,
+s:r`(1) $x=2$ 를 대입하면
+$$8+2m-10=0\ \Rightarrow\ m=1$$
+(2) $x=-1$ 을 대입하면
+$$3-4+k=0\ \Rightarrow\ k=1$$
+$$3x^2+4x+1=(x+1)(3x+1)=0$$
+$$\therefore\ \text{다른 근은 } x=-\dfrac13$$`,
+c:r`(1) $8+2-10=0$ (2) $3\left(-\dfrac13\right)^2+4\left(-\dfrac13\right)+1=0$`,k:r`근을 대입하면 미지수가 구해진다.`,a:r`(1) ③ $1$ (2) ② $-\dfrac13$`},
+300:{h:r`이차방정식이니까 $x^2$의 계수는 $0$이 아니어야 해요.`,
+p:r`$2kx^2-4x+k^2+4=0$ 의 두 근이 $1,\ \alpha$
+구하는 것: $k+\alpha$`,
+d:r`① $x=1$ 대입 ② $k$ 구하기 (이차 조건) ③ 다른 근 $\alpha$`,
+s:r`$x=1$ 을 대입하면
+$$2k-4+k^2+4=0\ \Rightarrow\ k(k+2)=0$$
+이차방정식이므로 $k\ne0$, 따라서
+$$k=-2$$
+$k=-2$ 를 대입하면
+$$-4x^2-4x+8=0\ \Rightarrow\ x^2+x-2=0$$
+$$(x-1)(x+2)=0\ \Rightarrow\ \alpha=-2$$
+$$\therefore\ k+\alpha=-4$$`,
+c:r`두 근의 합 $1+(-2)=-1=-\dfrac{-4}{-4}$ ✓`,k:r`$x^2$의 계수가 $0$이면 이차방정식이 아니다.`,a:r`② $-4$`},
+301:{h:r`$k$에 관계없이 성립하려면 $k$에 대한 항등식이에요.`,
+p:r`$x^2-(k-2)x-ak-2b+2=0$ 이 $k$에 관계없이 항상 $x=-2$ 를 근으로 가진다
+구하는 것: $a+b$`,
+d:r`① $x=-2$ 대입 ② $k$에 대해 정리 ③ 항등식 계수 비교`,
+s:r`$x=-2$ 를 대입하면
+$$4+2(k-2)-ak-2b+2=0$$
+$k$ 에 대해 정리하면
+$$(2-a)k-2b+2=0$$
+$k$ 에 대한 항등식이므로
+$$2-a=0,\quad -2b+2=0$$
+$$a=2,\ b=1\ \Rightarrow\ a+b=3$$`,
+c:r`$a=2,\,b=1$ 이면 $x^2-(k-2)x-2k=(x+2)(x-k)$ ✓`,k:r`“$k$ 에 관계없이” → $k$ 에 대한 항등식`,a:r`$3$`},
+302:{h:r`(1)은 우변을 전개해서 이항, (2)는 켤레인 $2-\sqrt3$ 를 곱해 보세요.`,
+p:r`(1) $2x^2-5x+9=(x-2)^2$
+(2) $(2+\sqrt3)x^2-(3+\sqrt3)x+1=0$
+구하는 것: 두 방정식의 해`,
+d:r`(1) ① 정리 ② 근의 공식 (2) ① 양변에 $2-\sqrt3$ ② 인수분해`,
+s:r`(1) 우변을 전개해서 정리하면
+$$x^2-x+5=0$$
+$$x=\dfrac{1\pm\sqrt{1-20}}{2}=\dfrac{1\pm\sqrt{19}\,i}{2}$$
+(2) 양변에 $2-\sqrt3$ 을 곱하면 $(2+\sqrt3)(2-\sqrt3)=1$ 이므로
+$$x^2-(3-\sqrt3)x+2-\sqrt3=0$$
+$$(x-1)\{x-(2-\sqrt3)\}=0$$
+$$\therefore\ x=1\ \text{또는}\ x=2-\sqrt3$$`,
+c:r`(2) 두 근의 합 $1+2-\sqrt3=3-\sqrt3$, 곱 $2-\sqrt3$ ✓`,k:r`$a+\sqrt b$ 꼴 계수는 켤레를 곱해 유리화한다.`,a:r`(1) $x=\dfrac{1\pm\sqrt{19}\,i}{2}$ (2) $x=1$ 또는 $x=2-\sqrt3$`},
+303:{h:r`$2\sqrt3x$를 왼쪽으로 옮긴 뒤 근의 공식을 써요.`,
+p:r`$2x^2-23=2\sqrt3x$
+구하는 것: 해`,
+d:r`① $=0$ 꼴로 정리 ② 일차항 계수가 짝수이므로 $b'$ 공식`,
+s:r`$$2x^2-2\sqrt3x-23=0$$
+$b'=-\sqrt3$ 이므로
+$$x=\dfrac{\sqrt3\pm\sqrt{3+46}}{2}=\dfrac{\sqrt3\pm7}{2}$$`,
+c:r`두 근의 합 $=\sqrt3=\dfrac{2\sqrt3}{2}$ ✓`,k:r`일차항 계수가 짝수이면 $b'$ 공식이 편하다.`,a:r`⑤ $\dfrac{\sqrt3\pm7}{2}$`},
+304:{h:r`$\sqrt2+1$ 을 곱하면 계수가 깔끔해져요.`,
+p:r`$(\sqrt2-1)x^2-(4-\sqrt2)x-3=0$ 의 해가 $x=a$ 또는 $x=b+3\sqrt c$
+구하는 것: $abc$`,
+d:r`① 양변에 $\sqrt2+1$ ② 인수분해 ③ $a,b,c$ 읽기`,
+s:r`양변에 $\sqrt2+1$ 을 곱하면 $(\sqrt2-1)(\sqrt2+1)=1$ 이고
+$$(4-\sqrt2)(\sqrt2+1)=2+3\sqrt2$$
+$$x^2-(2+3\sqrt2)x-3-3\sqrt2=0$$
+$$(x+1)(x-3-3\sqrt2)=0$$
+해는 $x=-1$ 또는 $x=3+3\sqrt2$ 이므로
+$$a=-1,\ b=3,\ c=2$$
+$$\therefore\ abc=-6$$`,
+c:r`합 $-1+3+3\sqrt2=2+3\sqrt2$ ✓ 곱 $-3-3\sqrt2$ ✓`,k:r`$3\sqrt c=3\sqrt2$ 이므로 $c=2$`,a:r`① $-6$`},
+305:{h:r`새 연산 $*$의 정의에 대입해서 식을 정리해요.`,
+p:r`$a*b=2ab-a-b$
+$(x*x)+2(3*x)+12=0$ 의 두 근 중 큰 값 $\alpha$, 작은 값 $\beta$
+구하는 것: $\alpha-\beta$`,
+d:r`① 정의대로 $x*x,\ 3*x$ 계산 ② 방정식 풀기 ③ $\alpha-\beta$`,
+s:r`$$x*x=2x^2-2x$$
+$$3*x=6x-3-x=5x-3$$
+$$2x^2-2x+2(5x-3)+12=0$$
+$$2x^2+8x+6=0\ \Rightarrow\ (x+3)(x+1)=0$$
+$\alpha>\beta$ 이므로 $\alpha=-1,\ \beta=-3$
+$$\therefore\ \alpha-\beta=2$$`,
+c:r`$x=-1$: $2-8+6=0$ ✓, $x=-3$: $18-24+6=0$ ✓`,k:r`새 연산은 정의 식에 그대로 대입한다.`,a:r`$2$`},
+306:{h:r`절댓값 안이 $0$이 되는 $x=\dfrac32$ 를 기준으로 나눠요.`,
+p:r`$x^2+|2x-3|=5$ 의 근이 $x=\alpha$ 또는 $x=\beta$
+구하는 것: $\alpha+\beta$`,
+d:r`① 범위 나누기 ($x<\dfrac32,\ x\ge\dfrac32$) ② 각각 풀고 범위 확인`,
+s:r`$x<\dfrac32$ 일 때 $|2x-3|=-2x+3$
+$$x^2-2x-2=0\ \Rightarrow\ x=1\pm\sqrt3$$
+$x<\dfrac32$ 이므로 $x=1-\sqrt3$
+$x\ge\dfrac32$ 일 때 $|2x-3|=2x-3$
+$$x^2+2x-8=0\ \Rightarrow\ (x+4)(x-2)=0$$
+$x\ge\dfrac32$ 이므로 $x=2$
+$$\therefore\ \alpha+\beta=(1-\sqrt3)+2=3-\sqrt3$$`,
+c:r`$x=2$: $4+|1|=5$ ✓`,k:r`구한 근은 범위에 맞는지 꼭 확인한다.`,a:r`④ $3-\sqrt3$`},
+307:{h:r`$|A|=1$ 이면 $A=1$ 또는 $A=-1$ 이에요.`,
+p:r`$|x^2-3x|=1$ 의 근 $\alpha,\beta,\gamma,\delta$
+구하는 것: $\dfrac1\alpha+\dfrac1\beta+\dfrac1\gamma+\dfrac1\delta$`,
+d:r`① 두 방정식으로 분리 ② 각각 합·곱 ③ 합 $\dfrac{\text{합}}{\text{곱}}$`,
+s:r`$x^2-3x=1$, 즉 $x^2-3x-1=0$ 의 근을 $\alpha,\beta$
+$$\alpha+\beta=3,\quad\alpha\beta=-1$$
+$x^2-3x=-1$, 즉 $x^2-3x+1=0$ 의 근을 $\gamma,\delta$
+$$\gamma+\delta=3,\quad\gamma\delta=1$$
+$$\dfrac1\alpha+\dfrac1\beta=\dfrac{3}{-1}=-3,\quad\dfrac1\gamma+\dfrac1\delta=\dfrac31=3$$
+$$\therefore\ -3+3=0$$`,
+c:r`두 방정식의 판별식 $13>0,\ 5>0$ 이므로 근 4개 모두 실근`,k:r`$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}$`,a:r`③ $0$`},
+308:{h:r`먼저 절댓값 방정식의 근을 구해서 다른 식에 대입해요.`,
+p:r`$x^2-|x-1|-1=0$ 과 $x^2+ax+b=0$ 의 근이 서로 같다
+구하는 것: $a-b$`,
+d:r`① 절댓값 방정식의 근 ② 근과 계수의 관계 ③ $a-b$`,
+s:r`$x<1$: $x^2+(x-1)-1=0$
+$$x^2+x-2=0\ \Rightarrow\ x=-2\ (x<1)$$
+$x\ge1$: $x^2-(x-1)-1=0$
+$$x^2-x=0\ \Rightarrow\ x=1\ (x\ge1)$$
+두 근이 $-2,\ 1$ 이므로
+$$-a=-2+1\ \Rightarrow\ a=1$$
+$$b=(-2)(1)=-2$$
+$$\therefore\ a-b=3$$`,
+c:r`$x^2+x-2=(x+2)(x-1)$ ✓`,k:r`구간별로 푼 뒤, 범위 밖의 근은 버린다.`,a:r`$3$`},
+309:{h:r`$[x]$ 를 한 문자로 놓고 인수분해해요. $[x]$ 는 정수예요.`,
+p:r`$2[x]^2+7[x]-4=0$ ($[x]$: $x$보다 크지 않은 최대의 정수)
+구하는 것: $x$의 값의 범위`,
+d:r`① $[x]=t$ ② 인수분해 ③ 정수 조건 → $x$ 범위`,
+s:r`$[x]=t$ 로 놓으면
+$$2t^2+7t-4=0\ \Rightarrow\ (2t-1)(t+4)=0$$
+$t$ 는 정수이므로
+$$t=[x]=-4$$
+$$\therefore\ -4\le x<-3$$`,
+c:r`$2\cdot16-28-4=0$ ✓`,k:r`$[x]=n\Leftrightarrow n\le x<n+1$`,a:r`② $-4\le x<-3$`},
+310:{h:r`$x$의 범위가 $4\le x<6$ 이니까 $[x]$ 는 $4$ 또는 $5$ 예요.`,
+p:r`$4\le x<6$ 일 때 $x^2-4x-[x]=0$
+구하는 것: 해`,
+d:r`① $[x]$ 값으로 구간 나누기 ② 각 구간에서 풀기 ③ 범위 확인`,
+s:r`$4\le x<5$: $[x]=4$
+$$x^2-4x-4=0\ \Rightarrow\ x=2\pm2\sqrt2$$
+$4\le x<5$ 이므로 $x=2+2\sqrt2\ (\approx4.83)$
+$5\le x<6$: $[x]=5$
+$$x^2-4x-5=0\ \Rightarrow\ (x-5)(x+1)=0$$
+$5\le x<6$ 이므로 $x=5$
+$$\therefore\ x=2+2\sqrt2\ \text{또는}\ x=5$$`,
+c:r`$x=5$: $25-20-5=0$ ✓`,k:r`가우스 기호는 구간을 나눠서 푼다.`,a:r`$x=2+2\sqrt2$ 또는 $x=5$`},
+311:{h:r`$[x+1]=[x]+1$ 처럼 정수는 밖으로 꺼낼 수 있어요.`,
+p:r`$2[x+1]^2-3[x+3]+1=0$ 의 해가 $a\le x<b$
+구하는 것: $ab$`,
+d:r`① $[x]$ 로 통일 ② 인수분해 ③ 정수 조건`,
+s:r`$[x+1]=[x]+1,\ [x+3]=[x]+3$ 이므로 $[x]=t$ 로 놓으면
+$$2(t+1)^2-3(t+3)+1=0$$
+$$2t^2+t-6=0\ \Rightarrow\ (2t-3)(t+2)=0$$
+$t$ 는 정수이므로 $t=-2$
+$$-2\le x<-1\ \Rightarrow\ a=-2,\ b=-1$$
+$$\therefore\ ab=2$$`,
+c:r`$t=-2$: $2(-1)^2-3(1)+1=0$ ✓`,k:r`$[x+n]=[x]+n$ ($n$ 은 정수)`,a:r`⑤ $2$`},
+312:{h:r`판별식 $D$ 의 부호가 근의 종류를 정해요.`,
+p:r`(1) $x^2+2x+a-1=0$ 이 서로 다른 두 실근
+(2) $x^2+3x+a+2=0$ 이 서로 다른 두 허근
+(3) $x^2-kx+3k=0$ 이 중근
+구하는 것: (1) $a$ 의 범위 (2) $a$ 의 범위 (3) $k$ 와 근`,
+d:r`① 판별식 계산 ② $D>0$ / $D<0$ / $D=0$ 조건 ③ 풀기`,
+s:r`(1) $\dfrac D4=1-(a-1)>0\ \Rightarrow\ a<2$
+(2) $D=9-4(a+2)<0$
+$$1-4a<0\ \Rightarrow\ a>\dfrac14$$
+(3) $D=k^2-12k=0\ \Rightarrow\ k=0$ 또는 $k=12$
+$k=0$: $x^2=0$ → $x=0$
+$k=12$: $x^2-12x+36=0$ → $x=6$`,
+c:r`(3) $k=12$: $(x-6)^2=0$ ✓`,k:r`$D>0$ 서로 다른 두 실근, $D=0$ 중근, $D<0$ 서로 다른 두 허근`,a:r`(1) $a<2$ (2) $a>\dfrac14$ (3) $k=0$ 일 때 $x=0$, $k=12$ 일 때 $x=6$`},
+313:{h:r`중근이면 판별식이 $0$ 이에요.`,
+p:r`$x^2-2x+a-6=0$ 이 중근
+구하는 것: $a$`,
+d:r`① $\dfrac D4=0$ ② $a$ 구하기`,
+s:r`$$\dfrac D4=(-1)^2-(a-6)=0$$
+$$7-a=0\ \Rightarrow\ a=7$$`,
+c:r`$a=7$: $x^2-2x+1=(x-1)^2$ ✓`,k:r`일차항 계수가 짝수이면 $\dfrac D4=b'^2-ac$`,a:r`④ $7$`},
+314:{h:r`이차방정식이라는 말에서 $x^2$의 계수 조건도 나와요.`,
+p:r`$(k-1)x^2+2(k+2)x+k+4=0$ 이 실근을 갖는다
+구하는 것: $k$ 의 범위`,
+d:r`① 이차방정식이므로 $k\ne1$ ② 실근 → $\dfrac D4\ge0$`,
+s:r`이차방정식이므로 $k\ne1$
+$$\dfrac D4=(k+2)^2-(k-1)(k+4)\ge0$$
+$$k^2+4k+4-(k^2+3k-4)=k+8\ge0$$
+$$k\ge-8$$
+$$\therefore\ -8\le k<1\ \text{또는}\ k>1$$`,
+c:r`$k=-8$: $-9x^2-12x-4=-(3x+2)^2$ → 중근(실근) ✓`,k:r`$x^2$의 계수가 $0$ 인 경우($k=1$)는 제외한다.`,a:r`$-8\le k<1$ 또는 $k>1$`},
+315:{h:r`허근이면 판별식이 음수예요.`,
+p:r`$x^2-2ax+a^2-a+7=0$ 이 허근
+구하는 것: 자연수 $a$ 의 개수`,
+d:r`① $\dfrac D4<0$ ② 자연수 세기`,
+s:r`$$\dfrac D4=a^2-(a^2-a+7)=a-7<0$$
+$$a<7$$
+자연수 $a=1,2,3,4,5,6$
+$$\therefore\ 6\text{개}$$`,
+c:r`$a=7$ 이면 $D=0$ 이라 허근이 아니므로 제외 ✓`,k:r`$a^2$ 항이 서로 소거되어 일차부등식이 된다.`,a:r`$6$`},
+316:{h:r`“$k$에 관계없이”는 $k$에 대한 항등식이에요.`,
+p:r`(1) $x^2-2(k-a)x+k^2+a^2-b+1=0$ 이 $k$에 관계없이 중근
+(2) $x^2-2(k-1)x+2k^2-6k+4$ 가 완전제곱식
+구하는 것: (1) $a+b$ (2) $k$`,
+d:r`① 판별식 $=0$ ② (1) $k$에 대해 정리 → 항등식 (2) $k$ 풀기`,
+s:r`(1) $\dfrac D4=(k-a)^2-(k^2+a^2-b+1)=0$
+$$-2ak+b-1=0$$
+$k$에 대한 항등식이므로 $a=0,\ b=1$
+$$\therefore\ a+b=1$$
+(2) 완전제곱식 → $\dfrac D4=0$
+$$(k-1)^2-(2k^2-6k+4)=0$$
+$$k^2-4k+3=0\ \Rightarrow\ (k-1)(k-3)=0$$
+$$\therefore\ k=1\ \text{또는}\ k=3$$`,
+c:r`(2) $k=3$: $x^2-4x+4=(x-2)^2$ ✓`,k:r`완전제곱식 ⟺ 중근 ⟺ $D=0$`,a:r`(1) $1$ (2) $k=1$ 또는 $k=3$`},
+317:{h:r`먼저 $k$에 관계없이 중근이 되는 $a,b$ 를 구해요.`,
+p:r`$x^2+2(k-a)x+k^2+b-3=0$ 이 $k$에 관계없이 항상 중근
+구하는 것: $x^2+bx+a+1=0$ 의 근의 종류`,
+d:r`① $\dfrac D4=0$ 을 $k$에 대해 정리 ② $a,b$ ③ 새 방정식의 $D$`,
+s:r`$$\dfrac D4=(k-a)^2-(k^2+b-3)=0$$
+$$-2ak+a^2-b+3=0$$
+$k$에 대한 항등식이므로 $a=0,\ b=3$
+$x^2+3x+1=0$ 의 판별식
+$$D=9-4=5>0$$
+$$\therefore\ \text{서로 다른 두 실근}$$`,
+c:r`$D=5>0$ ✓`,k:r`항등식 조건으로 $a,b$ 를 먼저 확정한다.`,a:r`서로 다른 두 실근`},
+318:{h:r`$x$에 대한 이차방정식으로 보고 판별식이 완전제곱식이어야 해요.`,
+p:r`$x^2-xy+my^2+2x+y+3$ 이 $x,y$ 의 두 일차식의 곱으로 인수분해
+구하는 것: $m$`,
+d:r`① $x$ 에 대한 내림차순 ② 판별식 $D$ (y의 이차식) ③ $D$ 가 완전제곱식 → $D'=0$`,
+s:r`$x$에 대한 이차식으로 정리하면
+$$x^2+(2-y)x+(my^2+y+3)$$
+$$D=(2-y)^2-4(my^2+y+3)=(1-4m)y^2-8y-8$$
+$D$ 가 $y$ 에 대한 완전제곱식이려면
+$$\dfrac{D'}{4}=16+8(1-4m)=0$$
+$$24-32m=0\ \Rightarrow\ m=\dfrac34$$`,
+c:r`$m=\dfrac34$: $D=-2(y+2)^2$ (완전제곱 꼴) ✓`,k:r`내림차순 → 판별식 → 완전제곱식 조건 ($D'=0$)`,a:r`④ $\dfrac34$`},
+319:{h:r`이번에도 $x$에 대한 이차식으로 보고 판별식을 써요.`,
+p:r`$x^2+y^2-3xy+3x+ky+1$ 이 두 일차식의 곱으로 인수분해
+구하는 것: 정수 $k$ 의 최댓값`,
+d:r`① $x$ 에 대해 정리 ② 판별식 ③ $D'=0$ 에서 $k$`,
+s:r`$$x^2+(3-3y)x+(y^2+ky+1)$$
+$$D=(3-3y)^2-4(y^2+ky+1)=5y^2-2(9+2k)y+5$$
+완전제곱식이려면
+$$\dfrac{D'}{4}=(9+2k)^2-25=0$$
+$$9+2k=\pm5\ \Rightarrow\ k=-2\ \text{또는}\ k=-7$$
+$$\therefore\ \text{최댓값 } -2$$`,
+c:r`$k=-2$: $D=5y^2-10y+5=5(y-1)^2$ ✓`,k:r`$D$ 의 $y^2$ 계수가 양수여야 실수 범위에서 인수분해된다.`,a:r`$-2$`},
+320:{h:r`식을 $x^2$, $x$, 상수항으로 묶어 이차방정식으로 만들어요.`,
+p:r`$b(x^2-1)+2ax+c(x^2+1)=0$ 이 서로 다른 두 허근
+구하는 것: 삼각형 $ABC$ 의 모양`,
+d:r`① 정리 ② $\dfrac D4<0$ ③ $a^2+b^2$ 과 $c^2$ 비교`,
+s:r`$$(b+c)x^2+2ax+(c-b)=0$$
+허근이므로
+$$\dfrac D4=a^2-(b+c)(c-b)<0$$
+$$a^2-(c^2-b^2)<0\ \Rightarrow\ a^2+b^2<c^2$$
+$c$ 가 가장 긴 변이고 $a^2+b^2<c^2$ 이므로
+$$\therefore\ \angle C\ \text{가 둔각인 둔각삼각형}$$`,
+c:r`$a=b=1,\ c=1.9$ 이면 $1+1<3.61$ 이므로 둔각 ✓`,k:r`$a^2+b^2<c^2$ → $c$ 의 대각이 둔각`,a:r`③ 둔각삼각형`},
+321:{h:r`합 $\alpha+\beta$ 와 곱 $\alpha\beta$ 를 먼저 구해요.`,
+p:r`$x^2-4x-3=0$ 의 두 근 $\alpha,\beta$
+구하는 것: (1) $\alpha^2+\beta^2$ (2) $\alpha^3+\beta^3$ (3) $\dfrac{\beta^2}\alpha+\dfrac{\alpha^2}\beta$ (4) $(\alpha-\beta)^2$`,
+d:r`① $\alpha+\beta=4,\ \alpha\beta=-3$ ② 곱셈공식으로 변형`,
+s:r`$$\alpha+\beta=4,\quad\alpha\beta=-3$$
+(1) $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=16+6=22$
+(2) $\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)=64+36=100$
+(3) $\dfrac{\beta^2}{\alpha}+\dfrac{\alpha^2}{\beta}=\dfrac{\alpha^3+\beta^3}{\alpha\beta}=-\dfrac{100}{3}$
+(4) $(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta=16+12=28$`,
+c:r`$\alpha,\beta=2\pm\sqrt7$ 이면 $(\alpha-\beta)^2=28$ ✓`,k:r`대칭식은 합과 곱으로 바꾼다.`,a:r`(1) $22$ (2) $100$ (3) $-\dfrac{100}{3}$ (4) $28$`},
+322:{h:r`$\alpha^3+\beta^3$ 은 합과 곱으로 바꿀 수 있어요.`,
+p:r`(1) $2x^2-4x-1=0$ 의 두 근 $\alpha,\beta$
+(2) $x^2+2x-2=0$ 의 두 근 $\alpha,\beta$
+구하는 것: (1) $\alpha^3+\beta^3-2(\alpha^2+\beta^2)$ (2) $\dfrac\beta{\alpha^2}+\dfrac\alpha{\beta^2}$`,
+d:r`① 합·곱 ② 곱셈공식 ③ 값 대입`,
+s:r`(1) $\alpha+\beta=2,\ \alpha\beta=-\dfrac12$
+$$\alpha^2+\beta^2=4+1=5$$
+$$\alpha^3+\beta^3=8-3\left(-\dfrac12\right)(2)=11$$
+$$11-2\cdot5=1$$
+(2) $\alpha+\beta=-2,\ \alpha\beta=-2$
+$$\dfrac\beta{\alpha^2}+\dfrac\alpha{\beta^2}=\dfrac{\alpha^3+\beta^3}{(\alpha\beta)^2}$$
+$$\alpha^3+\beta^3=-8-3(-2)(-2)=-20$$
+$$\dfrac{-20}{4}=-5$$`,
+c:r`(2) $\alpha\beta=-2$ 이므로 $(\alpha\beta)^2=4$ ✓`,k:r`통분하면 분자는 $\alpha^3+\beta^3$ 꼴`,a:r`(1) $1$ (2) $-5$`},
+323:{h:r`분수식은 통분해서 합과 곱으로 바꿔요.`,
+p:r`(1) $x^2-3x+1=0$ → $\dfrac1\alpha+\dfrac1\beta$
+(2) $x^2-5x-2=0$ → $\dfrac1{\alpha+1}+\dfrac1{\beta+1}$
+(3) $x^2+7x+1=0$ → $(\alpha^2+\beta^2)+7(\alpha+\beta)$`,
+d:r`① 합·곱 구하기 ② 통분 또는 곱셈공식 ③ 대입`,
+s:r`(1) $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac31=3$
+(2) $\alpha+\beta=5,\ \alpha\beta=-2$
+$$\dfrac{(\alpha+1)+(\beta+1)}{(\alpha+1)(\beta+1)}=\dfrac{\alpha+\beta+2}{\alpha\beta+\alpha+\beta+1}=\dfrac{7}{-2+5+1}=\dfrac74$$
+(3) $\alpha+\beta=-7,\ \alpha\beta=1$
+$$\alpha^2+\beta^2=49-2=47$$
+$$47+7(-7)=-2$$`,
+c:r`(3) $47-49=-2$ ✓`,k:r`$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}$`,a:r`(1) ④ $3$ (2) ④ $\dfrac74$ (3) ② $-2$`},
+324:{h:r`두 근의 차는 $(\alpha-\beta)^2$ 으로 구해요.`,
+p:r`$2x^2-5x+3=0$ 의 두 근 $\alpha,\beta$
+구하는 것: $|\alpha-\beta|$`,
+d:r`① 합·곱 ② $(\alpha-\beta)^2$ ③ 제곱근`,
+s:r`$$\alpha+\beta=\dfrac52,\quad\alpha\beta=\dfrac32$$
+$$(\alpha-\beta)^2=\dfrac{25}{4}-6=\dfrac14$$
+$$\therefore\ |\alpha-\beta|=\dfrac12$$`,
+c:r`$2x^2-5x+3=(2x-3)(x-1)$ → 근 $\dfrac32,1$ → 차 $\dfrac12$ ✓`,k:r`$(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta$`,a:r`$\dfrac12$`},
+325:{h:r`두 근의 차가 $6$ 이면 $(\alpha-\beta)^2=36$ 이에요.`,
+p:r`$x^2+4x-a=0$ 의 두 근의 차가 $6$
+구하는 것: $a$`,
+d:r`① 합·곱 ② $(\alpha-\beta)^2=36$`,
+s:r`$$\alpha+\beta=-4,\quad\alpha\beta=-a$$
+$$(\alpha-\beta)^2=16+4a=36$$
+$$\therefore\ a=5$$`,
+c:r`$x^2+4x-5=(x+5)(x-1)$ → 근 $-5,1$ → 차 $6$ ✓`,k:r`두 근의 차 $|\alpha-\beta|=\dfrac{\sqrt D}{|a|}$`,a:r`$5$`},
+326:{h:r`$(\sqrt\alpha+\sqrt\beta)^2$ 을 전개해 봐요. 두 근의 부호도 확인!`,
+p:r`$x^2-3x+1=0$ 의 두 근 $\alpha,\beta$
+구하는 것: $\sqrt\alpha+\sqrt\beta$`,
+d:r`① 합·곱 (둘 다 양수) ② 제곱 ③ 제곱근`,
+s:r`$$\alpha+\beta=3,\quad\alpha\beta=1$$
+합과 곱이 모두 양수이므로 $\alpha>0,\ \beta>0$
+$$(\sqrt\alpha+\sqrt\beta)^2=\alpha+\beta+2\sqrt{\alpha\beta}=3+2=5$$
+$\sqrt\alpha+\sqrt\beta>0$ 이므로
+$$\therefore\ \sqrt\alpha+\sqrt\beta=\sqrt5$$`,
+c:r`$\alpha,\beta=\dfrac{3\pm\sqrt5}{2}$ 이고 $\sqrt{\alpha}+\sqrt\beta=\sqrt5$ ✓`,k:r`$\sqrt{\alpha\beta}=\sqrt\alpha\sqrt\beta$ 는 두 수가 양수일 때만 성립`,a:r`② $\sqrt5$`},
+327:{h:r`$\alpha^5+\beta^5$ 은 $(\alpha^2+\beta^2)(\alpha^3+\beta^3)$ 에서 출발해요.`,
+p:r`$x^2-2x-1=0$ 의 두 근 $\alpha,\beta$
+구하는 것: $\alpha^5+\beta^5$`,
+d:r`① 합·곱 ② $\alpha^2+\beta^2,\ \alpha^3+\beta^3$ ③ 곱해서 $\alpha^5+\beta^5$`,
+s:r`$$\alpha+\beta=2,\quad\alpha\beta=-1$$
+$$\alpha^2+\beta^2=4+2=6$$
+$$\alpha^3+\beta^3=8+6=14$$
+$$(\alpha^2+\beta^2)(\alpha^3+\beta^3)=\alpha^5+\beta^5+\alpha^2\beta^2(\alpha+\beta)$$
+$$\alpha^5+\beta^5=6\cdot14-1\cdot2=82$$`,
+c:r`$\alpha=1+\sqrt2$ 이면 $\alpha^5\approx82.0$ ✓`,k:r`거듭제곱이 커지면 곱해서 낮은 차수로 쪼갠다.`,a:r`⑤ $82$`},
+328:{h:r`근을 식에 대입하면 이차식이 일차식으로 간단해져요.`,
+p:r`(1) $x^2-2x+4=0$ → $(\alpha^2-\alpha+1)(\beta^2-\beta+1)$
+(2) $x^2-4x+1=0$ → $\dfrac{\beta}{\alpha^2-3\alpha+1}+\dfrac{\alpha}{\beta^2-3\beta+1}$`,
+d:r`① 근을 대입한 식 $\alpha^2=\cdots$ ② 분모·식 간단히 ③ 합·곱`,
+s:r`(1) $\alpha^2=2\alpha-4$ 이므로
+$$\alpha^2-\alpha+1=\alpha-3$$
+$$\beta^2-\beta+1=\beta-3$$
+$$(\alpha-3)(\beta-3)=\alpha\beta-3(\alpha+\beta)+9=4-6+9=7$$
+(2) $\alpha^2=4\alpha-1$ 이므로
+$$\alpha^2-3\alpha+1=\alpha,\quad\beta^2-3\beta+1=\beta$$
+$$\dfrac\beta\alpha+\dfrac\alpha\beta=\dfrac{\alpha^2+\beta^2}{\alpha\beta}=\dfrac{16-2}{1}=14$$`,
+c:r`(2) $\alpha=2+\sqrt3,\ \beta=2-\sqrt3$ 이면 $\dfrac\beta\alpha+\dfrac\alpha\beta=14$ ✓`,k:r`$\alpha$ 가 근이면 $\alpha^2$ 을 일차식으로 바꿀 수 있다.`,a:r`(1) $7$ (2) $14$`},
+329:{h:r`근을 식에 대입하면 분모가 간단해져요.`,
+p:r`$x^2-6x+3=0$ 의 두 근 $\alpha,\beta$
+구하는 것: $\dfrac{14\beta}{\alpha^2+\alpha+3}+\dfrac{14\alpha}{\beta^2+\beta+3}$`,
+d:r`① $\alpha^2=6\alpha-3$ 대입 ② 분모 정리 ③ 합·곱`,
+s:r`$\alpha^2=6\alpha-3$ 이므로
+$$\alpha^2+\alpha+3=7\alpha,\quad\beta^2+\beta+3=7\beta$$
+$$\text{식}=\dfrac{14\beta}{7\alpha}+\dfrac{14\alpha}{7\beta}=2\cdot\dfrac{\alpha^2+\beta^2}{\alpha\beta}$$
+$\alpha+\beta=6,\ \alpha\beta=3$ 이므로
+$$2\cdot\dfrac{36-6}{3}=20$$`,
+c:r`$\alpha^2+\beta^2=30,\ \alpha\beta=3$ → $2\cdot10=20$ ✓`,k:r`근을 대입하면 분모의 차수를 낮출 수 있다.`,a:r`$20$`},
+330:{h:r`분모의 $-1$ 이 $\alpha^2=-4\alpha+1$ 과 만나면 정리돼요.`,
+p:r`$x^2+4x-1=0$ 의 두 근 $\alpha,\beta$
+구하는 것: $\dfrac{\alpha^2}{\alpha^2-4\beta-1}+\dfrac{\beta^2}{\beta^2-4\alpha-1}$`,
+d:r`① $\alpha^2=-4\alpha+1$ 대입 ② 분모 정리 ③ 합 대입`,
+s:r`$\alpha^2-1=-4\alpha$ 이므로
+$$\alpha^2-4\beta-1=-4\alpha-4\beta=-4(\alpha+\beta)$$
+$\beta^2-4\alpha-1$ 도 같은 값이므로 분모가 같다.
+$$\alpha+\beta=-4\ \Rightarrow\ -4(\alpha+\beta)=16$$
+$$\text{식}=\dfrac{\alpha^2+\beta^2}{16}=\dfrac{(\alpha+\beta)^2-2\alpha\beta}{16}=\dfrac{16+2}{16}=\dfrac98$$`,
+c:r`$\alpha\beta=-1$ 이므로 $\alpha^2+\beta^2=16+2=18$ ✓`,k:r`$\alpha^2-1=-4\alpha$ 로 바꾸면 분모가 같아진다.`,a:r`① $\dfrac98$`},
+331:{h:r`(2)는 두 번째 방정식의 근이 첫 번째 방정식의 합과 곱이에요.`,
+p:r`(1) $x^2-ax+b=0$ 의 두 근 $1,5$ → $ax^2-3x+b=0$ 의 두 근의 곱
+(2) $x^2-2x+a=0$ 의 두 근 $\alpha,\beta$, $x^2-bx+4=0$ 의 두 근 $\alpha+\beta,\ \alpha\beta$
+구하는 것: (1) 두 근의 곱 (2) $a+b$`,
+d:r`① 근과 계수의 관계로 $a,b$ 구하기 ② 두 번째 식에 적용`,
+s:r`(1) $a=1+5=6,\ b=1\cdot5=5$
+$6x^2-3x+5=0$ 의 두 근의 곱은
+$$\dfrac ba\to\dfrac56$$
+(2) $\alpha+\beta=2,\ \alpha\beta=a$
+$x^2-bx+4=0$ 의 두 근 $2,\ a$
+$$\text{합: } 2+a=b,\quad\text{곱: } 2a=4$$
+$$a=2,\ b=4\ \Rightarrow\ a+b=6$$`,
+c:r`(2) $x^2-4x+4=(x-2)^2$ → 근 $2,2$ ($\alpha+\beta=2,\ \alpha\beta=2$) ✓`,k:r`근이 문자로 바뀌어도 합·곱으로 번역한다.`,a:r`(1) $\dfrac56$ (2) $6$`},
+332:{h:r`새로 만든 두 근의 합과 곱을 구해서 계수와 비교해요.`,
+p:r`(1) $2x^2-4x+k=0$ 의 서로 다른 두 실근 $\alpha,\beta$, $\alpha^3+\beta^3=7$ → $30k$
+(2) $x^2+6x-3=0$ 의 두 근 $\alpha,\beta$, $x^2+ax+b=0$ 의 두 근 $2\alpha-1,\ 2\beta-1$ → $a+b$`,
+d:r`① 합·곱 ② (1) 세제곱합 공식 (2) 새 두 근의 합·곱`,
+s:r`(1) $\alpha+\beta=2,\ \alpha\beta=\dfrac k2$
+$$\alpha^3+\beta^3=8-3\cdot\dfrac k2\cdot2=8-3k=7$$
+$$k=\dfrac13\ \Rightarrow\ 30k=10$$
+(2) $\alpha+\beta=-6,\ \alpha\beta=-3$
+합: $(2\alpha-1)+(2\beta-1)=2(-6)-2=-14=-a$ → $a=14$
+곱: $(2\alpha-1)(2\beta-1)=4\alpha\beta-2(\alpha+\beta)+1=-12+12+1=1=b$
+$$a+b=15$$`,
+c:r`(1) $D=16-8k=16-\dfrac83>0$ 이므로 서로 다른 두 실근 ✓`,k:r`새 근의 합과 곱으로 계수를 바로 읽는다.`,a:r`(1) ② $10$ (2) ③ $15$`},
+333:{h:r`비가 $2:3$ 이면 두 근을 $2\alpha,3\alpha$ 로 놓아요.`,
+p:r`$x^2-10x+k+4=0$ 의 서로 다른 두 근의 비가 $2:3$
+구하는 것: $k$`,
+d:r`① 두 근 $2\alpha,3\alpha$ ② 합으로 $\alpha$ ③ 곱으로 $k$`,
+s:r`두 근을 $2\alpha,\ 3\alpha$ 라 하면
+합: $5\alpha=10\ \Rightarrow\ \alpha=2$
+곱: $6\alpha^2=k+4$
+$$24=k+4\ \Rightarrow\ k=20$$`,
+c:r`$x^2-10x+24=(x-4)(x-6)$ → 근 $4,6$ (비 $2:3$) ✓`,k:r`비 $m:n$ → 두 근 $m\alpha,\ n\alpha$`,a:r`$20$`},
+334:{h:r`한 근이 다른 근의 $4$배이면 두 근을 $\alpha,4\alpha$ 로 놓아요.`,
+p:r`$x^2+10mx+7m^2+1=0$ 의 한 근이 다른 한 근의 $4$배, $m>0$
+구하는 것: $m$`,
+d:r`① 두 근 $\alpha,4\alpha$ ② 합 ③ 곱`,
+s:r`두 근을 $\alpha,\ 4\alpha$ 라 하면
+합: $5\alpha=-10m\ \Rightarrow\ \alpha=-2m$
+곱: $4\alpha^2=7m^2+1$
+$$16m^2=7m^2+1\ \Rightarrow\ m^2=\dfrac19$$
+$m>0$ 이므로
+$$m=\dfrac13$$`,
+c:r`$m=\dfrac13$: 근 $\alpha=-\dfrac23,\ 4\alpha=-\dfrac83$ → 합 $-\dfrac{10}{3}=-10m$ ✓`,k:r`근 사이의 관계 → 한 문자로 놓고 합·곱에 대입`,a:r`$\dfrac13$`},
+335:{h:r`두 근의 차의 제곱은 $(\alpha+\beta)^2-4\alpha\beta$ 예요.`,
+p:r`$x^2+4x-a=0$ 의 두 근의 차가 $6$
+구하는 것: $a$`,
+d:r`① 합·곱 ② $(\alpha-\beta)^2=36$`,
+s:r`$$\alpha+\beta=-4,\quad\alpha\beta=-a$$
+$$(\alpha-\beta)^2=16+4a=36$$
+$$\therefore\ a=5$$`,
+c:r`$x^2+4x-5=(x+5)(x-1)$ → 근 $-5,1$ → 차 $6$ ✓`,k:r`두 근의 차 → $(\alpha-\beta)^2$`,a:r`$5$`},
+336:{h:r`연속인 정수이면 두 근을 $\alpha,\alpha+1$ 로 놓아요.`,
+p:r`$x^2-(2k-3)x+k-1=0$ 의 두 근이 연속인 정수
+구하는 것: 모든 실수 $k$ 의 합`,
+d:r`① 두 근 $\alpha,\alpha+1$ ② 합과 곱 ③ $k$ 구하고 확인`,
+s:r`두 근을 $\alpha,\ \alpha+1$ 이라 하면
+합: $2\alpha+1=2k-3\ \Rightarrow\ \alpha=k-2$
+곱: $\alpha(\alpha+1)=k-1$
+$$(k-2)(k-1)=k-1$$
+$$(k-1)(k-3)=0\ \Rightarrow\ k=1\ \text{또는}\ k=3$$
+$k=1$: 근 $-1,0$ / $k=3$: 근 $1,2$ (모두 연속인 정수)
+$$\therefore\ 1+3=4$$`,
+c:r`$k=3$: $x^2-3x+2=(x-1)(x-2)$ ✓`,k:r`연속인 정수 → 두 근 $\alpha,\ \alpha+1$ ($\alpha$ 는 정수)`,a:r`⑤ $4$`},
+337:{h:r`절댓값이 같고 부호가 다르면 두 근은 $\alpha,-\alpha$ 예요.`,
+p:r`$x^2+(a^2-3a-4)x-a+2=0$ 의 두 실근의 절댓값이 같고 부호가 서로 다르다
+구하는 것: $a$`,
+d:r`① 합이 $0$ ② 곱이 음수 ③ 둘을 만족하는 $a$`,
+s:r`두 근을 $\alpha,\ -\alpha\ (\alpha\ne0)$ 라 하면
+합: $a^2-3a-4=0$ 이므로 $-(a^2-3a-4)=0$
+$$(a+1)(a-4)=0\ \Rightarrow\ a=-1\ \text{또는}\ 4$$
+곱: $-a+2<0$ 이므로 $a>2$
+$$\therefore\ a=4$$`,
+c:r`$a=4$: $x^2-2=0$ → 근 $\pm\sqrt2$ ✓`,k:r`합 $=0$ 이면서 곱 $<0$ 이어야 서로 다른 부호의 실근`,a:r`④ $4$`},
+338:{h:r`틀리게 본 것은 무엇이고, 맞게 본 것은 무엇인지 나눠요.`,
+p:r`$ax^2+bx+c=0$ 수지: $x$ 의 계수를 잘못 봄 → 두 근 $-5,\ 1$
+경수: 상수항을 잘못 봄 → 두 근 $2+\sqrt3,\ 2-\sqrt3$
+구하는 것: 올바른 근`,
+d:r`① 수지는 $a,c$ 맞음 → 곱 ② 경수는 $a,b$ 맞음 → 합 ③ 식 세우기`,
+s:r`수지: $a,c$ 는 맞으므로 두 근의 곱
+$$\dfrac ca=(-5)(1)=-5\ \Rightarrow\ c=-5a$$
+경수: $a,b$ 는 맞으므로 두 근의 합
+$$-\dfrac ba=4\ \Rightarrow\ b=-4a$$
+$$ax^2-4ax-5a=0\ \Rightarrow\ x^2-4x-5=0$$
+$$(x+1)(x-5)=0$$
+$$\therefore\ x=-1\ \text{또는}\ x=5$$`,
+c:r`합 $4$, 곱 $-5$ ✓`,k:r`$a$ 는 두 사람 모두 맞게 봤다.`,a:r`$x=-1$ 또는 $x=5$`},
+339:{h:r`상우는 상수항이 맞고, 선미는 일차항 계수가 맞아요.`,
+p:r`$2x^2+ax+b=0$ 상우: 일차항 계수 잘못 → 근 $-1\pm\sqrt2\,i$
+선미: 상수항 잘못 → 근 $\dfrac{3\pm\sqrt5}{4}$
+구하는 것: 올바른 근`,
+d:r`① 상우의 곱 → $b$ ② 선미의 합 → $a$ ③ 올바른 식 풀기`,
+s:r`상우 ($b$ 맞음): 곱 $=(-1)^2+(\sqrt2)^2=3=\dfrac b2$
+$$b=6$$
+선미 ($a$ 맞음): 합 $=\dfrac32=-\dfrac a2$
+$$a=-3$$
+$$2x^2-3x+6=0$$
+$$x=\dfrac{3\pm\sqrt{9-48}}{4}=\dfrac{3\pm\sqrt{39}\,i}{4}$$`,
+c:r`상우의 식 $2x^2+4x+6=0$ 의 근 $-1\pm\sqrt2\,i$ ✓`,k:r`잘못 본 계수는 버리고, 맞게 본 것만 쓴다.`,a:r`$x=\dfrac{3\pm\sqrt{39}\,i}{4}$`},
+340:{h:r`잘못된 공식의 근의 합과 곱에서 $b,c$ 를 $a$ 로 나타내요.`,
+p:r`$ax^2+bx+c=0$ 의 근을 $x=\dfrac{-b\pm\sqrt{b^2-ac}}{2a}$ 로 잘못 적용해 두 근 $-2,3$
+원래의 두 근 $\alpha,\beta$
+구하는 것: $(\alpha+1)(\beta+1)$`,
+d:r`① 잘못 구한 합 → $b$ ② 곱 → $c$ ③ 원래 두 근의 합·곱`,
+s:r`잘못 구한 두 근 $-2,\ 3$ 의 합은
+$$\dfrac{-b}{a}=1\ \Rightarrow\ b=-a$$
+곱은
+$$\dfrac{b^2-(b^2-ac)}{4a^2}=\dfrac{c}{4a}=-6\ \Rightarrow\ c=-24a$$
+$$x^2-x-24=0$$
+$$\alpha+\beta=1,\quad\alpha\beta=-24$$
+$$(\alpha+1)(\beta+1)=\alpha\beta+\alpha+\beta+1=-24+1+1=-22$$`,
+c:r`$\alpha+\beta=1,\ \alpha\beta=-24$ → $-24+2=-22$ ✓`,k:r`잘못 쓴 공식이라도 두 근의 합과 곱은 직접 계산하면 된다.`,a:r`② $-22$`},
+341:{h:r`$4x-2$ 가 $f$ 의 근 $\alpha,\beta$ 가 되는 $x$ 를 구해요.`,
+p:r`$f(x)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=4$
+구하는 것: $f(4x-2)=0$ 의 두 근의 합`,
+d:r`① $4x-2=\alpha,\ \beta$ ② $x$ 풀기 ③ 합`,
+s:r`$f(4x-2)=0$ 이면 $4x-2=\alpha$ 또는 $4x-2=\beta$
+$$x=\dfrac{\alpha+2}{4}\ \text{또는}\ x=\dfrac{\beta+2}{4}$$
+$$\text{합}=\dfrac{\alpha+\beta+4}{4}=\dfrac{8}{4}=2$$`,
+c:r`$f(x)=x^2-4x$ 로 두면 $f(4x-2)=0$ 의 근 $\dfrac12,\dfrac32$ → 합 $2$ ✓`,k:r`$f(ax+b)=0$ → $ax+b$ 가 $f$ 의 근`,a:r`$2$`},
+342:{h:r`$2x-1=\alpha$ 또는 $\beta$ 로 놓고 $x$ 를 구해요.`,
+p:r`$f(x)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=1,\ \alpha\beta=6$
+구하는 것: $f(2x-1)=0$ 의 두 근의 합`,
+d:r`① $2x-1=\alpha,\beta$ ② 합`,
+s:r`$2x-1=\alpha$ 또는 $\beta$ 이므로
+$$x=\dfrac{\alpha+1}{2}\ \text{또는}\ x=\dfrac{\beta+1}{2}$$
+$$\text{합}=\dfrac{\alpha+\beta+2}{2}=\dfrac32$$`,
+c:r`$f(x)=x^2-x+6$ (허근) 이어도 근과 계수의 관계가 같다 ✓`,k:r`$\alpha\beta=6$ 은 쓰지 않는다. (합만 필요)`,a:r`① $\dfrac32$`},
+343:{h:r`$f(x+1)=0$ 의 근은 $f$ 의 근에서 $1$ 을 뺀 값이에요.`,
+p:r`$f(x+1)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=-3,\ \alpha\beta=5$
+구하는 것: $f(x-3)=0$ 의 두 근의 합과 곱`,
+d:r`① $f$ 의 근을 $\alpha,\beta$ 로 표현 ② $f(x-3)=0$ 의 근 ③ 합·곱`,
+s:r`$f(x+1)=0$ 의 근이 $\alpha,\beta$ 이므로 $f(x)=0$ 의 근은 $\alpha+1,\ \beta+1$
+$f(x-3)=0$ 이면 $x-3=\alpha+1$ 또는 $\beta+1$
+$$x=\alpha+4\ \text{또는}\ x=\beta+4$$
+$$\text{합}=\alpha+\beta+8=5$$
+$$\text{곱}=\alpha\beta+4(\alpha+\beta)+16=5-12+16=9$$`,
+c:r`합 $5$, 곱 $9$ (판별식 $25-36<0$ 이라 허근이지만 관계는 성립) ✓`,k:r`$f(x+p)=0$ 의 근은 $f$ 의 근에서 $p$ 를 뺀다.`,a:r`합 $5$, 곱 $9$`},
+344:{h:r`$f(x-3)=0$ 과 $f(x+3)=0$ 의 근을 $f$ 의 근으로 바꿔 보세요.`,
+p:r`$f(x-3)=0$ 의 한 근 $\alpha$, $f(x+3)=0$ 의 한 근 $\beta$
+$\alpha+\beta=4,\ \alpha\beta=2,\ \alpha<\beta$
+구하는 것: $f(-x)=0$ 의 두 근의 곱`,
+d:r`① $f$ 의 두 근은 $\alpha-3,\ \beta+3$ ② $f(-x)=0$ 의 근 ③ 곱`,
+s:r`$f(\alpha-3)=0,\ f(\beta+3)=0$ 이므로 $f(x)=0$ 의 두 근은 $\alpha-3,\ \beta+3$
+$f(-x)=0$ 이면 $-x=\alpha-3$ 또는 $\beta+3$
+$$x=-\alpha+3\ \text{또는}\ x=-\beta-3$$
+$$\text{곱}=(-\alpha+3)(-\beta-3)=\alpha\beta+3(\alpha-\beta)-9$$
+$\alpha+\beta=4,\ \alpha\beta=2$ 이므로
+$$(\alpha-\beta)^2=16-8=8$$
+$\alpha<\beta$ 이므로 $\alpha-\beta=-2\sqrt2$
+$$\text{곱}=2-6\sqrt2-9=-7-6\sqrt2$$`,
+c:r`$\alpha,\beta=2\mp\sqrt2$ 이면 $\alpha\beta=2$ ✓`,k:r`$f(-x)=0$ 의 근은 $f$ 의 근의 부호를 바꾼 값`,a:r`$-7-6\sqrt2$`},
+345:{h:r`$2x+1$ 이 $3$ 이 되는 게 아니라, $f$ 의 값이 $3$ 이 되는 입력값을 봐요.`,
+p:r`$f(2x+1)=3$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=5$
+구하는 것: $f(x)=3$ 의 두 근의 합`,
+d:r`① $f(2\alpha+1)=3$ 읽기 ② $f(x)=3$ 의 근 ③ 합`,
+s:r`$f(2\alpha+1)=3,\ f(2\beta+1)=3$ 이므로 $f(x)=3$ 의 두 근은 $2\alpha+1,\ 2\beta+1$
+$$\text{합}=2(\alpha+\beta)+2=12$$`,
+c:r`$f(x)=x^2$ 형태로 두고 $f(2x+1)=3$ 풀어서 비교해도 같다 ✓`,k:r`$f(\square)=3$ 이면 $\square$ 가 $f(x)=3$ 의 근`,a:r`② $12$`},
+346:{h:r`분모의 $\sqrt3$ 을 먼저 없애서 한 근을 간단히 해요.`,
+p:r`$x^2+(a+3)x+3b-5=0$ 의 한 근이 $\dfrac{22}{5-\sqrt3}$, $a,b$ 는 유리수
+구하는 것: $b-a$`,
+d:r`① 근 유리화 ② 켤레근 ③ 합·곱`,
+s:r`$$\dfrac{22}{5-\sqrt3}=\dfrac{22(5+\sqrt3)}{22}=5+\sqrt3$$
+계수가 유리수이므로 다른 근은 $5-\sqrt3$
+합: $10=-(a+3)\ \Rightarrow\ a=-13$
+곱: $22=3b-5\ \Rightarrow\ b=9$
+$$\therefore\ b-a=22$$`,
+c:r`$x^2-10x+22=0$ 의 근 $5\pm\sqrt3$ ✓`,k:r`유리수 계수 이차방정식에서 $p+q\sqrt m$ 이 근이면 $p-q\sqrt m$ 도 근`,a:r`$22$`},
+347:{h:r`계수가 실수이니까 허근은 켤레끼리 짝이에요.`,
+p:r`$ax^2+bx+10=0$ 의 한 근이 $2+i$, $a,b$ 는 실수
+구하는 것: $a+b$`,
+d:r`① 다른 근 $2-i$ ② 합 ③ 곱`,
+s:r`다른 근은 $2-i$
+곱: $(2+i)(2-i)=5=\dfrac{10}{a}\ \Rightarrow\ a=2$
+합: $4=-\dfrac ba\ \Rightarrow\ b=-8$
+$$\therefore\ a+b=-6$$`,
+c:r`$2x^2-8x+10=0$ → $x=2\pm i$ ✓`,k:r`실수 계수 이차방정식에서 $p+qi$ 가 근이면 $p-qi$ 도 근`,a:r`① $-6$`},
+348:{h:r`$\alpha$ 가 근이니 $\alpha^2$ 을 일차식으로 바꿔요. 먼저 $a,b$ 를 구해요.`,
+p:r`$x^2+ax+b=0$ 의 두 근 $\alpha,\beta$, $\alpha=1+2i$, $a,b$ 는 실수
+구하는 것: $\dfrac1{\alpha^2-\alpha+5}+\dfrac1{\beta^2-\beta+5}$`,
+d:r`① $\beta=1-2i$ ② $a,b$ ③ 분모 간단히`,
+s:r`$\beta=1-2i$ 이므로
+$$\alpha+\beta=2,\quad\alpha\beta=5$$
+$$x^2-2x+5=0\ \Rightarrow\ \alpha^2=2\alpha-5$$
+$$\alpha^2-\alpha+5=\alpha,\quad\beta^2-\beta+5=\beta$$
+$$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac25$$`,
+c:r`$\dfrac1{1+2i}+\dfrac1{1-2i}=\dfrac{2}{5}$ ✓`,k:r`근을 대입하면 식이 간단해진다.`,a:r`① $\dfrac25$`},
+349:{h:r`(가)는 나머지정리, (나)는 켤레근이에요.`,
+p:r`$f(x)=x^2+px+q$ ($p,q$ 는 실수)
+(가) $f(x)$ 를 $x-1$ 로 나눈 나머지 $1$
+(나) 실수 $a$ 에 대하여 $f(x)=0$ 의 한 근이 $a+i$
+구하는 것: $p+2q$`,
+d:r`① (가) $f(1)=1$ ② (나) 켤레근 → 합·곱 ③ $a,p,q$`,
+s:r`(가) $f(1)=1+p+q=1\ \Rightarrow\ p+q=0$
+(나) 다른 근은 $a-i$ 이므로
+$$-p=2a,\quad q=a^2+1$$
+$p+q=0$ 에 대입하면
+$$-2a+a^2+1=0\ \Rightarrow\ (a-1)^2=0\ \Rightarrow\ a=1$$
+$$p=-2,\ q=2$$
+$$\therefore\ p+2q=2$$`,
+c:r`$f(x)=x^2-2x+2$ → 근 $1\pm i$ ✓, $f(1)=1$ ✓`,k:r`나머지정리: $f(x)\div(x-a)$ 의 나머지는 $f(a)$`,a:r`① $2$`},
+350:{h:r`$\alpha$ 와 $\bar\alpha$ 는 서로 켤레인 두 근이에요.`,
+p:r`$x^2-2x+3=0$ 의 한 근 $\alpha$, $z=\dfrac{\alpha}{2\alpha-1}$
+구하는 것: $z+\bar z$ ($\bar z$ 는 $z$ 의 켤레복소수)`,
+d:r`① 두 근 $\alpha,\bar\alpha$ ② $\bar z$ ③ 통분 후 합·곱`,
+s:r`허근이므로 두 근은 $\alpha,\ \bar\alpha$
+$$\alpha+\bar\alpha=2,\quad\alpha\bar\alpha=3$$
+$$z+\bar z=\dfrac{\alpha}{2\alpha-1}+\dfrac{\bar\alpha}{2\bar\alpha-1}$$
+$$=\dfrac{\alpha(2\bar\alpha-1)+\bar\alpha(2\alpha-1)}{(2\alpha-1)(2\bar\alpha-1)}=\dfrac{4\alpha\bar\alpha-(\alpha+\bar\alpha)}{4\alpha\bar\alpha-2(\alpha+\bar\alpha)+1}$$
+$$=\dfrac{12-2}{12-4+1}=\dfrac{10}{9}$$`,
+c:r`$\alpha=1+\sqrt2 i$ 직접 대입: $z=\dfrac{1+\sqrt2i}{1+2\sqrt2i}$, 실수부 합 $\dfrac{10}9$ ✓`,k:r`켤레복소수의 합·곱은 실수이므로 근과 계수의 관계로 계산`,a:r`④ $\dfrac{10}{9}$`},
+351:{h:r`새로운 두 근의 합과 곱을 먼저 구해요.`,
+p:r`$x^2+3x+1=0$ 의 두 근 $\alpha,\beta$
+(1) $\dfrac\beta\alpha,\ \dfrac\alpha\beta$ (2) $2\alpha+1,\ 2\beta+1$
+구하는 것: 두 수를 근으로 하고 $x^2$ 의 계수가 $1$ 인 이차방정식`,
+d:r`① $\alpha+\beta=-3,\ \alpha\beta=1$ ② 새 두 근의 합·곱 ③ $x^2-(\text{합})x+(\text{곱})=0$`,
+s:r`(1) 합: $\dfrac{\alpha^2+\beta^2}{\alpha\beta}=\dfrac{9-2}{1}=7$, 곱: $\dfrac\beta\alpha\cdot\dfrac\alpha\beta=1$
+$$x^2-7x+1=0$$
+(2) 합: $2(\alpha+\beta)+2=-4$
+곱: $4\alpha\beta+2(\alpha+\beta)+1=4-6+1=-1$
+$$x^2+4x-1=0$$`,
+c:r`(2) $D=16+4>0$ ✓`,k:r`두 수 $m,n$ 을 근으로 하면 $x^2-(m+n)x+mn=0$`,a:r`(1) $x^2-7x+1=0$ (2) $x^2+4x-1=0$`},
+352:{h:r`켤레복소수이니 합과 곱이 실수가 돼요.`,
+p:r`두 수 $4+5i,\ 4-5i$ 를 근으로 하고 $x^2$ 의 계수가 $1$
+구하는 것: 이차방정식`,
+d:r`① 합 ② 곱 ③ 식 세우기`,
+s:r`$$\text{합}=(4+5i)+(4-5i)=8$$
+$$\text{곱}=(4+5i)(4-5i)=16+25=41$$
+$$x^2-8x+41=0$$`,
+c:r`$x=\dfrac{8\pm\sqrt{64-164}}{2}=4\pm5i$ ✓`,k:r`$(a+bi)(a-bi)=a^2+b^2$`,a:r`③ $x^2-8x+41=0$`},
+353:{h:r`$x^2$ 의 계수가 $3$ 이니 마지막에 $3$ 을 곱해요.`,
+p:r`$3x^2-2x+5=0$ 의 두 근 $\alpha,\beta$
+$\alpha-1,\ \beta-1$ 을 두 근으로 하고 $x^2$ 의 계수가 $3$
+구하는 것: 이차방정식`,
+d:r`① $\alpha+\beta,\ \alpha\beta$ ② 새 합·곱 ③ $3(x^2-\cdots)$`,
+s:r`$$\alpha+\beta=\dfrac23,\quad\alpha\beta=\dfrac53$$
+합: $(\alpha-1)+(\beta-1)=\dfrac23-2=-\dfrac43$
+곱: $(\alpha-1)(\beta-1)=\alpha\beta-(\alpha+\beta)+1=\dfrac53-\dfrac23+1=2$
+$$3\left(x^2+\dfrac43x+2\right)=0$$
+$$\therefore\ 3x^2+4x+6=0$$`,
+c:r`새 방정식의 합 $-\dfrac43$, 곱 $2$ ✓`,k:r`계수가 $a$ 인 방정식 → $a\{x^2-(\text{합})x+(\text{곱})\}=0$`,a:r`$3x^2+4x+6=0$`},
+354:{h:r`$\alpha^2,\beta^2$ 의 합과 곱을 구해요.`,
+p:r`$x^2-3x-1=0$ 의 두 근 $\alpha,\beta$
+$\alpha^2,\ \beta^2$ 을 두 근으로 하는 방정식 $x^2+ax+b=0$
+구하는 것: $a+b$`,
+d:r`① 합·곱 ② $\alpha^2+\beta^2,\ \alpha^2\beta^2$ ③ $a,b$`,
+s:r`$$\alpha+\beta=3,\quad\alpha\beta=-1$$
+합: $\alpha^2+\beta^2=9+2=11$, 곱: $\alpha^2\beta^2=1$
+$$x^2-11x+1=0\ \Rightarrow\ a=-11,\ b=1$$
+$$\therefore\ a+b=-10$$`,
+c:r`$x^2+ax+b$ 에서 합 $=-a=11$ ✓`,k:r`$x^2+ax+b=0$ 이면 합 $=-a$, 곱 $=b$`,a:r`$-10$`},
+355:{h:r`$x^2+ax-b=0$ 처럼 $-b$ 가 상수항임에 주의해요.`,
+p:r`$x^2-2x+5=0$ 의 두 근 $\alpha,\beta$
+$\alpha+1,\ \beta+1$ 을 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식이 $x^2+ax-b=0$
+구하는 것: $a-b$`,
+d:r`① 합·곱 ② 새 합·곱 ③ 계수 비교`,
+s:r`$$\alpha+\beta=2,\quad\alpha\beta=5$$
+합: $(\alpha+1)+(\beta+1)=4$
+곱: $\alpha\beta+(\alpha+\beta)+1=8$
+$$x^2-4x+8=0$$
+$x^2+ax-b=0$ 과 비교하면 $a=-4,\ -b=8$
+$$b=-8$$
+$$\therefore\ a-b=-4+8=4$$`,
+c:r`$a=-4,\ b=-8$ 대입: $x^2-4x+8$ ✓`,k:r`상수항 $-b$ 의 부호를 놓치지 말자`,a:r`③ $4$`},
+356:{h:r`$f(x)+2x+1$ 은 이차식이고 두 근이 $\alpha,\beta$ 예요.`,
+p:r`$f(x)+2x+1=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=1,\ \alpha\beta=3$, $f(0)=5$
+구하는 것: $f(3)$`,
+d:r`① $f(x)+2x+1=k(x^2-x+3)$ ② $f(0)=5$ 로 $k$ ③ $f(3)$`,
+s:r`$$f(x)+2x+1=k(x^2-x+3)$$
+$x=0$ 을 대입하면 $f(0)+1=3k$
+$$6=3k\ \Rightarrow\ k=2$$
+$$f(x)=2x^2-2x+6-2x-1=2x^2-4x+5$$
+$$f(3)=18-12+5=11$$`,
+c:r`$f(0)=5$ ✓, $f(x)+2x+1=2x^2-2x+6=2(x^2-x+3)$ ✓`,k:r`이차함수의 근이 주어지면 $a(x-\alpha)(x-\beta)$ 꼴로 놓는다.`,a:r`④ $11$`},
+357:{h:r`$\dfrac1\alpha,\dfrac1\beta$ 의 합과 곱을 구해요.`,
+p:r`$x^2-2x-1=0$ 의 두 근 $\alpha,\beta$
+$\dfrac1\alpha,\ \dfrac1\beta$ 을 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식이 $x^2+bx+c=0$
+구하는 것: $b+c$`,
+d:r`① 합·곱 ② 새 합·곱 ③ $b,c$`,
+s:r`$$\alpha+\beta=2,\quad\alpha\beta=-1$$
+합: $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=-2$, 곱: $\dfrac1{\alpha\beta}=-1$
+$$x^2+2x-1=0\ \Rightarrow\ b=2,\ c=-1$$
+$$\therefore\ b+c=1$$`,
+c:r`$b=-(\text{합})=2$, $c=\text{곱}=-1$ ✓`,k:r`$cx^2+bx+a=0$ 의 근은 $ax^2+bx+c=0$ 의 근의 역수`,a:r`② $1$`},
+358:{h:r`$x^2$ 의 계수가 $5$ 이니 마지막에 $5$ 를 곱해요.`,
+p:r`$x^2-2x+5=0$ 의 두 근 $\alpha,\beta$
+$\dfrac1\alpha,\ \dfrac1\beta$ 을 두 근으로 하고 $x^2$ 의 계수가 $5$
+구하는 것: 이차방정식`,
+d:r`① 합·곱 ② 역수의 합·곱 ③ $5(\cdots)$`,
+s:r`$$\alpha+\beta=2,\quad\alpha\beta=5$$
+합: $\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac25$, 곱: $\dfrac1{\alpha\beta}=\dfrac15$
+$$5\left(x^2-\dfrac25x+\dfrac15\right)=0$$
+$$\therefore\ 5x^2-2x+1=0$$`,
+c:r`처음 식의 계수를 거꾸로 쓴 $5x^2-2x+1=0$ ✓`,k:r`역수를 근으로 하면 계수를 거꾸로 읽는다.`,a:r`① $5x^2-2x+1=0$`},
+359:{h:r`점 $P$ 를 지나는 두 현의 길이의 곱이 같아요. $OP=a$ 로 놓아 보세요.`,
+p:r`반지름이 $11$ 인 원 $O$, 지름 $AB$ 와 현 $CD$ 가 점 $P$ 에서 만난다
+$CP=8,\ DP=12$
+구하는 것: $OP,\ BP$ 를 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식`,
+d:r`① $OP=a$ 로 놓기 ② 두 현의 곱 $AP\cdot BP=CP\cdot DP$ ③ 합·곱으로 방정식`,
+s:r`$OP=a$ 라 하면 $AP=11+a,\ BP=11-a$
+$$AP\cdot BP=CP\cdot DP$$
+$$(11+a)(11-a)=8\times12$$
+$$121-a^2=96\ \Rightarrow\ a=5$$
+$OP=5,\ BP=6$
+@F
+$$\text{합}=11,\quad\text{곱}=30$$
+$$\therefore\ x^2-11x+30=0$$`,
+f:{pts:{A:[-11,0],B:[11,0],O:[0,0],P:[5,0],C:[8.2,7.33],D:[.2,-11],T:[0,11],U:[0,-11]},hid:["T","U"],circ:[["O",11]],lines:["AB","CD"],len:[["C","P","8"],["P","D","12"],["A","O","11"]]},
+c:r`$AP\cdot BP=16\times6=96=8\times12$ ✓`,k:r`원 안에서 두 현이 만나면 (선분의 곱)이 같다.`,a:r`② $x^2-11x+30=0$`},
+360:{h:r`직각삼각형에서 높이의 제곱은 $AH\times BH$ 예요.`,
+p:r`선분 $AB$ 가 지름인 반원 위의 점 $P$ 에서 $AB$ 에 내린 수선의 발 $H$
+$AB=9,\ PH=4$
+구하는 것: $AH,\ BH$ 를 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식`,
+d:r`① $AH=\alpha,\ BH=\beta$ ② 합 $=9$ ③ $\angle APB=90^\circ$ 로 곱`,
+s:r`$AH=\alpha,\ BH=\beta$ 라 하면
+$$\alpha+\beta=9$$
+지름 위의 각이므로 $\angle APB=90^\circ$, $PH\perp AB$ 에서
+@F
+$$PH^2=AH\cdot BH\ \Rightarrow\ \alpha\beta=16$$
+$$\therefore\ x^2-9x+16=0$$`,
+f:{pts:{A:[0,0],B:[9,0],H:[2.44,0],P:[2.44,4],O:[4.5,0],T:[4.5,4.5]},hid:["T","O"],arc:[["O",4.5]],lines:["AB","PH","AP","PB"],right:["PHB","APB"],len:[["A","H","\\alpha"],["H","B","\\beta"],["P","H","4"]]},
+c:r`$D=81-64=17>0$ → 서로 다른 두 양의 실근 ✓`,k:r`직각삼각형 높이: $h^2=(\text{사영}_1)\times(\text{사영}_2)$`,a:r`$x^2-9x+16=0$`},
+361:{h:r`직사각형 $PFCG$ 의 가로·세로를 $\alpha,\beta$ 로 나타내요.`,
+p:r`한 변이 $10$ 인 정사각형 $ABCD$ 내부의 점 $P$
+$AE=\alpha,\ AH=\beta$ 로 놓는다
+직사각형 $PFCG$ 의 둘레 $28$, 넓이 $46$
+구하는 것: $AE,\ AH$ 를 두 근으로 하고 $x^2$ 의 계수가 $1$ 인 방정식`,
+d:r`① $PF=10-\alpha,\ PG=10-\beta$ ② 둘레로 합 ③ 넓이로 곱`,
+s:r`@F
+$PF=10-\alpha,\ PG=10-\beta$ 이므로
+둘레: $2\{(10-\alpha)+(10-\beta)\}=28$
+$$\alpha+\beta=6$$
+넓이: $(10-\alpha)(10-\beta)=46$
+$$100-10(\alpha+\beta)+\alpha\beta=46$$
+$$100-60+\alpha\beta=46\ \Rightarrow\ \alpha\beta=6$$
+$$\therefore\ x^2-6x+6=0$$`,
+f:{pts:{A:[0,10],B:[0,0],C:[10,0],D:[10,10],E:[0,8.73],G:[10,8.73],H:[4.73,10],F:[4.73,0],P:[4.73,8.73]},fill:"PFCG",lines:["AB","BC","CD","DA","EG","HF"],len:[["A","E","\\alpha"],["A","H","\\beta"]]},
+c:r`$x=3\pm\sqrt3$ → $(10-\alpha)(10-\beta)=(7+\sqrt3)(7-\sqrt3)=46$ ✓`,k:r`둘레 → 합, 넓이 → 곱으로 바꾼다.`,a:r`② $x^2-6x+6=0$`},
+//ADD-END
 362:{h:r`$\alpha+\beta$와 $\alpha\beta$를 먼저 써 보세요.`,
 p:r`$\alpha+\beta+\alpha\beta=0$
 $a,b$는 $0$이 아닌 정수
@@ -406,12 +1100,14 @@ const cx=P.length&&Object.values(M).reduce((a,p)=>a+p[0],0)/P.length,cy=Object.v
 const un=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/d,(b[1]-a[1])/d]};
 let L="",o=`<svg viewBox="0 0 360 ${H}" role="img" aria-label="도형">`;
 if(g.fill)o+=`<polygon points="${[...g.fill].map(k=>M[k])}" fill="#e8a33d" opacity=".22"/>`;
+for(const [k,r] of (g.circ||[]))o+=`<circle cx="${M[k][0]}" cy="${M[k][1]}" r="${r*u}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+for(const [k,r] of (g.arc||[]))o+=`<path d="M${M[k][0]-r*u} ${M[k][1]}A${r*u} ${r*u} 0 0 1 ${M[k][0]+r*u} ${M[k][1]}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
 for(const [a,b] of g.lines)o+=`<path d="M${M[a]}L${M[b]}" stroke="var(--ink)" stroke-width="1.8" fill="none"/>`;
 for(const [a,v,b] of g.right){const V=M[v],p=un(V,M[a]),q=un(V,M[b]);o+=`<path d="M${V[0]+p[0]*10} ${V[1]+p[1]*10}l${q[0]*10} ${q[1]*10}l${-p[0]*10} ${-p[1]*10}" fill="none" stroke="var(--ink)"/>`}
 for(const [a,b,t] of g.len){const A=M[a],B=M[b],d=un(A,B),m=[(A[0]+B[0])/2,(A[1]+B[1])/2];let n=[-d[1],d[0]];if(n[0]*(m[0]-cx)+n[1]*(m[1]-cy)<0||(a+b)=="CH")n=[-n[0],-n[1]];if((a+b)=="CH")n=[1,0];
 o+=`<path d="M${A}Q${m[0]+n[0]*32} ${m[1]+n[1]*32} ${B}" fill="none" stroke="var(--main)" stroke-dasharray="4 3"/>`;
 L+=`<span class="lb" style="left:${(m[0]+n[0]*25)/3.6}%;top:${(m[1]+n[1]*25)/H*100}%;transform:translate(-50%,-50%)">${katex.renderToString(t,{throwOnError:false})}</span>`}
-for(const k in M){const d=un([cx,cy],M[k]);o+=`<circle cx="${M[k][0]}" cy="${M[k][1]}" r="2.5"/><text x="${M[k][0]+d[0]*13}" y="${M[k][1]+d[1]*13+5}" text-anchor="middle">${k}</text>`}
+for(const k in M){if((g.hid||[]).includes(k))continue;const d=un([cx,cy],M[k]);o+=`<circle cx="${M[k][0]}" cy="${M[k][1]}" r="2.5"/><text x="${M[k][0]+d[0]*13}" y="${M[k][1]+d[1]*13+5}" text-anchor="middle">${k}</text>`}
 return `<div class="gw">${o}</svg>${L}</div>`}
 const $=id=>document.getElementById(id);
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
