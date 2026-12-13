@@ -1290,7 +1290,7 @@ $$\text{둘레}\ l=2(2t-t^2+6)=-2t^2+4t+12$$
 $$=-2(t-1)^2+14$$
 $t=1$ 일 때
 $$\therefore\ \text{최댓값 }14$$`,
-g:{h:"x",v:"y",x:[-3,3],c:[[x=>-x*x+6,-2.4,2.4]],pt:[[1,5,r`C(t,\,-t^2+6)`],[-1,5,r`D`]]},
+g:{h:"x",v:"y",x:[-3,3],c:[[x=>-x*x+6,-2.4,2.4]],pt:[[1,5,r`C(t,\,-t^2+6)`],[-1,5,r`D`],[-1,0,r`A`],[1,0,r`B`]]},
 c:r`$t=1$: 가로 $2$, 세로 $5$ → 둘레 $14$ ✓`,k:r`변수의 범위 $0<t<\sqrt6$ 안에 $t=1$ 이 있다.`,a:r`② $14$`},
 427:{h:r`벽면에는 울타리가 없으니 세로 $2$ 개, 가로 $1$ 개예요.`,
 p:r`벽면을 한 변으로 하는 직사각형 꽃밭, 울타리의 길이 $12\,\text{m}$ (벽면에는 울타리 없음)
@@ -1302,16 +1302,16 @@ $$\text{넓이}=x(12-2x)=-2x^2+12x=-2(x-3)^2+18$$
 $x=3$ 일 때
 $$\therefore\ \text{최댓값 }18\,\text{m}^2$$`,
 c:r`세로 $3$, 가로 $6$ → $18$ ✓`,k:r`울타리가 없는 변(벽)은 길이에 포함하지 않는다.`,a:r`④ $18\,\text{m}^2$`},
-428:{h:r`$AE=5x$ 로 놓으면 닮음에서 $ED=12x$ 가 돼요.`,
-p:r`$AB=5,\ BC=12$ 인 직각삼각형 $ABC$, 빗변 $AC$ 위의 점 $D$ 에서 $AB,\ BC$ 에 내린 수선의 발 $E,F$
-구하는 것: 직사각형 $DEBF$ 의 넓이가 최대일 때 $AD$`,
-d:r`① $AE=5x,\ ED=12x$ (닮음) ② 넓이 ③ 최대 → $AD$`,
+428:{h:r`$\overline{AE}=5x$ 로 놓으면 닮음에서 $\overline{ED}=12x$ 가 돼요.`,
+p:r`$\overline{AB}=5,\ \overline{BC}=12$ 인 직각삼각형 $ABC$, 빗변 $\overline{AC}$ 위의 점 $D$ 에서 $\overline{AB},\ \overline{BC}$ 에 내린 수선의 발 $E,F$
+구하는 것: 직사각형 $DEBF$ 의 넓이가 최대일 때 $\overline{AD}$`,
+d:r`① $\overline{AE}=5x,\ \overline{ED}=12x$ (닮음) ② 넓이 ③ 최대 → $\overline{AD}$`,
 s:r`@F
-$AC=13$, $\triangle AED\backsim\triangle ABC$ 이므로 $AE=5x,\ ED=12x$ 로 놓으면 $AD=13x$
-$$\text{가로}=ED=12x,\quad\text{세로}=EB=5-5x\ (0<x<1)$$
+$\overline{AC}=13$, $\triangle AED\backsim\triangle ABC$ 이므로 $\overline{AE}=5x,\ \overline{ED}=12x$ 로 놓으면 $\overline{AD}=13x$
+$$\text{가로}=\overline{ED}=12x,\quad\text{세로}=\overline{EB}=5-5x\ (0<x<1)$$
 $$\text{넓이}=12x(5-5x)=-60x^2+60x=-60\left(x-\dfrac12\right)^2+15$$
 $x=\dfrac12$ 일 때 최대
-$$\therefore\ AD=13\times\dfrac12=\dfrac{13}{2}$$`,
+$$\therefore\ \overline{AD}=13\times\dfrac12=\dfrac{13}{2}$$`,
 f:{pts:{A:[0,5],B:[0,0],C:[12,0],D:[6,2.5],E:[0,2.5],F:[6,0]},fill:"EDFB",lines:["AB","BC","CA","ED","DF"],right:["ABC","AED","DFC"],len:[["A","E","5x"],["E","D","12x"]]},
 c:r`$x=\dfrac12$: 넓이 $6\times2.5=15$ ✓`,k:r`빗변 대신 가로·세로를 문자로 놓으면 계산이 쉽다.`,a:r`④ $\dfrac{13}{2}$`},
 434:{h:r`ㄱ은 $y=f(x)$ 가 $x$축과 어떻게 만나는지, ㄷ은 이차항의 계수가 $1$ 인지 봐요.`,
@@ -1347,16 +1347,16 @@ $$\therefore\ 3+4+\cdots+10=52$$`,
 g:{h:"x",v:"y",x:[-2,5],c:[[x=>(x-2)**2+7,-1,5],[x=>2*x+2,-1.5,4.3],[x=>11*x+11,-1.2,.1]],pt:[[2,7,r`P(2,7)`],[3,8,r`(3,8)`]]},
 c:r`$m=2$: $(x-3)^2=0$ 접함(한 점) → 제외, $m=11$: 근 $0$ → 제외 ✓`,k:r`양의 두 실근: $D>0$, 합 $>0$, 곱 $>0$`,a:r`$52$`},
 436:{h:r`닮음을 이용해요. $\triangle AED\backsim\triangle ABC$ 이니 가로·세로를 $12x,\ 5-5x$ 로 놓으면 분수가 안 나와요.`,
-p:r`$AB=5,\ BC=12$ 인 직각삼각형 $ABC$, 빗변 $AC$ 위의 점 $D$ 에서 $AB,\ BC$ 에 내린 수선의 발 $E,F$
-구하는 것: 직사각형 $DEBF$ 의 넓이가 최대일 때 $AD$`,
-d:r`① $AE=5x,\ ED=12x$ ② 넓이 ③ $x$ 로 $AD$`,
+p:r`$\overline{AB}=5,\ \overline{BC}=12$ 인 직각삼각형 $ABC$, 빗변 $\overline{AC}$ 위의 점 $D$ 에서 $\overline{AB},\ \overline{BC}$ 에 내린 수선의 발 $E,F$
+구하는 것: 직사각형 $DEBF$ 의 넓이가 최대일 때 $\overline{AD}$`,
+d:r`① $\overline{AE}=5x,\ \overline{ED}=12x$ ② 넓이 ③ $x$ 로 $\overline{AD}$`,
 s:r`@F
-$AC=13$, $\triangle AED\backsim\triangle ABC$ 이므로 $AE=5x,\ ED=12x$, $AD=13x$
+$\overline{AC}=13$, $\triangle AED\backsim\triangle ABC$ 이므로 $\overline{AE}=5x,\ \overline{ED}=12x$, $\overline{AD}=13x$
 $$\text{넓이}=12x(5-5x)=-60\left(x-\dfrac12\right)^2+15$$
 $x=\dfrac12$ 일 때 최대
-$$\therefore\ AD=\dfrac{13}{2}$$`,
+$$\therefore\ \overline{AD}=\dfrac{13}{2}$$`,
 f:{pts:{A:[0,5],B:[0,0],C:[12,0],D:[6,2.5],E:[0,2.5],F:[6,0]},fill:"EDFB",lines:["AB","BC","CA","ED","DF"],right:["ABC","AED","DFC"],len:[["A","E","5x"],["E","D","12x"]]},
-c:r`$AD=\dfrac{13}{2}$ 이면 $D$ 는 $AC$ 의 중점 ✓`,k:r`직각삼각형 안의 직사각형의 최대 넓이: 꼭짓점이 빗변의 중점`,a:r`④ $\dfrac{13}{2}$`},
+c:r`$\overline{AD}=\dfrac{13}{2}$ 이면 $D$ 는 $\overline{AC}$ 의 중점 ✓`,k:r`직각삼각형 안의 직사각형의 최대 넓이: 꼭짓점이 빗변의 중점`,a:r`④ $\dfrac{13}{2}$`},
 437:{h:r`직선과 $y=2x^2-3x$ 의 교점부터 찾아요. 그 두 점을 $y=ax^2+bx+2$ 도 지나요.`,
 p:r`$y=ax^2+bx+2$ 와 $y=2x^2-3x$ 의 두 교점을 지나는 직선이 $y=-x+4$
 구하는 것: $a+b$`,
@@ -1504,7 +1504,7 @@ $$=-\dfrac32t^2+6\sqrt2t$$
 $$=-\dfrac32(t-2\sqrt2)^2+12$$
 @G
 $$\therefore\ (\text{최댓값})=12$$`,
-f:{pts:{A:[4.24,4.24],B:[0,0],C:[8.49,0],P:[2.6,2.6],Q:[2.6,0],R:[5.89,2.6]},lines:["AB","BC","CA","PQ","PR"],fill:"PQCR",right:["BAC","PQB"],len:[["B","Q","t"],["P","Q","t"],["A","P","6-\\sqrt2t"]]},
+f:{pts:{A:[4.24,4.24],B:[0,0],C:[8.49,0],P:[2.6,2.6],Q:[2.6,0],R:[5.89,2.6]},lines:["AB","BC","CA","PQ","PR"],fill:"PQCR",right:["BAC","PQB"],len:[["B","Q","t"],["P","Q","t"],["A","P","6-\\sqrt2t"],["B","P","\\sqrt2t"]]},
 g:{h:"t",v:"S",x:[-.5,5],c:[[t=>-1.5*t*t+6*Math.SQRT2*t,0,3*Math.SQRT2]],pt:[[2*Math.SQRT2,12,"(2\\sqrt2,\\,12)"]]},
 c:r`$t=2\sqrt2$: $18-4-2=12$`,k:r`빗변이 아니라 가로·세로에 문자.`,a:r`$12$`},
 430:{h:r`$\overline{AB}$를 밑변으로 놓고 수선 $CH$를 그어요.`,
@@ -1519,7 +1519,7 @@ $$\overline{BP}^2+\overline{CP}^2=2t^2-4t+16$$
 $$=2(t-1)^2+14$$
 @G
 $$\therefore\ (\text{최솟값})=14$$`,
-f:{pts:{B:[0,0],A:[4,0],C:[2,3.46],P:[1,0],H:[2,0]},lines:["AB","BC","CA","CP","CH"],right:["CHA"],len:[["B","P","t"],["C","H","2\\sqrt3"]]},
+f:{pts:{B:[0,0],A:[4,0],C:[2,3.46],P:[1,0],H:[2,0]},lines:["AB","BC","CA","CP","CH"],right:["CHA"],len:[["B","P","t"],["P","H","2-t"],["C","H","2\\sqrt3"]]},
 g:{h:"t",v:"y",x:[-.6,4.6],c:[[t=>2*t*t-4*t+16,0,4]],pt:[[1,14,"(1,\\,14)"]]},
 c:r`$t=1$: $1+13=14$`,k:r`수선을 그어 직각삼각형 만들기.`,a:r`⑤ $14$`},
 431:{h:r`$100x$원 내리면 판매량이 몇 병 늘까요?`,
@@ -1616,15 +1616,22 @@ d:r`① 축의 위치로 경우 나누기 ② $b$를 $a$로 ③ $k=2a+b$의 최�
 s:r`(i) $a<1$ 일 때 $x=2$에서 최소
 $$b=4-4(a-1)^2$$
 $$k=-4\left(a-\dfrac54\right)^2+\dfrac{25}4<6$$
+@G
 (ii) $1\le a\le2$ 일 때 $b=4$
 $$k=2a+4\le8$$
+@G
 (iii) $a>2$ 일 때 $x=4$에서 최소
 $$b=4-4(a-2)^2$$
 $$k=-4\left(a-\dfrac94\right)^2+\dfrac{33}4$$
 @G
+세 경우의 $k$를 그래프로 나타내면
+@G
 $a=\dfrac94$에서 $M=\dfrac{33}4$
 $$\therefore\ 4M=33$$`,
-g:{h:"a",v:"k",x:[0,3.5],c:[[a=>2*a+4-4*(a-1)**2,0,1],[a=>2*a+4,1,2],[a=>2*a+4-4*(a-2)**2,2,3.5]],pt:[[1,6,"6"],[2,8,""],[2.25,8.25,r`\left(\dfrac94,\,\dfrac{33}4\right)`]]},
+g:[{h:"x",v:"y",x:[-.5,4.8],c:[[x=>(x-1)**2+3,2,4]],dash:x=>(x-1)**2+3,pt:[[1,3,""],[2,4,""],[1,0,"2a"],[2,0,"2"],[4,0,"4"]]},
+{h:"x",v:"y",x:[-.5,5.6],c:[[x=>(x-3)**2+4,2,4]],dash:x=>(x-3)**2+4,pt:[[3,4,""],[2,0,"2"],[3,0,"2a"],[4,0,"4"]]},
+{h:"x",v:"y",x:[-.5,7],c:[[x=>(x-5)**2+3,2,4]],dash:x=>(x-5)**2+3,pt:[[5,3,""],[4,4,""],[2,0,"2"],[4,0,"4"],[5,0,"2a"]]},
+{h:"a",v:"k",x:[0,3.5],c:[[a=>2*a+4-4*(a-1)**2,0,1],[a=>2*a+4,1,2],[a=>2*a+4-4*(a-2)**2,2,3.5]],pt:[[1,6,"6"],[2,8,""],[2.25,8.25,r`\left(\dfrac94,\,\dfrac{33}4\right)`]]}],
 c:r`$a=\dfrac94,\ b=\dfrac{15}4$: $2a+b=\dfrac{33}4$`,k:r`축이 움직이면 범위를 기준으로 세 경우.`,a:r`$33$`},
 438:{h:r`$f(x)-(-ax+1)=0$의 두 근이 $-1,-2$예요.`,
 p:r`교점의 $x$좌표 $-1,-2$ → 연립방정식의 두 근
@@ -1750,7 +1757,7 @@ let parts=cut(a.textContent,REL).flatMap((p,i)=>w(p)>W-(i?0:40)?cut(p,ADD):[p]),
 parts.forEach(p=>{if(cur&&w(cur+p)>W-(rows.length?0:40)){rows.push(cur);cur=p}else cur+=p});rows.push(cur);
 rows.forEach((x,i)=>{if(i)box.append(document.createElement("br"));const e=line();draw(e,x);const v=wide(e);if(v>W)e.style.fontSize=(W/v*.98)+"em"});old.remove()})}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
-d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/(?<![\n \t])[ \t]*→[ \t]*/g,"\n→ ")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace("@G",g?graph(g):"").replace("@F",F?fig(F):"");
+let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/(?<![\n \t])[ \t]*→[ \t]*/g,"\n→ ")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
