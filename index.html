@@ -149,10 +149,10 @@ k:r`새로운 연산은 정의 식에 그대로 대입한다.`,a:r`$2$`},
 p:r`$x^2+|2x-3|=5$ 의 근이 $x=\alpha$ 또는 $x=\beta$
 구하는 것: $\alpha+\beta$`,
 d:r`① 범위 나누기 ($x\ge\dfrac32,\ x<\dfrac32$) ② 각각 풀고 범위 확인`,
-s:r`$x\ge\dfrac32$ 일 때 $|2x-3|=2x-3$
+s:r`(ⅰ) $x\ge\dfrac32$ 일 때 $|2x-3|=2x-3$
 $$x^2+2x-8=0\ \Rightarrow\ (x+4)(x-2)=0$$
 $x\ge\dfrac32$ 이므로 $x=2$
-$x<\dfrac32$ 일 때 $|2x-3|=-2x+3$
+(ⅱ) $x<\dfrac32$ 일 때 $|2x-3|=-2x+3$
 $$x^2-2x-2=0\ \Rightarrow\ x=1\pm\sqrt3$$
 $x<\dfrac32$ 이므로 $x=1-\sqrt3$
 $$\therefore\ \alpha+\beta=2+(1-\sqrt3)=3-\sqrt3$$`,
@@ -173,9 +173,9 @@ k:r`$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}$`,a:r`③ $0$`
 p:r`$x^2-|x-1|-1=0$ 과 $x^2+ax+b=0$ 의 근이 서로 같다
 구하는 것: $a-b$`,
 d:r`① 절댓값 방정식의 근 ② 근과 계수의 관계 ③ $a-b$`,
-s:r`$x\ge1$: $x^2-(x-1)-1=0$
+s:r`(ⅰ) $x\ge1$: $x^2-(x-1)-1=0$
 $$x^2-x=0\ \Rightarrow\ x=1\ (x\ge1)$$
-$x<1$: $x^2+(x-1)-1=0$
+(ⅱ) $x<1$: $x^2+(x-1)-1=0$
 $$x^2+x-2=0\ \Rightarrow\ x=-2\ (x<1)$$
 두 근이 $1,\ -2$ 이므로
 $$-a=1+(-2)\ \Rightarrow\ a=1$$
@@ -567,7 +567,8 @@ k:r`잘못 쓴 공식이라도 두 근의 합과 곱은 직접 계산하면 된�
 p:r`$f(x)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=4$
 구하는 것: $f(4x-2)=0$ 의 두 근의 합`,
 d:r`① $4x-2=\alpha,\ \beta$ ② $x$ 풀기 ③ 합`,
-s:r`$f(4x-2)=0$ 이면 $4x-2=\alpha$ 또는 $4x-2=\beta$
+s:r`$f(4x-2)=0$ 이면
+$4x-2=\alpha$ 또는 $4x-2=\beta$
 $$x=\dfrac{\alpha+2}{4}\ \text{또는}\ x=\dfrac{\beta+2}{4}$$
 $$\text{합}=\dfrac{\alpha+\beta+4}{4}=\dfrac{8}{4}=2$$`,
 k:r`$f(ax+b)=0$ $\Leftrightarrow$ $ax+b$ 가 $f$ 의 근`,a:r`$2$`},
@@ -583,7 +584,10 @@ k:r`$\alpha\beta=6$ 은 쓰지 않는다. (합만 필요)`,a:r`① $\dfrac32$`},
 p:r`$f(x+1)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=-3,\ \alpha\beta=5$
 구하는 것: $f(x-3)=0$ 의 두 근의 합과 곱`,
 d:r`① $f$ 의 근을 $\alpha,\beta$ 로 표현 ② $f(x-3)=0$ 의 근 ③ 합·곱`,
-s:r`$f(x+1)=0$ 의 근이 $\alpha,\beta$ 이므로 $f(x)=0$ 의 근은 $\alpha+1,\ \beta+1$
+s:r`$f(x+1)=0$ 의 근이 $\alpha,\beta$ 이므로
+$x$ 에 $\alpha,\beta$ 를 대입하면
+$f(\alpha+1)=0,\ f(\beta+1)=0$
+즉 $f(x)=0$ 의 근은 $\alpha+1,\ \beta+1$
 $f(x-3)=0$ 이면 $x-3=\alpha+1$ 또는 $\beta+1$
 $$x=\alpha+4\ \text{또는}\ x=\beta+4$$
 $$\text{합}=\alpha+\beta+8=5$$
@@ -619,7 +623,7 @@ s:r`$$\dfrac{22}{5-\sqrt3}=\dfrac{22(5+\sqrt3)}{22}=5+\sqrt3$$
 합: $10=-(a+3)\ \Rightarrow\ a=-13$
 곱: $22=3b-5\ \Rightarrow\ b=9$
 $$\therefore\ b-a=22$$`,
-k:r`유리수 계수 이차방정식에서 $p+q\sqrt m$ 이 근이면 $p-q\sqrt m$ 도 근`,a:r`$22$`},
+k:r`**유리수 계수** 이차방정식에서 $p+q\sqrt m$ 이 근이면 $p-q\sqrt m$ 도 근`,a:r`$22$`},
 347:{h:r`계수가 실수이니까 허근은 켤레끼리 짝이에요.`,
 p:r`$ax^2+bx+10=0$ 의 한 근이 $2+i$, $a,b$ 는 실수
 구하는 것: $a+b$`,
@@ -628,7 +632,7 @@ s:r`다른 근은 $2-i$
 곱: $(2+i)(2-i)=5=\dfrac{10}{a}\ \Rightarrow\ a=2$
 합: $4=-\dfrac ba\ \Rightarrow\ b=-8$
 $$\therefore\ a+b=-6$$`,
-k:r`실수 계수 이차방정식에서 $p+qi$ 가 근이면 $p-qi$ 도 근`,a:r`① $-6$`},
+k:r`**실수 계수** 이차방정식에서 $p+qi$ 가 근이면 $p-qi$ 도 근`,a:r`① $-6$`},
 348:{h:r`$\alpha$ 가 근이니 $\alpha^2$ 을 일차식으로 바꿔요. 먼저 $a,b$ 를 구해요.`,
 p:r`$x^2+ax+b=0$ 의 두 근 $\alpha,\beta$, $\alpha=1+2i$, $a,b$ 는 실수
 구하는 것: $\dfrac1{\alpha^2-\alpha+5}+\dfrac1{\beta^2-\beta+5}$`,
@@ -1004,7 +1008,7 @@ $$2x^2-(3+a)x+1-b=0$$
 합: $2=\dfrac{3+a}{2}\ \Rightarrow\ a=1$
 곱: $-1=\dfrac{1-b}{2}\ \Rightarrow\ b=3$
 $$a+3b=10$$`,
-k:r`유리수 계수 이차방정식: $p+q\sqrt m$ 이 근이면 $p-q\sqrt m$ 도 근`,a:r`(1) $7$ (2) $10$`},
+k:r`**유리수 계수** 이차방정식: $p+q\sqrt m$ 이 근이면 $p-q\sqrt m$ 도 근`,a:r`(1) $7$ (2) $10$`},
 385:{h:r`$\overline{OA}:\overline{OB}=2:1$ 이고 $A,B$ 가 원점 양쪽에 있으니 두 근은 $\beta$ 와 $-2\beta$ 예요.`,
 p:r`$y=2-x^2$ 과 $y=kx$ 의 교점 $A,B$, $\overline{OA}:\overline{OB}=2:1$, $k>0$ (그림)
 구하는 것: $k$`,
@@ -1875,9 +1879,16 @@ function parts(m){if(/\\begin/.test(m))return[m];const o=[];let d=0,last=0;const
 if(t==="{"||t==="("||t==="["||t==="\\{"||t==="\\left")d++;else if(t==="}"||t===")"||t==="]"||t==="\\}"||t==="\\right")d--;else if(t[0]===","&&t.length>1&&d<=0){o.push(m.slice(last,x.index));last=x.index+t.length}}
 o.push(m.slice(last));return o.every(v=>/[=<>]|\\(le|ge|ne|neq|leq|geq)(?![a-z])/.test(v))?o:[m]}
 function br(text){return text.split(/(\$\$[^$]*\$\$|\$[^$]*\$)/).map((t,i)=>{if(!(i%2))return t.replace(/,[ \t]+(?![ㄱ-ㅎ](?!\.))/g,"\n").replace(/,$/,"\n");const q=t.startsWith("$$")?"$$":"$";return parts(t.slice(q.length,-q.length)).map(v=>q+v+q).join("\n")}).join("")}
+/* '이므로·이면' 문장이 한 줄에 안 들어가면 결론을 다음 줄로 */
+function so(d){const W=d.clientWidth-20,stop=n=>!n||n.nodeName==="BR"||(n.nodeType===1&&(n.matches(".katex-display,.gw,svg,div,.mid")));
+for(const t of [...d.childNodes]){if(t.nodeType!==3)continue;const m=/(므로|이면|하면) +/.exec(t.data);if(!m)continue;
+let a=t,b=t;while(!stop(a.previousSibling))a=a.previousSibling;while(!stop(b.nextSibling))b=b.nextSibling;
+const seg=[];for(let n=a;;n=n.nextSibling){seg.push(n);if(n===b)break}
+const w=document.createElement("span");w.style.whiteSpace="nowrap";a.before(w);w.append(...seg);const over=w.getBoundingClientRect().width>W;w.replaceWith(...seg);
+if(over){const rest=t.splitText(m.index+m[0].length);t.data=t.data.trimEnd();rest.before(document.createElement("br"))}}}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
 let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/\*\*(.+?)\*\*/g,'<span class="em">$1</span>').replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
-$("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);document.fonts&&document.fonts.ready.then(()=>fit(d))}
+$("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);so(d);document.fonts&&document.fonts.ready.then(()=>{fit(d);so(d)})}
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
 function show(n){const q=Q[n];cur=n;$("out").classList.toggle("hw",true);for(const b of $("nav").children)b.setAttribute("aria-pressed",b.textContent==n);const pb=place(n);setTimeout(()=>{try{pb.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50);
