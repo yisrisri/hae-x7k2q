@@ -39,7 +39,7 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 .em{color:#d0342c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #full{width:100%;margin-bottom:10px}
 @font-face{font-family:Nalgae;src:url(nalgae.ttf)}
-.hw .s{font-family:Nalgae,system-ui,sans-serif;font-size:19px;line-height:1.9}
+.hw .s{font-family:Nalgae,system-ui,sans-serif;font-size:19px;line-height:2.5}
 .hw .katex .hangul_fallback{font-family:Nalgae}
 .hw .s .katex{color:#2747c9}.hw .lb .katex,.hw .ax .katex{color:inherit}
 @media (prefers-color-scheme:dark){.hw .s .katex{color:#9db2ff}.hw .lb .katex,.hw .ax .katex{color:inherit}}
@@ -98,7 +98,7 @@ $$(2-a)k-2b+2=0$$
 $k$ 에 대한 항등식이므로
 $$2-a=0,\quad -2b+2=0$$
 $$a=2,\ b=1\ \Rightarrow\ a+b=3$$`,
-k:r`“$k$ 에 관계없이” → $k$ 에 대한 항등식`,a:r`$3$`},
+k:r`“$k$ 에 관계없이” $\Leftrightarrow$ $k$ 에 대한 항등식`,a:r`$3$`},
 302:{h:r`(1)은 우변을 전개해서 이항, (2)는 켤레인 $2-\sqrt3$ 를 곱해 보세요.`,
 p:r`(1) $2x^2-5x+9=(x-2)^2$
 (2) $(2+\sqrt3)x^2-(3+\sqrt3)x+1=0$
@@ -134,7 +134,8 @@ $$\therefore\ abc=-6$$`,
 k:r`$3\sqrt c=3\sqrt2$ 이므로 $c=2$`,a:r`① $-6$`},
 305:{h:r`새로운 연산 $*$의 정의에 대입해서 식을 정리해요.`,
 p:r`$a*b=2ab-a-b$
-$(x*x)+2(3*x)+12=0$ 의 두 근 중 큰 값 $\alpha$, 작은 값 $\beta$
+$(x*x)+2(3*x)+12=0$ 의 두 근 중
+큰 값 $\alpha,$ 작은 값 $\beta$
 구하는 것: $\alpha-\beta$`,
 d:r`① 정의대로 $x*x,\ 3*x$ 계산 ② 방정식 풀기 ③ $\alpha-\beta$`,
 s:r`$$x*x=2x^2-2x$$
@@ -147,37 +148,38 @@ k:r`새로운 연산은 정의 식에 그대로 대입한다.`,a:r`$2$`},
 306:{h:r`절댓값 안이 $0$이 되는 $x=\dfrac32$ 를 기준으로 나눠요.`,
 p:r`$x^2+|2x-3|=5$ 의 근이 $x=\alpha$ 또는 $x=\beta$
 구하는 것: $\alpha+\beta$`,
-d:r`① 범위 나누기 ($x<\dfrac32,\ x\ge\dfrac32$) ② 각각 풀고 범위 확인`,
-s:r`$x<\dfrac32$ 일 때 $|2x-3|=-2x+3$
-$$x^2-2x-2=0\ \Rightarrow\ x=1\pm\sqrt3$$
-$x<\dfrac32$ 이므로 $x=1-\sqrt3$
-$x\ge\dfrac32$ 일 때 $|2x-3|=2x-3$
+d:r`① 범위 나누기 ($x\ge\dfrac32,\ x<\dfrac32$) ② 각각 풀고 범위 확인`,
+s:r`$x\ge\dfrac32$ 일 때 $|2x-3|=2x-3$
 $$x^2+2x-8=0\ \Rightarrow\ (x+4)(x-2)=0$$
 $x\ge\dfrac32$ 이므로 $x=2$
-$$\therefore\ \alpha+\beta=(1-\sqrt3)+2=3-\sqrt3$$`,
+$x<\dfrac32$ 일 때 $|2x-3|=-2x+3$
+$$x^2-2x-2=0\ \Rightarrow\ x=1\pm\sqrt3$$
+$x<\dfrac32$ 이므로 $x=1-\sqrt3$
+$$\therefore\ \alpha+\beta=2+(1-\sqrt3)=3-\sqrt3$$`,
 k:r`구한 근은 범위에 맞는지 꼭 확인한다.`,a:r`④ $3-\sqrt3$`},
 307:{h:r`$|A|=1$ 이면 $A=1$ 또는 $A=-1$ 이에요.`,
 p:r`$|x^2-3x|=1$ 의 근 $\alpha,\beta,\gamma,\delta$
 구하는 것: $\dfrac1\alpha+\dfrac1\beta+\dfrac1\gamma+\dfrac1\delta$`,
-d:r`① 두 방정식으로 분리 ② 각각 합·곱 ③ 합 $\dfrac{\text{합}}{\text{곱}}$`,
+d:r`① 두 방정식으로 분리 ② 각각 합·곱 ③ 2개씩 통분`,
 s:r`$x^2-3x=1$, 즉 $x^2-3x-1=0$ 의 근을 $\alpha,\beta$
 $$\alpha+\beta=3,\quad\alpha\beta=-1$$
 $x^2-3x=-1$, 즉 $x^2-3x+1=0$ 의 근을 $\gamma,\delta$
 $$\gamma+\delta=3,\quad\gamma\delta=1$$
-$$\dfrac1\alpha+\dfrac1\beta=\dfrac{3}{-1}=-3,\quad\dfrac1\gamma+\dfrac1\delta=\dfrac31=3$$
+$$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac{3}{-1}=-3$$
+$$\dfrac1\gamma+\dfrac1\delta=\dfrac{\gamma+\delta}{\gamma\delta}=\dfrac31=3$$
 $$\therefore\ -3+3=0$$`,
 k:r`$\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}$`,a:r`③ $0$`},
 308:{h:r`먼저 절댓값 방정식의 근을 구해서 다른 식에 대입해요.`,
 p:r`$x^2-|x-1|-1=0$ 과 $x^2+ax+b=0$ 의 근이 서로 같다
 구하는 것: $a-b$`,
 d:r`① 절댓값 방정식의 근 ② 근과 계수의 관계 ③ $a-b$`,
-s:r`$x<1$: $x^2+(x-1)-1=0$
-$$x^2+x-2=0\ \Rightarrow\ x=-2\ (x<1)$$
-$x\ge1$: $x^2-(x-1)-1=0$
+s:r`$x\ge1$: $x^2-(x-1)-1=0$
 $$x^2-x=0\ \Rightarrow\ x=1\ (x\ge1)$$
-두 근이 $-2,\ 1$ 이므로
-$$-a=-2+1\ \Rightarrow\ a=1$$
-$$b=(-2)(1)=-2$$
+$x<1$: $x^2+(x-1)-1=0$
+$$x^2+x-2=0\ \Rightarrow\ x=-2\ (x<1)$$
+두 근이 $1,\ -2$ 이므로
+$$-a=1+(-2)\ \Rightarrow\ a=1$$
+$$b=1\cdot(-2)=-2$$
 $$\therefore\ a-b=3$$`,
 k:r`구간별로 푼 뒤, 범위 밖의 근은 버린다.`,a:r`$3$`},
 309:{h:r`$[x]$ 를 한 문자로 놓고 인수분해해요. $[x]$ 는 정수예요.`,
@@ -227,7 +229,9 @@ $$1-4a<0\ \Rightarrow\ a>\dfrac14$$
 (3) $D=k^2-12k=0\ \Rightarrow\ k=0$ 또는 $k=12$
 $k=0$: $x^2=0$ → $x=0$
 $k=12$: $x^2-12x+36=0$ → $x=6$`,
-k:r`$D>0$ 서로 다른 두 실근, $D=0$ 중근, $D<0$ 서로 다른 두 허근`,a:r`(1) $a<2$ (2) $a>\dfrac14$ (3) $k=0$ 일 때 $x=0$, $k=12$ 일 때 $x=6$`},
+k:r`$D>0\Leftrightarrow$ 서로 다른 두 실근
+$D=0\Leftrightarrow$ 중근
+$D<0\Leftrightarrow$ 서로 다른 두 허근`,a:r`(1) $a<2$ (2) $a>\dfrac14$ (3) $k=0$ 일 때 $x=0$, $k=12$ 일 때 $x=6$`},
 313:{h:r`중근이면 판별식이 $0$ 이에요.`,
 p:r`$x^2-2x+a-6=0$ 이 중근
 구하는 것: $a$`,
@@ -264,11 +268,11 @@ s:r`(1) $\dfrac D4=(k-a)^2-(k^2+a^2-b+1)=0$
 $$-2ak+b-1=0$$
 $k$에 대한 항등식이므로 $a=0,\ b=1$
 $$\therefore\ a+b=1$$
-(2) 완전제곱식 → $\dfrac D4=0$
+(2) 완전제곱식 $\Leftrightarrow$ $\dfrac D4=0$
 $$(k-1)^2-(2k^2-6k+4)=0$$
 $$k^2-4k+3=0\ \Rightarrow\ (k-1)(k-3)=0$$
 $$\therefore\ k=1\ \text{또는}\ k=3$$`,
-k:r`완전제곱식 ⟺ 중근 ⟺ $D=0$`,a:r`(1) $1$ (2) $k=1$ 또는 $k=3$`},
+k:r`완전제곱식 $\Leftrightarrow$ 중근 $\Leftrightarrow$ $D=0$`,a:r`(1) $1$ (2) $k=1$ 또는 $k=3$`},
 317:{h:r`먼저 $k$에 관계없이 중근이 되는 $a,b$ 를 구해요.`,
 p:r`$x^2+2(k-a)x+k^2+b-3=0$ 이 $k$에 관계없이 항상 중근
 구하는 것: $x^2+bx+a+1=0$ 의 근의 종류`,
@@ -283,7 +287,7 @@ k:r`항등식 조건으로 $a,b$ 를 먼저 확정한다.`,a:r`서로 다른 두
 318:{h:r`$x$에 대한 이차방정식으로 보고 판별식이 완전제곱식이어야 해요.`,
 p:r`$x^2-xy+my^2+2x+y+3$ 이 $x,y$ 의 두 일차식의 곱으로 인수분해
 구하는 것: $m$`,
-d:r`① $x$ 에 대한 내림차순 ② 판별식 $D$ (y의 이차식) ③ $D$ 가 완전제곱식 → $D'=0$`,
+d:r`① $x$ 에 대한 내림차순 ② 판별식 $D$ (y의 이차식) ③ $D$ 가 완전제곱식 $\Leftrightarrow D'=0$`,
 s:r`$x$에 대한 이차식으로 정리하면
 $$x^2+(2-y)x+(my^2+y+3)$$
 $$D=(2-y)^2-4(my^2+y+3)=(1-4m)y^2-8y-8$$
@@ -314,7 +318,7 @@ $$\dfrac D4=a^2-(b+c)(c-b)<0$$
 $$a^2-(c^2-b^2)<0\ \Rightarrow\ a^2+b^2<c^2$$
 $c$ 가 가장 긴 변이고 $a^2+b^2<c^2$ 이므로
 $$\therefore\ \angle C\ \text{가 둔각인 둔각삼각형}$$`,
-k:r`$a^2+b^2<c^2$ → $c$ 의 대각이 둔각`,a:r`③ 둔각삼각형`},
+k:r`$a^2+b^2<c^2$ $\Leftrightarrow$ $c$ 의 대각이 둔각`,a:r`③ 둔각삼각형`},
 321:{h:r`합 $\alpha+\beta$ 와 곱 $\alpha\beta$ 를 먼저 구해요.`,
 p:r`$x^2-4x-3=0$ 의 두 근 $\alpha,\beta$
 구하는 것: (1) $\alpha^2+\beta^2$ (2) $\alpha^3+\beta^3$ (3) $\dfrac{\beta^2}\alpha+\dfrac{\alpha^2}\beta$ (4) $(\alpha-\beta)^2$`,
@@ -554,7 +558,7 @@ d:r`① $4x-2=\alpha,\ \beta$ ② $x$ 풀기 ③ 합`,
 s:r`$f(4x-2)=0$ 이면 $4x-2=\alpha$ 또는 $4x-2=\beta$
 $$x=\dfrac{\alpha+2}{4}\ \text{또는}\ x=\dfrac{\beta+2}{4}$$
 $$\text{합}=\dfrac{\alpha+\beta+4}{4}=\dfrac{8}{4}=2$$`,
-k:r`$f(ax+b)=0$ → $ax+b$ 가 $f$ 의 근`,a:r`$2$`},
+k:r`$f(ax+b)=0$ $\Leftrightarrow$ $ax+b$ 가 $f$ 의 근`,a:r`$2$`},
 342:{h:r`$2x-1=\alpha$ 또는 $\beta$ 로 놓고 $x$ 를 구해요.`,
 p:r`$f(x)=0$ 의 두 근 $\alpha,\beta$, $\alpha+\beta=1,\ \alpha\beta=6$
 구하는 것: $f(2x-1)=0$ 의 두 근의 합`,
@@ -786,7 +790,7 @@ $$b=(-1)\cdot3=-3$$
 @G
 $$\therefore\ a+b=-5$$`,
 g:{h:"x",v:"y",x:[-3,5],c:[[x=>x*x-2*x-3,-1.8,3.8]],pt:[[-1,0,r`-1`],[3,0,r`3`]]},
-k:r`그래프와 $x$축의 교점 ⟺ 이차방정식의 **실근**`,a:r`② $-5$`},
+k:r`그래프와 $x$축의 교점 $\Leftrightarrow$ 이차방정식의 **실근**`,a:r`② $-5$`},
 368:{h:r`교점의 $x$좌표 $2,\ b$ 가 방정식의 두 **실근**이에요.`,
 p:r`$y=x^2-3ax+6$ 의 그래프와 $x$축의 교점의 $x$좌표가 $2,\ b$
 구하는 것: $3a+b$`,
@@ -835,7 +839,7 @@ $$\text{합}=\dfrac92$$
 $f(x+1)=0$ 이면 $x+1=\alpha$ 또는 $\beta$
 $$x=\alpha-1\ \text{또는}\ \beta-1$$
 $$\text{합}=(\alpha+\beta)-2=0$$`,
-k:r`축이 $x=m$ → 두 근의 합 $=2m$`,a:r`(1) $\dfrac92$ (2) $0$`},
+k:r`축이 $x=m$ $\Leftrightarrow$ 두 근의 합 $=2m$`,a:r`(1) $\dfrac92$ (2) $0$`},
 372:{h:r`$f(-2)=f(4)=0$ 이니 두 근이 $-2,4$ 예요.`,
 p:r`최고차항의 계수가 $1$ 이고 $f(-2)=f(4)=0$ 인 $y=f(x)$ (그림)
 구하는 것: $f(2x-1)=0$ 의 두 근의 합`,
@@ -886,14 +890,14 @@ s:r`ㄱ. $D=9-8=1>0$
 ㄷ. $D=1-4=-3<0$
 ㄹ. $D=9-32=-23<0$
 $D<0$ 인 것은 ㄷ, ㄹ`,
-k:r`$D<0$ ⟺ $x$축과 만나지 않는다.`,a:r`⑤ ㄷ, ㄹ`},
+k:r`$D<0$ $\Leftrightarrow$ $x$축과 만나지 않는다.`,a:r`⑤ ㄷ, ㄹ`},
 376:{h:r`한 점에서 만난다 = 접한다 = 중근이에요.`,
 p:r`$y=x^2-kx+4$ 가 $x$축과 한 점에서 만난다
 구하는 것: 모든 실수 $k$ 의 곱`,
 d:r`① $D=0$ ② $k$ 구하기 ③ 곱`,
 s:r`$$D=k^2-16=0\ \Rightarrow\ k=\pm4$$
 $$\therefore\ 4\times(-4)=-16$$`,
-k:r`$x$축과 한 점 ⟺ $D=0$`,a:r`① $-16$`},
+k:r`$x$축과 한 점 $\Leftrightarrow$ $D=0$`,a:r`① $-16$`},
 377:{h:r`$k$ 에 관계없이 접하려면 $D=0$ 이 $k$ 에 대한 항등식이에요.`,
 p:r`$y=x^2-2(a+k)x+k^2+2k+b$ 가 $k$ 에 관계없이 항상 $x$축에 접한다
 구하는 것: $a+b$`,
@@ -902,7 +906,7 @@ s:r`$$\dfrac D4=(a+k)^2-(k^2+2k+b)=0$$
 $$(2a-2)k+a^2-b=0$$
 $k$ 에 대한 항등식이므로 $a=1,\ b=1$
 $$\therefore\ a+b=2$$`,
-k:r`“$k$ 에 관계없이” → 항등식`,a:r`$2$`},
+k:r`“$k$ 에 관계없이” $\Leftrightarrow$ 항등식`,a:r`$2$`},
 378:{h:r`교점의 $x$좌표가 $-1,\ 6$ 이면 연립한 방정식의 **실근**이에요.`,
 p:r`$y=x^2+ax$ 와 $y=x+b$ 가 $x=-1,\ x=6$ 에서 만난다 (그림)
 구하는 것: $a+b$`,
@@ -915,7 +919,7 @@ $$-b=-6\ \Rightarrow\ b=6$$
 @G
 $$\therefore\ a+b=2$$`,
 g:{h:"x",v:"y",x:[-3,8],c:[[x=>x*x-4*x,-2,6.4],[x=>x+6,-2.5,7.5]],pt:[[-1,5,r`(-1,5)`],[6,12,r`(6,12)`]]},
-k:r`그래프의 교점의 $x$좌표 ⟺ 연립한 방정식의 **실근**`,a:r`④ $2$`},
+k:r`그래프의 교점의 $x$좌표 $\Leftrightarrow$ 연립한 방정식의 **실근**`,a:r`④ $2$`},
 379:{h:r`교점의 $x$좌표가 $1$ 이므로 $x=1$ 을 방정식에 넣어요.`,
 p:r`$y=x^2+2$ 와 $y=ax$ 가 만나는 점의 $x$좌표가 $1,\ b$
 구하는 것: $a,b$ (순서대로)`,
@@ -957,7 +961,7 @@ $$x_1+x_2=6+a=12\ \Rightarrow\ a=6$$
 $$x^2+2x+3-k=0$$
 $$(x_2-x_1)^2=(x_1+x_2)^2-4x_1x_2=4-4(3-k)=16$$
 $$4k=24\ \Rightarrow\ k=6$$`,
-k:r`교점의 $x$좌표 → 연립한 방정식의 **실근**`,a:r`(1) ③ $6$ (2) ③ $6$`},
+k:r`교점의 $x$좌표 $\Leftrightarrow$ 연립한 방정식의 **실근**`,a:r`(1) ③ $6$ (2) ③ $6$`},
 383:{h:r`두 그래프의 교점의 $x$좌표 $1,\ 4$ 가 연립한 방정식의 **실근**이에요.`,
 p:r`$f(x)=x^2+ax+3,\ g(x)=2x+b$ 의 교점 $A,B$, $A$ 의 $x$좌표 $1$, $B$ 의 $x$좌표 $4$ (그림)
 구하는 것: $ab$`,
@@ -1010,7 +1014,9 @@ s:r`$2x^2-3x+1=x+k$ 에서
 $$2x^2-4x+1-k=0$$
 $$\dfrac D4=4-2(1-k)=2+2k>0$$
 $$\therefore\ k>-1$$`,
-c:r`$k=-1$ 이면 $D=0$ (접함) → 제외`,k:r`$D>0$ 서로 다른 두 점, $D=0$ 접함, $D<0$ 안 만남`,a:r`① $k>-1$`},
+c:r`$k=-1$ 이면 $D=0$ (접함) → 제외`,k:r`$D>0\Leftrightarrow$ 서로 다른 두 점
+$D=0\Leftrightarrow$ 접함
+$D<0\Leftrightarrow$ 안 만남`,a:r`① $k>-1$`},
 387:{h:r`연립하고 판별식을 써요.`,
 p:r`$y=x^2-6x$ 와 $y=x+k$ 가 서로 다른 두 점에서 만난다
 구하는 것: $k$ 의 범위`,
@@ -1029,7 +1035,7 @@ $$x^2+(k-2)x+4=0$$
 $$D=(k-2)^2-16=0$$
 $$k-2=\pm4\ \Rightarrow\ k=6\ \text{또는}\ -2$$
 $$\text{합}=4$$`,
-k:r`접함 ⟺ $D=0$`,a:r`⑤ $4$`},
+k:r`접함 $\Leftrightarrow$ $D=0$`,a:r`⑤ $4$`},
 389:{h:r`만나지 않으면 $D<0$ 이고, 그 범위가 $k>a$ 와 같아요.`,
 p:r`$y=-2x^2+3x$ 와 $y=x+k$ 가 만나지 않을 때 $k>a$
 구하는 것: $a$`,
@@ -1038,7 +1044,7 @@ s:r`$-2x^2+3x=x+k$ 에서
 $$2x^2-2x+k=0$$
 $$\dfrac D4=1-2k<0\ \Rightarrow\ k>\dfrac12$$
 $$\therefore\ a=\dfrac12$$`,
-k:r`만나지 않는다 ⟺ $D<0$`,a:r`③ $\dfrac12$`},
+k:r`만나지 않는다 $\Leftrightarrow$ $D<0$`,a:r`③ $\dfrac12$`},
 390:{h:r`적어도 한 점에서 만난다 = $D\ge0$`,
 p:r`$y=x^2+3ax+a^2$ 과 $y=(a-1)x-2a$ 가 적어도 한 점에서 만난다
 구하는 것: 정수 $a$ 의 최댓값`,
@@ -1068,7 +1074,7 @@ $a$ 가 바뀌면 그래프는 $y=3$ 에 접하면서 좌우로 움직인다
 $$m=0,\quad n=3$$
 $$\therefore\ m+n=3$$`,
 g:{h:"x",v:"y",x:[-5,5],k:[3,r`y=3`],c:[[x=>(x+2)**2+3,-3.7,-.3],[x=>x*x+3,-1.7,1.7],[x=>(x-2)**2+3,.3,3.7]],pt:[[-2,3,""],[0,3,""],[2,3,""]]},
-k:r`“$a$ 에 관계없이” → 항등식`,a:r`② $3$`},
+k:r`“$a$ 에 관계없이” $\Leftrightarrow$ 항등식`,a:r`② $3$`},
 392:{h:r`그래프를 그려서 직선이 네 점에서 만나는 위치를 찾아요. 경계는 접할 때와 점 $(-1,\,0)$ 을 지날 때예요.`,
 p:r`$y=\begin{cases}2x^2-2&(x<-1\text{ 또는 }x>1)\\-2x^2+2&(-1\le x\le1)\end{cases}$ 와 $y=x+a$ 가 서로 다른 네 점에서 만난다
 구하는 것: $a$ 의 범위`,
@@ -1087,14 +1093,14 @@ k:r`경계 위치를 기준으로 범위를 정한다.
 393:{h:r`지나는 점을 먼저 대입해서 $b$ 를 구해요.`,
 p:r`$y=-2x^2-3x+b$ 가 점 $(-2,5)$ 를 지나고 $y=x+a$ 와 접한다
 구하는 것: $a+b$`,
-d:r`① 점 대입 → $b$ ② 접함 → $D=0$ → $a$`,
+d:r`① 점 대입 → $b$ ② 접함 $\Leftrightarrow D=0$ → $a$`,
 s:r`$x=-2,\ y=5$ 대입:
 $$-8+6+b=5\ \Rightarrow\ b=7$$
 $-2x^2-3x+7=x+a$ 에서
 $$2x^2+4x+a-7=0$$
 $$\dfrac D4=4-2(a-7)=0\ \Rightarrow\ a=9$$
 $$\therefore\ a+b=16$$`,
-k:r`지나는 점 → 대입, 접한다 → $D=0$`,a:r`$16$`},
+k:r`지나는 점 → 대입, 접한다 $\Leftrightarrow D=0$`,a:r`$16$`},
 394:{h:r`$k$ 에 관계없이 접하는 직선은 $D=0$ 이 $k$ 에 대한 항등식이에요.`,
 p:r`$y=x^2+2kx+k^2-2k$ 의 그래프와 $k$ 에 관계없이 접하는 직선 $y=ax+b$
 구하는 것: $ab$`,
@@ -1126,7 +1132,7 @@ $$2x^2-(a+3)x+2-b=0$$
 합: $\dfrac{a+3}{2}=6\ \Rightarrow\ a=9$
 곱: $\dfrac{2-b}{2}=8\ \Rightarrow\ b=-14$
 $$\therefore\ a+b=-5$$`,
-k:r`두 이차함수의 교점 → $f(x)-g(x)=0$ 의 **실근**`,a:r`④ $-5$`},
+k:r`두 이차함수의 교점 $\Leftrightarrow$ $f(x)-g(x)=0$ 의 **실근**`,a:r`④ $-5$`},
 397:{h:r`$f(x)-g(x)=0$ 의 **실근**은 두 그래프가 만나는 점의 $x$좌표예요.`,
 p:r`두 이차함수 $y=f(x),\ y=g(x)$ 의 그래프가 그림과 같다, $f(-4)=g(-4),\ f(3)=g(3)$
 구하는 것: $f(x)-g(x)=0$ 의 모든 근의 합`,
@@ -1135,7 +1141,7 @@ s:r`$f(x)-g(x)=0$ 의 **실근**은 두 그래프의 교점의 $x$좌표
 $$f(-4)=g(-4),\quad f(3)=g(3)$$
 이므로 교점의 $x$좌표는 $-4,\ 3$
 $$\therefore\ \text{합}=-4+3=-1$$`,
-k:r`$f(a)=g(a)$ 이면 $a$ 는 $f(x)-g(x)=0$ 의 **실근**`,a:r`$-1$`},
+k:r`$f(a)=g(a)\Leftrightarrow a$ 는 $f(x)-g(x)=0$ 의 **실근**`,a:r`$-1$`},
 398:{h:r`$y=|x^2-4|$ 의 그래프를 그리면 $x$축 아랫부분이 위로 접혀 올라가요.`,
 p:r`$|x^2-4|=k$ 가 서로 다른 네 개의 실근
 구하는 것: 정수 $k$ 의 개수`,
