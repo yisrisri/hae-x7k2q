@@ -53,6 +53,7 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 .hw .katex-display>.katex{font-size:1em}
 .hw .lb .katex,.hw .ax .katex{font-size:1.21em}
 .vd{display:flow-root}.vd button.fold{float:right;width:auto;min-height:0;margin:0;padding:3px 10px;font-size:12px}
+.sl{max-width:360px;margin:12px auto;text-align:center;border-top:1px dashed var(--line);padding-top:8px}.sl .st{line-height:1.6}.sl input{width:100%;height:36px;accent-color:#d0342c}.sl button{width:100%;font-size:16px}
 </style></head><body><main>
 <header><img class="ch" src="iseul-character.png" alt="이슬샘"><span class="tag">학림수학</span><h1>수학은 이슬샘~!</h1><div class="sub">이슬샘 문제 해설집<br>(A반 공수1 정규수업)</div><span class="chip">문제풀이&amp;강의영상</span></header>
 <section id="gate" hidden></section><div id="app" hidden><div id="who"></div><nav id="unit"></nav><script src="/hae-x7k2q/units.js"></script><p class="intro">이 페이지는 이슬샘 수업을 듣는 친구들을 위해 만들었어요.<br>개념이 헷갈리면 <b>개념영상</b> 🎬 부터 보고 오세요!<br><b>해설부터 보면 내 실력이 안 늘어요!</b><br>끝까지 고민해 보고, 꼭 막힐 때만<br><b>힌트 → 이렇게 풀자 → 전체 해설</b> 순서로 열어 보세요.😊<br><b>🔒 외부 공유 금지!</b> 우리 반 친구들만 봐요.</p><p class="guide"><b>①</b> 문제 번호 선택 → <b>②</b> 힌트 보기 → <b>③</b> 이렇게 풀자 →<br><b>④</b> 스스로 풀고 전체 해설로 확인</p>
@@ -1129,6 +1130,7 @@ $$0=-1+a\ \Rightarrow\ a=1$$
 두 직선 사이에서 네 점에서 만난다.
 $$\therefore\ 1<a<\dfrac{17}{8}$$`,
 g:{col:[0,0,0,1,2],h:"x",v:"y",x:[-3,3],c:[[x=>2*x*x-2,-2.3,-1],[x=>-2*x*x+2,-1,1],[x=>2*x*x-2,1,2.3],[x=>x+1,-2,2.8],[x=>x+17/8,-2,2.8]],pt:[[-1,0,r`(-1,0)`]]},
+sl:slide392,
 k:r`경계 위치를 기준으로 범위를 정한다.
 **위쪽 경계는 꼭짓점을 지날 때가 아니라 접할 때가 기준이다.**`,a:r`③ $1<a<\dfrac{17}{8}$`},
 393:{h:r`지나는 점을 먼저 대입해서 $b$ 를 구해요.`,
@@ -1910,6 +1912,28 @@ let a=t,b=t;while(!stop(a.previousSibling))a=a.previousSibling;while(!stop(b.nex
 const seg=[];for(let n=a;;n=n.nextSibling){seg.push(n);if(n===b)break}
 const w=document.createElement("span");w.style.whiteSpace="nowrap";a.before(w);w.append(...seg);const over=w.getBoundingClientRect().width>W;w.replaceWith(...seg);
 if(over){const rest=t.splitText(m.index+m[0].length);t.data=t.data.trimEnd();rest.before(document.createElement("br"))}}}
+/* 392번: y절편 a를 움직여 교점 개수 보기 */
+function slide392(card){const W=360,H=330,X=x=>(x+3)*60,Y=y=>(5.2-y)*42+6;
+const d=document.createElement("div");d.className="sl";
+const c=[];for(let i=0;i<=200;i++){const x=-1.85+3.7*i/200;c.push(X(x)+" "+Y(Math.abs(2*x*x-2)))}
+d.innerHTML='<div>👆 <b>a를 움직여 보세요</b></div><div class="st" aria-live="polite"></div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="움직이는 그래프"><path d="M6 '+Y(0)+'H354M'+X(0)+' 8V'+Y(-2.4)+'" stroke="var(--sub)" fill="none"/><path d="M359 '+Y(0)+'l-10 -4v8zM'+X(0)+' 2l-4 10h8z" fill="var(--sub)"/><path d="M'+c.join("L")+'" fill="none" stroke="var(--main)" stroke-width="3"/><line stroke="#d0342c" stroke-width="3"/><g></g><text x="'+X(-1)+'" y="'+(Y(0)+17)+'" text-anchor="middle">-1</text><text x="'+X(1)+'" y="'+(Y(0)+17)+'" text-anchor="middle">1</text><text x="'+(X(0)-12)+'" y="'+(Y(0)+17)+'">O</text><text x="348" y="'+(Y(0)-8)+'">x</text><text x="'+(X(0)+8)+'" y="14">y</text></svg><input type="range" min="-2" max="3" step="0.125" value="0" aria-label="y절편 a"><button type="button">▶ 자동재생</button>';
+const q=e=>d.querySelector(e),st=q(".st"),ln=q("line"),dots=q("g"),rg=q("input"),bt=q("button");
+const frac=a=>{let n=Math.round(a*8),m=8;while(n%2==0&&m>1){n/=2;m/=2}return katex.renderToString(m>1?(n<0?"-":"")+"\\dfrac{"+Math.abs(n)+"}{"+m+"}":String(n))};
+function draw(){const a=+rg.value,r=[];
+for(const [A,C,mid] of [[2,-2-a,false],[-2,2-a,true]]){const D=1-4*A*C;if(D<-1e-9)continue;
+for(const sg of [1,-1]){const x=(1+sg*Math.sqrt(Math.max(D,0)))/(2*A);
+if((mid?Math.abs(x)<=1+1e-9:Math.abs(x)>=1-1e-9)&&!r.some(v=>Math.abs(v-x)<1e-6))r.push(x)}}
+const lo=Math.max(-3,-2.4-a),hi=Math.min(3,5.1-a);
+ln.setAttribute("x1",X(lo));ln.setAttribute("y1",Y(lo+a));ln.setAttribute("x2",X(hi));ln.setAttribute("y2",Y(hi+a));
+dots.innerHTML=r.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(x+a)+'" r="5" fill="#2747c9" stroke="#fff" stroke-width="1.5"/>').join("")+'<circle cx="'+X(0)+'" cy="'+Y(a)+'" r="3.5" fill="#d0342c"/>';
+st.innerHTML="y = x + a &nbsp; a = "+frac(a)+"<br><b"+(r.length==4?' style="color:#d0342c"':"")+">교점 "+r.length+"개</b>"}
+let t=null;
+const stop=()=>{clearTimeout(t);t=null;bt.textContent="▶ 자동재생"};
+function step(){if(!d.isConnected)return stop();rg.value=+rg.value+.125;draw();const a=+rg.value;
+if(a>=3)return stop();t=setTimeout(step,[-1,1,2.125].includes(a)?1500:200)}
+bt.onclick=()=>{if(t)return stop();if(+rg.value>=3||+rg.value==0)rg.value=-2;draw();bt.textContent="⏸ 멈춤";t=setTimeout(step,600)};
+rg.oninput=()=>{stop();draw()};draw();
+const g=card.querySelector(".gw");g?g.after(d):card.append(d)}
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
 let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/\*\*(.+?)\*\*/g,'<span class="em">$1</span>').replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);so(d);document.fonts&&document.fonts.ready.then(()=>{fit(d);so(d)})}
@@ -1925,7 +1949,7 @@ let vd;const up=()=>{if(vd)while(vd.nextSibling)$("out").insertBefore(vd.nextSib
 const nx=(label,fn)=>{const b=document.createElement("button");b.id="full";b.textContent=label;b.onclick=()=>{b.remove();fn()};$("out").append(b)};
 nx("❓ 힌트 보기",()=>{log("힌트_"+sec(),n);box("❓ 힌트","#c99520",q.h);
 nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+sec(),n);box("📖 문제 읽기","#6b7f99",q.p.split("$").map((t,i)=>i%2?t:t.replace(/,[ \t]*/g,"\n")).join("$"));box("👉 이렇게 풀자","#3b82c4",q.d.replace(/\s*(\(\d\))\s*(?=①)/g,"\n$1\n").replace(/\s*([①②③])/g,"\n$1").trim());
-nx("📖 전체 해설 보기",()=>{log("전체풀이_"+sec(),n);box("✏️ 이슬샘 풀이","#3f9a63",br(q.s),q.g,q.f);q.c&&box("⚠️ 여기 조심!","#d9772b",br(q.c));box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",br(q.k));box("✅ 정답","#cc5a52",q.a);fb(n)});up()});up()});vd=video(n)}
+nx("📖 전체 해설 보기",()=>{log("전체풀이_"+sec(),n);box("✏️ 이슬샘 풀이","#3f9a63",br(q.s),q.g,q.f);q.sl&&q.sl($("out").lastChild);q.c&&box("⚠️ 여기 조심!","#d9772b",br(q.c));box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",br(q.k));box("✅ 정답","#cc5a52",q.a);fb(n)});up()});up()});vd=video(n)}
 for(const n in Q){const b=document.createElement("button");b.textContent=n;if(V[n]){b.className="v";b.title="영상 풀이 있음"}b.onclick=()=>{if(cur==n){cur=null;$("out").textContent="";b.setAttribute("aria-pressed",false)}else show(n)};$("nav").insertBefore(b,$("out"))}
 document.fonts.load("19px Nalgae","가").finally(()=>{try{me=JSON.parse(localStorage.getItem("iseul_code_a")||"null")}catch(e){me=null}me&&me.n&&Object.values(CODES).includes(me.c)?start():gate()});
 </script></body></html>
