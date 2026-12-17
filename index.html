@@ -1116,7 +1116,8 @@ $a$ 가 바뀌면 그래프는 $y=3$ 에 접하면서 좌우로 움직인다
 접하는 직선은 $y=3$
 $$m=0,\quad n=3$$
 $$\therefore\ m+n=3$$`,
-g:{h:"x",v:"y",x:[-5,5],k:[3,r`y=3`],c:[[x=>(x+2)**2+3,-3.7,-.3],[x=>x*x+3,-1.7,1.7],[x=>(x-2)**2+3,.3,3.7]],pt:[[-2,3,""],[0,3,""],[2,3,""]]},
+g:{slot:1},
+sl:c=>mover(c,S391),
 k:r`“$a$ 에 관계없이” $\Leftrightarrow$ 항등식`,a:r`② $3$`},
 392:{h:r`그래프를 그려서 직선이 네 점에서 만나는 위치를 찾아요. 경계는 접할 때와 점 $(-1,\,0)$ 을 지날 때예요.`,
 p:r`$y=\begin{cases}2x^2-2&(x<-1\text{ 또는 }x>1)\\-2x^2+2&(-1\le x\le1)\end{cases}$ 와 $y=x+a$ 가 서로 다른 네 점에서 만난다
@@ -1860,7 +1861,7 @@ $("gp").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-
 $("gp").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
 $("go").onclick=async()=>{const k=$("gp").value,b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(k)),c=CODES[[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")];if(!c){$("ge").hidden=false;return}me={c,n:c=="선생님"?"김이슬":k,p:""};try{localStorage.setItem("iseul_code_a",JSON.stringify(me))}catch(e){}start()}}
 function start(){T0=T1=Date.now();$("gate").hidden=true;$("app").hidden=false;const w=$("who");w.textContent="";const s=document.createElement("span");s.textContent="👤 "+me.c+" "+me.n+" · ";const a=document.createElement("a");a.textContent="바꾸기";a.onclick=()=>{me=null;try{localStorage.removeItem("iseul_code_a")}catch(e){}gate()};w.append(s,a);log("접속","-")}
-function graph(g){
+function graph(g){if(g.slot)return '<div class="gw"></div>';
 let ys=[0],xs=g.x;const f=g.c.map(c=>{const p=[];for(let i=0;i<=60;i++){const x=c[1]+(c[2]-c[1])*i/60;p.push([x,c[0](x)]);ys.push(c[0](x))}return p});
 if(g.dash)for(let i=0;i<=80;i++)ys.push(g.dash(xs[0]+(xs[1]-xs[0])*i/80));let lo=Math.min(...ys),hi=Math.max(...ys),m=(hi-lo)*.26;lo-=m;hi+=m;
 const X=x=>20+(x-xs[0])/(xs[1]-xs[0])*320,Y=y=>230-(y-lo)/(hi-lo)*220;
@@ -1997,6 +1998,11 @@ let s='<rect x="'+P.X(m)+'" y="8" width="'+(P.X(m+1)-P.X(m))+'" height="324" fil
 +P.dot(x,M,"#d0342c")+P.tx(m,0,"m",0,30)+P.tx(m+1,0,"m+1",4,30);
 const w=m+1<1.5?"축이 구간의 오른쪽":m>1.5?"축이 구간의 왼쪽":"축이 구간 안";
 const t="m = "+frac(m)+" &nbsp; "+w+"<br>"+(ok?RED("최댓값 2"):"<b>최댓값 "+frac(M)+"</b>");return{svg:s,text:t}}};
+/* 391번: y=(x+2a)²+3 */
+const S391={v:"a",H:300,min:-2,max:2,step:.25,start:-1,stops:[-1,0,1],draw(a){const P=plane(-7,7,-1,12,300),f=x=>(x+2*a)**2+3,h=-2*a;
+const s=P.axes+'<path d="M8 '+P.Y(3)+'H352" stroke="#d9772b" stroke-width="3"/>'+P.tx(5.8,3,"y=3",0,18)
++P.path(f,h-2.9,h+2.9,'stroke="var(--main)" stroke-width="3"')+P.dot(h,3,"#d0342c")+P.tx(0,3,"3",-10,-6);
+return{svg:s,text:"a = "+frac(a)+" &nbsp; 꼭짓점 ( "+frac(h)+" , 3 )<br>"+RED("항상 y=3에 접해요")}}};
 function box(title,color,text,g,F){const d=document.createElement("div");d.className="s";d.style.setProperty("--k",color);
 let gi=0;d.innerHTML="<b>"+title+"</b><br>"+text.replace(/</g,"&lt;").split("$").map((t,i)=>i%2?t:t.replace(/\*\*(.+?)\*\*/g,'<span class="em">$1</span>').replace(/(?<![①②③④⑤ \t])[ \t]+(\(\d\))[ \t]+/g,"\n$1 ").replace(/[ \t]*→[ \t]*/g," →\u00a0")).join("$").split("@G").map(t=>t.trim().replace(/\n*(\$\$[^$]*\$\$)\n*/g,"$1").replace(/\n/g,"<br>")).join("@G").replace(/@G/g,()=>g?graph([].concat(g)[gi++]):"").replace("@F",F?fig(F):"");
 $("out").append(d);if(window.renderMathInElement)renderMathInElement(d,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});glue(d);fit(d);so(d);document.fonts&&document.fonts.ready.then(()=>{fit(d);so(d)})}
