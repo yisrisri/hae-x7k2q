@@ -53,7 +53,7 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 .hw .katex-display>.katex{font-size:1em}
 .hw .lb .katex,.hw .ax .katex{font-size:1.21em}
 .vd{display:flow-root}.vd button.fold{float:right;width:auto;min-height:0;margin:0;padding:3px 10px;font-size:12px}
-.sl{max-width:360px;margin:12px auto;text-align:center;border-top:1px dashed var(--line);padding-top:8px}.sl .st{height:128px;line-height:64px;white-space:nowrap;overflow:hidden}.sl .st .katex{line-height:1.2}.sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);line-height:1.4}.sl input{width:100%;height:36px;accent-color:#d0342c}.sl button{width:100%;font-size:16px}
+.sl{max-width:360px;margin:12px auto;text-align:center;border-top:1px dashed var(--line);padding-top:8px}.sl.top{border-top:0;padding-top:0;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-top:4px}.sl .st{height:128px;line-height:64px;white-space:nowrap;overflow:hidden}.sl .st .katex{line-height:1.2}.sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);line-height:1.4}.sl input{width:100%;height:36px;accent-color:#d0342c}.sl button{width:100%;font-size:16px}
 #nav button.an{position:relative}#nav button.an::after{content:"★";position:absolute;top:1px;left:5px;font-size:10px;line-height:1;color:#8b3fd9}#nav button.v.an::after{left:16px}#nav button.an[aria-pressed=true]::after{color:#e9d2ff}
 </style></head><body><main>
 <header><img class="ch" src="iseul-character.png" alt="이슬샘"><span class="tag">학림수학</span><h1>수학은 이슬샘~!</h1><div class="sub">이슬샘 문제 해설집<br>(A반 공수1 정규수업)</div><span class="chip">문제풀이&amp;강의영상</span></header>
@@ -1933,6 +1933,8 @@ let a=t,b=t;while(!stop(a.previousSibling))a=a.previousSibling;while(!stop(b.nex
 const seg=[];for(let n=a;;n=n.nextSibling){seg.push(n);if(n===b)break}
 const w=document.createElement("span");w.style.whiteSpace="nowrap";a.before(w);w.append(...seg);const over=w.getBoundingClientRect().width>W;w.replaceWith(...seg);
 if(over){const rest=t.splitText(m.index+m[0].length);t.data=t.data.trimEnd();rest.before(document.createElement("br"))}}}
+/* 움직이는 그래프는 이슬샘 풀이 맨 위(제목 바로 아래)에 둔다 */
+function putTop(card,d){d.classList.add("top");const br=card.querySelector("br");br?br.after(d):card.prepend(d)}
 /* 392번: y절편 a를 움직여 교점 개수 보기 */
 function slide392(card){const W=360,H=330,X=x=>(x+3)*60,Y=y=>(5.2-y)*42+6;
 const d=document.createElement("div");d.className="sl";
@@ -1954,7 +1956,7 @@ function step(){if(!d.isConnected)return stop();rg.value=+rg.value+.125;draw();c
 if(a>=3)return stop();t=setTimeout(step,[-1,1,2.125].includes(a)?1500:200)}
 bt.onclick=()=>{if(t)return stop();if(+rg.value>=3||+rg.value==0)rg.value=-2;draw();bt.textContent="⏸ 멈춤";t=setTimeout(step,600)};
 rg.oninput=()=>{stop();draw()};draw();
-const g=card.querySelector(".gw");g?g.after(d):card.append(d)}
+putTop(card,d)}
 /* 가로선 y=값 을 움직여 교점 보기 (398, 403번) */
 const S398={v:"k",x:[-3.5,3.5],y:[-1.2,7],f:x=>Math.abs(x*x-4),d:[-3.3,3.3],min:-1,max:5.5,start:2,stops:[0,4],open:[],ticks:[-2,2],
 roots:k=>k<0?[]:[...new Set([4+k,4-k].filter(t=>t>=0).flatMap(t=>[-Math.sqrt(t),Math.sqrt(t)]).map(x=>Math.round(x*1e6)/1e6))],name:"교점(실근)",good:n=>n==4};
@@ -1978,7 +1980,7 @@ function step(){if(!d.isConnected)return stop();rg.value=+rg.value+.25;draw();co
 if(a>=o.max)return stop();t=setTimeout(step,o.stops.includes(a)?1500:220)}
 bt.onclick=()=>{if(t)return stop();if(+rg.value>=o.max||+rg.value==o.start)rg.value=o.min;draw();bt.textContent="⏸ 멈춤";t=setTimeout(step,600)};
 rg.oninput=()=>{stop();draw()};draw();
-const g=card.querySelector(".gw");g?g.after(d):card.append(d)}
+putTop(card,d)}
 /* 값을 움직여 그림이 바뀌는 슬라이더 */
 function frac(a){let n=Math.round(a*16),m=16;while(n%2==0&&m>1){n/=2;m/=2}return katex.renderToString(m>1?(n<0?"-":"")+"\\dfrac{"+Math.abs(n)+"}{"+m+"}":String(n))}
 function mover(card,o){const d=document.createElement("div");d.className="sl";
@@ -1991,7 +1993,7 @@ function step(){if(!d.isConnected)return stop();rg.value=+rg.value+o.step;draw()
 if(a>=o.max)return stop();t=setTimeout(step,o.stops.includes(a)?1600:260)}
 bt.onclick=()=>{if(t)return stop();if(+rg.value>=o.max||+rg.value==o.start)rg.value=o.min;draw();bt.textContent="⏸ 멈춤";t=setTimeout(step,700)};
 rg.oninput=()=>{stop();draw()};draw();
-const g=card.querySelector(".gw");g&&!o.end?g.after(d):card.append(d)}
+if(o.keep){const g=card.querySelector(".gw");g?g.after(d):card.append(d)}else putTop(card,d)}
 const RED=s=>'<b style="color:#d0342c">'+s+'</b>';
 function plane(x0,x1,y0,y1,H){const X=x=>10+(x-x0)/(x1-x0)*340,Y=y=>H-10-(y-y0)/(y1-y0)*(H-20);
 return{X,Y,axes:'<path d="M6 '+Y(0)+'H354M'+X(0)+' 8V'+(H-6)+'" stroke="var(--sub)" fill="none"/><path d="M359 '+Y(0)+'l-10 -4v8zM'+X(0)+' 2l-4 10h8z" fill="var(--sub)"/><text x="'+(X(0)-13)+'" y="'+(Y(0)+16)+'">O</text><text x="348" y="'+(Y(0)-8)+'">x</text><text x="'+(X(0)+8)+'" y="14">y</text>',
@@ -2032,7 +2034,7 @@ let s='<rect x="'+P.X(t)+'" y="8" width="'+(P.X(t+1)-P.X(t))+'" height="314" fil
 const w=t+1<2?"축이 구간의 오른쪽":t>2?"축이 구간의 왼쪽":"축이 구간 안";
 const tx="t = "+frac(t)+" &nbsp; "+w+"<br>"+(z?RED("m(t) = 0"):"<b>m(t) = "+frac(M)+"</b>");return{svg:s,text:tx}}};
 /* 391번: y=(x+2a)²+3 */
-const S391={v:"a",H:300,min:-2,max:2,step:.25,start:-1,stops:[-1,0,1],draw(a){const P=plane(-7,7,-1,12,300),f=x=>(x+2*a)**2+3,h=-2*a;
+const S391={keep:1,v:"a",H:300,min:-2,max:2,step:.25,start:-1,stops:[-1,0,1],draw(a){const P=plane(-7,7,-1,12,300),f=x=>(x+2*a)**2+3,h=-2*a;
 const s=P.axes+'<path d="M8 '+P.Y(3)+'H352" stroke="#d9772b" stroke-width="3"/>'+P.tx(5.8,3,"y=3",0,18)
 +P.path(f,h-2.9,h+2.9,'stroke="var(--main)" stroke-width="3"')+P.dot(h,3,"#d0342c")+P.tx(0,3,"3",-10,-6);
 return{svg:s,text:"a = "+frac(a)+" &nbsp; 꼭짓점 ( "+frac(h)+" , 3 )<br>"+RED("항상 y=3에 접해요")}}};
