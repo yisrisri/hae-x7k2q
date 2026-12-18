@@ -1771,6 +1771,7 @@ g:[{h:"x",v:"y",x:[-.5,4.8],c:[[x=>(x-1)**2+3,2,4]],dash:x=>(x-1)**2+3,xl:[[1,"2
 {h:"x",v:"y",x:[-.5,5.6],c:[[x=>(x-3)**2+4,2,4]],dash:x=>(x-3)**2+4,xl:[[3,"2a",4],[2,"2",5],[4,"4",5]],pt:[[3,4,""]]},
 {h:"x",v:"y",x:[-.5,7],c:[[x=>(x-5)**2+3,2,4]],dash:x=>(x-5)**2+3,xl:[[5,"2a",3],[2,"2",12],[4,"4",4]],pt:[[4,4,""]]},
 {col:[0,0,0],h:"a",v:"k",x:[0,3.5],c:[[a=>2*a+4-4*(a-1)**2,0,1],[a=>2*a+4,1,2],[a=>2*a+4-4*(a-2)**2,2,3.5]],pt:[[1,6,"6"],[2,8,""],[2.25,8.25,r`\left(\dfrac94,\,\dfrac{33}4\right)`]]}],
+sl:c=>mover(c,S425),
 k:r`축이 움직이면 범위를 기준으로 세 경우.`,a:r`$33$`},
 438:{h:r`$f(x)-(-ax+1)=0$의 두 근이 $-1,-2$예요.`,
 p:r`교점의 $x$좌표 $-1,-2$ → 연립방정식의 두 근
@@ -1846,6 +1847,7 @@ g:[{h:"x",v:"y",x:[-1,5],c:[[x=>(x-2)**2-4,0.2,1.2]],dash:x=>(x-2)**2-4,xl:[[0.2
 {h:"x",v:"y",x:[-1,5],c:[[x=>(x-2)**2-4,1.5,2.5]],dash:x=>(x-2)**2-4,xl:[[1.5,"t",-3.75],[2.5,"t+1",-3.75],[2,"2",-4]],pt:[[2,-4,""]]},
 {h:"x",v:"y",x:[-1,5],c:[[x=>(x-2)**2-4,2.7,3.7]],dash:x=>(x-2)**2-4,xl:[[2.7,"t",-3.51],[3.7,"t+1",-1.11],[2,"2",-4]],pt:[[2.7,-3.51,""]]},
 {col:[0,0,0],h:"t",v:"m",x:[-4,7],c:[[t=>t*t-2*t-3,-2,1],[t=>-4,1,2],[t=>t*t-4*t,2,5]],pt:[[-1,0,"-1"],[4,0,"4"]]}],
+sl:c=>mover(c,S442),
 k:r`구간이 움직여도 기준은 축.`,a:r`① $-4$`}};
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSe_-ZDQCsJPoygNVbzCdIXwV59EbY57s-dg1EzUOxn-xlVN3g/formResponse";
 const CODES={"72d9f5b63995eb4df8bf88dd8c12f47289600b3c35513638e8dd20d731ae6888":"테스트","e49fb40e31c5e57e52ecd9c0c8a2ca4adf4edad4eadaca83cf8947fa1cb1eb63":"테스트","8a887ef6569ea64d6c47be254d04c354b814982f950bb571b9e2b8ecbcabe7b7":"테스트","360980cd80d1d043485f9aebfe9b3fa0b178b506be8cba249515bc286fd0ab43":"윈터A","62ddec5a9d691c19d15665faf2aa5f9ce9df0e96bdeaf19d86a83d73e93bf854":"윈터A","d2e4f9a6c4103f6609458cac402aeb26bab66123c3b25e336c7d13f95644d75e":"윈터A","3de0aadd85f0ef622cf79190b27a040e6d3010646047ec6e5192311b61273ae0":"윈터A","293d3fd4806e789739c95a72c87476b8e2fcb81f00c33f152f459cd4174c38bc":"윈터A","7ce04ba411c1396a9ee3313085759246a98010414d4ad5da454383169d2043ba":"윈터A","d4de1f0baed813a196394e95f42bdb4768a85092ed9ecd3e44c5fea74d3299a9":"윈터A","e6586a058520ded479b7def3d0e991be0106fb18466465f781c40ce2432c6a09":"윈터A","6db94536eb762792df06f84df717e94bbdc767e3ba24ab55db2e9277df10978f":"윈터A","31acea8ab66edf8af1ec49a644bbc35bad2793873877bbfccf9597fbe5343e70":"윈터A","aef640331d882fdc8b03c532c9a7584a1e9d9de289ac84faacf82e7433e56b25":"수금A","88227cae567bc066c25d3403ad5e356c1daf3e516256554ed59ce529f8ac520a":"수금A","f497542985b52802988186b5fa6ccc42a62ab764eb8cb8132cab03a4a1a5fab0":"수금A","b49615ffdb618ca731637d1d4523b837e2fdf4e901f29acf91fa0512f0ad5cc3":"수금A","a3a2af0b56e215dffb366ad107fa6f4d9146afeeee47fa2c350da6aa495acce0":"수금A","fcbb8672057df5c3818392b7ace76e95210b5acd851517b9e75f613a28829367":"수금A","48d9f3267c4c030115d82926fe464c484b74f7b310a7a7ecec8a1018d8fe44cf":"수금A","3b65d1550e224fdf0acc3edafc1ea7d8d9b18e1f06bbe4fb002b15cbdd59966e":"수금A","6e7bdfcea5861d367a52a0fb9384b313f07f7f6caeea1d5a9dd9cb7020f2954e":"선생님"};
@@ -1989,7 +1991,7 @@ function step(){if(!d.isConnected)return stop();rg.value=+rg.value+o.step;draw()
 if(a>=o.max)return stop();t=setTimeout(step,o.stops.includes(a)?1600:260)}
 bt.onclick=()=>{if(t)return stop();if(+rg.value>=o.max||+rg.value==o.start)rg.value=o.min;draw();bt.textContent="⏸ 멈춤";t=setTimeout(step,700)};
 rg.oninput=()=>{stop();draw()};draw();
-const g=card.querySelector(".gw");g?g.after(d):card.append(d)}
+const g=card.querySelector(".gw");g&&!o.end?g.after(d):card.append(d)}
 const RED=s=>'<b style="color:#d0342c">'+s+'</b>';
 function plane(x0,x1,y0,y1,H){const X=x=>10+(x-x0)/(x1-x0)*340,Y=y=>H-10-(y-y0)/(y1-y0)*(H-20);
 return{X,Y,axes:'<path d="M6 '+Y(0)+'H354M'+X(0)+' 8V'+(H-6)+'" stroke="var(--sub)" fill="none"/><path d="M359 '+Y(0)+'l-10 -4v8zM'+X(0)+' 2l-4 10h8z" fill="var(--sub)"/><text x="'+(X(0)-13)+'" y="'+(Y(0)+16)+'">O</text><text x="348" y="'+(Y(0)-8)+'">x</text><text x="'+(X(0)+8)+'" y="14">y</text>',
@@ -2011,6 +2013,24 @@ let s='<rect x="'+P.X(m)+'" y="8" width="'+(P.X(m+1)-P.X(m))+'" height="324" fil
 +P.dot(x,M,"#d0342c")+P.tx(m,0,"m",0,30)+P.tx(m+1,0,"m+1",4,30);
 const w=m+1<1.5?"축이 구간의 오른쪽":m>1.5?"축이 구간의 왼쪽":"축이 구간 안";
 const t="m = "+frac(m)+" &nbsp; "+w+"<br>"+(ok?RED("최댓값 2"):"<b>최댓값 "+frac(M)+"</b>");return{svg:s,text:t}}};
+/* 425번: y=(x-2a)²+b, 2≤x≤4, 최솟값 4 */
+const S425={v:"a",H:330,end:1,min:.5,max:3,step:.25,start:.5,stops:[1,2,2.25],draw(a){const P=plane(-.5,7.5,-2,17,330),h=2*a,x=Math.min(Math.max(h,2),4),b=4-(x-h)**2,f=u=>(u-h)**2+b,k=2*a+b,best=Math.abs(a-2.25)<1e-9;
+let s='<rect x="'+P.X(2)+'" y="8" width="'+(P.X(4)-P.X(2))+'" height="314" fill="#e8a33d" opacity=".18"/>'+P.axes
++'<path d="M'+P.X(h)+' 8V322" stroke="var(--sub)" stroke-dasharray="2 4"/>'
++P.path(f,h-3.6,h+3.6,'stroke="var(--sub)" stroke-dasharray="3 4"')+P.path(f,2,4,'stroke="var(--main)" stroke-width="4"')
++'<path d="M'+P.X(0)+' '+P.Y(4)+'H'+P.X(x)+'" stroke="#d0342c" stroke-dasharray="4 3"/>'
++P.dot(h,b,"#2747c9")+P.dot(x,4,"#d0342c")+P.tx(2,0,"2",0,16)+P.tx(4,0,"4",0,16)+P.tx(h,0,"2a",0,-7)+P.tx(0,4,"4",-12,5);
+const w=h<2?"축이 범위의 왼쪽":h>4?"축이 범위의 오른쪽":"축이 범위 안";
+const t="a = "+frac(a)+" &nbsp; "+w+"<br>b = "+frac(b)+" &nbsp; <b>k = 2a+b = "+frac(k)+"</b>"+(best?"<br>"+RED("k가 최대! a = 9/4"):"");return{svg:s,text:t}}};
+/* 442번: 구간 [t, t+1] */
+const S442={v:"t",H:330,end:1,min:-1.5,max:4.5,step:.5,start:-1.5,stops:[-1,1,2,4],draw(t){const P=plane(-2,7,-5,10,330),f=u=>(u-2)**2-4,x=Math.min(Math.max(2,t),t+1),M=f(x),z=Math.abs(M)<1e-9;
+let s='<rect x="'+P.X(t)+'" y="8" width="'+(P.X(t+1)-P.X(t))+'" height="314" fill="#e8a33d" opacity=".18"/>'+P.axes
++'<path d="M'+P.X(2)+' 8V322" stroke="var(--sub)" stroke-dasharray="2 4"/>'
++P.path(f,-1.5,5.6,'stroke="var(--sub)" stroke-dasharray="3 4"')+P.path(f,t,t+1,'stroke="var(--main)" stroke-width="4"')
++'<path d="M'+P.X(-2)+' '+P.Y(M)+'H'+P.X(x)+'" stroke="#d0342c" stroke-dasharray="4 3"/>'
++P.dot(x,M,"#d0342c")+P.tx(t,0,"t",Math.abs(t)<.6?-9:0,M<0&&t>0?-7:16)+P.tx(t+1,0,"t+1",6,-7)+P.tx(2,0,"2",8,16);
+const w=t+1<2?"축이 구간의 오른쪽":t>2?"축이 구간의 왼쪽":"축이 구간 안";
+const tx="t = "+frac(t)+" &nbsp; "+w+"<br>"+(z?RED("m(t) = 0"):"<b>m(t) = "+frac(M)+"</b>");return{svg:s,text:tx}}};
 /* 391번: y=(x+2a)²+3 */
 const S391={v:"a",H:300,min:-2,max:2,step:.25,start:-1,stops:[-1,0,1],draw(a){const P=plane(-7,7,-1,12,300),f=x=>(x+2*a)**2+3,h=-2*a;
 const s=P.axes+'<path d="M8 '+P.Y(3)+'H352" stroke="#d9772b" stroke-width="3"/>'+P.tx(5.8,3,"y=3",0,18)
