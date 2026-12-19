@@ -55,12 +55,13 @@ svg[role=img]{display:block;width:100%;max-width:360px;margin:6px auto;fill:var(
 .vd{display:flow-root}.vd button.fold{float:right;width:auto;min-height:0;margin:0;padding:3px 10px;font-size:12px}
 .sl{max-width:360px;margin:12px auto;text-align:center;border-top:1px dashed var(--line);padding-top:8px}.sl.top{border-top:0;padding-top:0;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-top:4px}.sl .st{height:128px;line-height:64px;white-space:nowrap;overflow:hidden}.sl .st .katex{line-height:1.2}.sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);line-height:1.4}.sl input{width:100%;height:36px;accent-color:#d0342c}.sl button{width:100%;font-size:16px}
 #nav button.an{position:relative}#nav button.an::after{content:"★";position:absolute;top:1px;left:5px;font-size:10px;line-height:1;color:#8b3fd9}#nav button.v.an::after{left:16px}#nav button.an[aria-pressed=true]::after{color:#e9d2ff}
-#bmbar{margin:10px 0 0}#bmbar button{width:100%;font-size:14px}.bmt{width:100%;margin:0 0 8px;padding:6px 0;font-size:14px}#nav button.bm{border-bottom:3px solid #e0a100}#nav button[hidden]{display:none}
+#bmbar{margin:10px 0 0}#bmbar button{width:100%;font-size:14px}.bmt{width:100%;margin:0 0 8px;padding:6px 0;font-size:14px}#nav button.bm{border-bottom:3px solid #e0a100}#nav button[hidden]{display:none}#nav button.sm{border-top:3px solid #3b82c4}.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.act .bmt{margin:0;font-size:13px;padding:6px 2px}#simbar{margin:8px 0 0}#simbar>button{width:100%;font-size:14px}#simp .s{margin:8px 0 0}#simp .simm{margin:6px 0;font-size:13px;color:var(--sub);line-height:1.6}.simc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.simc button{padding:4px 12px;font-size:14px}.simgo{width:100%;margin-top:6px}.simu{margin:8px 0 0;font-size:13px;font-weight:700;color:#3b82c4}
 </style></head><body><main>
 <header><img class="ch" src="iseul-character.png" alt="이슬샘"><span class="tag">학림수학</span><h1>수학은 이슬샘~!</h1><div class="sub">이슬샘 문제 해설집<br>(A반 공수1 정규수업)</div><span class="chip">문제풀이&amp;강의영상</span></header>
 <section id="gate" hidden></section><div id="app" hidden><div id="who"></div><nav id="unit"></nav><script src="/hae-x7k2q/units.js"></script><p class="intro">이 페이지는 이슬샘 수업을 듣는 친구들을 위해 만들었어요.<br>개념이 헷갈리면 <b>개념영상</b> 🎬 부터 보고 오세요!<br><b>해설부터 보면 내 실력이 안 늘어요!</b><br>끝까지 고민해 보고, 꼭 막힐 때만<br><b>힌트 → 이렇게 풀자 → 전체 해설</b> 순서로 열어 보세요.😊<br><b>🔒 외부 공유 금지!</b> 우리 반 친구들만 봐요.</p><p class="guide"><b>①</b> 문제 번호 선택 → <b>②</b> 힌트 보기 → <b>③</b> 이렇게 풀자 →<br><b>④</b> 스스로 풀고 전체 해설로 확인</p>
 <p class="guide"><span style="color:#e0a100">★</span> 표시 문제는 <b>영상 풀이</b>가 있어요.<br><span style="color:#8b3fd9">★</span> 표시 문제는 <b>움직이는 그래프</b>가 있어요.<br><b style="border-bottom:3px solid #e0a100">번호</b> 밑에 노란 줄이 있으면 <b>🔖 내가 저장한 문제</b>예요.</p>
 <div id="bmbar"><button id="bmf" aria-pressed="false" disabled>🔖 저장한 문제만 보기 (0)</button></div>
+<div id="simbar" hidden><button id="simf" aria-pressed="false">📨 이번 주 유사문제 신청 (0/5)</button><div id="simp" hidden></div></div>
 <div id="cv" style="margin-top:10px"></div>
 <div id="nav"><div id="out"></div></div>
 <footer>학림수학 김이슬T · 010-3399-3825</footer></div><iframe name="hf" hidden></iframe>
@@ -1867,13 +1868,39 @@ for(const b of $("nav").children){if(b===$("out"))continue;const on=BM.includes(
 f.textContent="🔖 저장한 문제만 보기 ("+c+")";f.disabled=!c&&!only}
 function bmBtn(n){const b=document.createElement("button");b.className="bmt";const f=()=>{const on=BM.includes(n);b.setAttribute("aria-pressed",on);b.textContent=on?"🔖 저장됨 (누르면 해제)":"🔖 다시 볼 문제로 저장"};f();
 b.onclick=()=>{const i=BM.indexOf(n);if(i<0){BM.push(n);log("북마크저장",n)}else{BM.splice(i,1);log("북마크해제",n)}bmSave();f();bmPaint()};return b}
+const SIMMAX=5,SIMDOW={"수금A":4,"윈터A":4,"목토K":3};let SIM={sel:{},sent:{}},SIMW="",SIMLBL="";
+const simOn=()=>!!me;
+function simWeek(){const k=new Date(Date.now()+9*36e5),D=SIMDOW[me&&me.c]??3,d=new Date(k.getTime()+((D-k.getUTCDay()+7)%7)*864e5),z=x=>String(x).padStart(2,"0");return{id:d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate()),label:(d.getUTCMonth()+1)+"/"+d.getUTCDate()+"("+"일월화수목금토"[d.getUTCDay()]+") 23:59"}}
+function simLoad(){const w=simWeek();SIMW=w.id;SIMLBL=w.label;try{SIM=JSON.parse(localStorage.getItem("iseul_sim_"+me.n+"_"+w.id)||"null")||{}}catch(e){SIM={}}if(typeof SIM!="object")SIM={};SIM.sel=SIM.sel||{};SIM.sent=SIM.sent||{}}
+function simSave(){try{localStorage.setItem("iseul_sim_"+me.n+"_"+SIMW,JSON.stringify(SIM))}catch(e){}}
+function simTotal(){let t=0;for(const k in SIM.sel)t+=(SIM.sel[k]||[]).length;return t}
+const SIMNAME={"hae-x7k2q":"공수1 이차방정식·이차함수","hae-m3p9d":"공수1 여러가지 방정식·부등식","hae-c5n8r":"공수1 경우의 수·순열·조합","hae-z3w8k":"공수2 평면좌표·직선","hae-z7m4q":"공수2 원의 방정식","hae-k4t8n":"공수1 이차방정식·이차함수","hae-k7p2w":"공수1 여러가지 방정식","hae-k9d5s":"공수1 여러가지 부등식","hae-k6m3v":"공수1 경우의 수·순열·조합"};
+const simKey=a=>JSON.stringify([...(a||[])].sort());
+function simRepos(){const o=[REPO];for(const k of [...Object.keys(SIMNAME),...Object.keys(SIM.sel),...Object.keys(SIM.sent)])if(!o.includes(k))o.push(k);return o}
+function simDirty(){return simRepos().filter(r=>simKey(SIM.sel[r])!=simKey(SIM.sent[r]))}
+function simDel(r,n){const l=SIM.sel[r]||[],i=l.indexOf(n);if(i>=0)l.splice(i,1);SIM.sel[r]=l;simSave();simPaint()}
+function simGo(){simDirty().forEach((r,i)=>{const l=(SIM.sel[r]||[]).slice();SIM.sent[r]=l;setTimeout(()=>log("유사문제신청",r+"|"+l.join(",")),i*300)});SIM.at=Date.now();simSave();simPaint()}
+function simPanel(){const p=$("simp");p.textContent="";const dirty=simDirty();
+const d=document.createElement("div");d.className="s";d.style.setProperty("--k","#3b82c4");
+const h=document.createElement("b");h.textContent="📨 이번 주 유사문제 신청";d.append(h);
+const m=document.createElement("p");m.className="simm";m.textContent="마감 "+SIMLBL+" · 이번 주 "+simTotal()+"/"+SIMMAX+"문제 (모든 단원 합쳐서)\n선생님이 출력해서 수업 때 나눠줘요. 마감 전에는 바꿔서 다시 보낼 수 있어요.";m.style.whiteSpace="pre-line";d.append(m);
+let any=false;
+for(const r of simRepos()){const l=SIM.sel[r]||[];if(!l.length)continue;any=true;const t=document.createElement("div");t.className="simu";t.textContent=SIMNAME[r]||r;d.append(t);const row=document.createElement("div");row.className="simc";l.forEach(n=>{const c=document.createElement("button");c.textContent=n+" ✕";c.onclick=()=>simDel(r,n);row.append(c)});d.append(row)}
+if(!any){const e=document.createElement("p");e.className="simm";e.textContent="선택한 문제가 없어요. 문제를 열고 '🔁 유사문제 신청'을 눌러요.";d.append(e)}
+if(dirty.length){const w=document.createElement("p");w.className="simm";w.textContent=SIM.at?"⚠️ 바뀐 내용은 다시 보내야 반영돼요!":"⚠️ 아래 보내기를 눌러야 신청돼요!";d.append(w)}
+const go=document.createElement("button");go.className="simgo";go.disabled=!dirty.length;
+go.textContent=!dirty.length&&SIM.at?"✅ 보냈어요":SIM.at?"✏️ 수정해서 다시 보내기":"📨 샘에게 보내기";go.onclick=simGo;d.append(go);p.append(d)}
+function simPaint(){if(!simOn())return;if(simWeek().id!=SIMW)simLoad();const sel=SIM.sel[REPO]||[];for(const b of $("nav").children)if(b!==$("out"))b.classList.toggle("sm",sel.includes(b.textContent));$("simf").textContent="📨 이번 주 유사문제 신청 ("+simTotal()+"/"+SIMMAX+")";if(!$("simp").hidden)simPanel()}
+function simBtn(n){const b=document.createElement("button");b.className="bmt";const f=()=>{const on=(SIM.sel[REPO]||[]).includes(n);b.setAttribute("aria-pressed",on);b.textContent=on?"🔁 신청 취소":"🔁 유사문제 신청"};f();
+b.onclick=()=>{const l=SIM.sel[REPO]=SIM.sel[REPO]||[],i=l.indexOf(n);if(i<0){if(simTotal()>=SIMMAX){b.textContent="⚠️ 이번 주 5문제까지예요";setTimeout(f,2000);return}l.push(n)}else l.splice(i,1);simSave();f();simPaint()};return b}
+function actRow(n){const d=document.createElement("div");d.className="act";d.append(bmBtn(n));if(simOn())d.append(simBtn(n));return d}
 function fb(n){const d=document.createElement("div");d.className="s";d.style.setProperty("--k","#7a6bd0");d.innerHTML="<b>🙋‍♀️ 어땠어요?</b><div class='fb'><button data-v='이해'>😊 이해했어요</button><button data-v='어려움'>🤔 아직 어려워요</button></div>";d.querySelectorAll("button").forEach(b=>b.onclick=()=>{log(b.dataset.v,n);d.innerHTML="<b>🙋‍♀️ 어땠어요?</b><br>"+(b.dataset.v=="이해"?"좋아요! 😊":"괜찮아요, 수업 때 같이 봐요! 🤔")+" 기록했어요."});$("out").append(d)}
 function gate(){const g=$("gate");$("app").hidden=true;g.hidden=false;
 g.innerHTML='<h2>누구예요? 👋</h2><p>선생님께 받은 접속코드 6자리를 입력해 주세요.<br>사용 기록 확인용이고 선생님만 봐요.</p><input id="gp" maxlength="6" placeholder="접속코드" autocomplete="off" autocapitalize="characters"><p id="ge" hidden>코드가 맞지 않아요. 다시 확인해 주세요.</p><button id="go" disabled>시작하기</button>';
 $("gp").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");$("go").disabled=e.target.value.length!=6;$("ge").hidden=true};
 $("gp").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
 $("go").onclick=async()=>{const k=$("gp").value,b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(k)),c=CODES[[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")];if(!c){$("ge").hidden=false;return}me={c,n:c=="선생님"?"김이슬":k,p:""};try{localStorage.setItem("iseul_code_a",JSON.stringify(me))}catch(e){}start()}}
-function start(){bmLoad();$("bmf").setAttribute("aria-pressed",false);bmPaint();T0=T1=Date.now();$("gate").hidden=true;$("app").hidden=false;const w=$("who");w.textContent="";const s=document.createElement("span");s.textContent="👤 "+me.c+" "+me.n+" · ";const a=document.createElement("a");a.textContent="바꾸기";a.onclick=()=>{me=null;try{localStorage.removeItem("iseul_code_a")}catch(e){}gate()};w.append(s,a);log("접속","-")}
+function start(){bmLoad();if(simOn()){simLoad();$("simbar").hidden=false;$("simp").hidden=true;$("simf").setAttribute("aria-pressed",false)}else $("simbar").hidden=true;$("bmf").setAttribute("aria-pressed",false);bmPaint();simPaint();T0=T1=Date.now();$("gate").hidden=true;$("app").hidden=false;const w=$("who");w.textContent="";const s=document.createElement("span");s.textContent="👤 "+me.c+" "+me.n+" · ";const a=document.createElement("a");a.textContent="바꾸기";a.onclick=()=>{me=null;try{localStorage.removeItem("iseul_code_a")}catch(e){}gate()};w.append(s,a);log("접속","-")}
 /* 슬라이더와 같은 좌표 틀로 그리는 정지 그래프 */
 function still(g){const{x:[x0,x1],y:[y0,y1],H=330,tk=[],d}=g.fr,X=x=>10+(x-x0)/(x1-x0)*340,Y=y=>H-10-(y-y0)/(y1-y0)*(H-20);
 const path=(f,a,b,st)=>{const p=[];for(let i=0;i<=240;i++){const x=a+(b-a)*i/240;p.push(X(x)+" "+Y(f(x)))}return `<path d="M${p.join("L")}" fill="none" ${st}/>`};
@@ -2059,7 +2086,7 @@ function video(n,box,label){const v=V[n];if(!v)return;const id=v[2]||VID;const d
 let cur=null;
 function place(n){const nav=$("nav"),out=$("out"),bs=[...nav.children].filter(x=>x!==out&&!x.hidden),cols=getComputedStyle(nav).gridTemplateColumns.split(" ").length,i=bs.findIndex(b=>b.textContent==n),e=Math.min(bs.length-1,Math.floor(i/cols)*cols+cols-1);bs[e].after(out);return bs[i]}
 function show(n){const q=Q[n];cur=n;$("out").classList.toggle("hw",true);for(const b of $("nav").children)b.setAttribute("aria-pressed",b.textContent==n);const pb=place(n);setTimeout(()=>{try{pb.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50);
-$("out").textContent="";T0=T1=Date.now();log("문제열기",n);$("out").append(bmBtn(n));bmPaint();
+$("out").textContent="";T0=T1=Date.now();log("문제열기",n);$("out").append(actRow(n));bmPaint();
 let vd;const up=()=>{if(vd)while(vd.nextSibling)$("out").insertBefore(vd.nextSibling,vd)};
 const nx=(label,fn)=>{const b=document.createElement("button");b.id="full";b.textContent=label;b.onclick=()=>{b.remove();fn()};$("out").append(b)};
 nx("❓ 힌트 보기",()=>{log("힌트_"+sec(),n);box("❓ 힌트","#c99520",q.h);
@@ -2067,5 +2094,6 @@ nx("👉 이렇게 풀자 보기",()=>{log("이렇게풀자_"+sec(),n);box("📖
 nx("📖 전체 해설 보기",()=>{log("전체풀이_"+sec(),n);box("✏️ 이슬샘 풀이","#3f9a63",br(q.s),q.g,q.f);q.sl&&q.sl($("out").lastChild);q.c&&box("⚠️ 여기 조심!","#d9772b",br(q.c));box("💡 핵심 <span class=\"pt\">POINT</span>","#c99520",br(q.k));box("✅ 정답","#cc5a52",q.a);fb(n)});up()});up()});vd=video(n)}
 for(const n in Q){const b=document.createElement("button");b.textContent=n;if(V[n]){b.className="v";b.title="영상 풀이 있음"}if(Q[n].sl){b.classList.add("an");b.title=(b.title?b.title+", ":"")+"움직이는 그래프 있음"}b.onclick=()=>{if(cur==n){cur=null;$("out").textContent="";b.setAttribute("aria-pressed",false);bmPaint()}else show(n)};$("nav").insertBefore(b,$("out"))}
 $("bmf").onclick=()=>{const f=$("bmf");f.setAttribute("aria-pressed",f.getAttribute("aria-pressed")!="true");bmPaint();if(cur)place(cur)};
+$("simf").onclick=()=>{const f=$("simf"),o=f.getAttribute("aria-pressed")!="true";f.setAttribute("aria-pressed",o);$("simp").hidden=!o;if(o)simPanel()};
 document.fonts.load("19px Nalgae","가").finally(()=>{try{me=JSON.parse(localStorage.getItem("iseul_code_a")||"null")}catch(e){me=null}const ok=()=>me&&me.n&&Object.values(CODES).includes(me.c);if(ok()&&me.c!="선생님")crypto.subtle.digest("SHA-256",new TextEncoder().encode(me.n)).then(b=>CODES[[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")]?start():gate());else ok()?start():gate()});
 </script></body></html>
